@@ -1,0 +1,61 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f1115;
+  --panel: #171a21;
+  --border: #262b36;
+  --text: #e6e8ee;
+  --muted: #8b93a7;
+  --accent: #4f8cff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.4 system-ui, sans-serif;
+}
+
+main {
+  padding: 12px;
+}
+
+#search {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+}
+
+#search:focus {
+  border-color: var(--accent);
+}
+
+#results {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+#results li {
+  padding: 9px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#results li[aria-selected="true"] {
+  background: var(--panel);
+  outline: 1px solid var(--accent);
+}
+
+#status {
+  margin: 10px 4px 0;
+  color: var(--muted);
+  font-size: 12px;
+}

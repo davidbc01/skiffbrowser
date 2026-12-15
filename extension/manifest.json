@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Skiff",
+  "version": "0.1.0",
+  "description": "Paleta de comandos y herramientas para desarrolladores y emprendedores.",
+  "minimum_chrome_version": "114",
+  "permissions": ["sidePanel", "tabs", "clipboardWrite"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Abrir Skiff"
+  },
+  "commands": {
+    "open-palette": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+K"
+      },
+      "description": "Abrir la paleta de comandos de Skiff"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "skiffbrowser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Skiff: navegador para desarrolladores y emprendedores, de código abierto",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}
