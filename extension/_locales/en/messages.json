@@ -486,5 +486,159 @@
         "content": "$1"
       }
     }
+  },
+  "cmdOpenJsonViewer": {
+    "message": "Open JSON viewer"
+  },
+  "wbTitle": {
+    "message": "JSON viewer"
+  },
+  "wbPaste": {
+    "message": "Paste"
+  },
+  "wbOpenFile": {
+    "message": "Open file"
+  },
+  "wbFormat": {
+    "message": "Format"
+  },
+  "wbMinify": {
+    "message": "Minify"
+  },
+  "wbCopy": {
+    "message": "Copy"
+  },
+  "wbClear": {
+    "message": "Clear"
+  },
+  "wbExpandAll": {
+    "message": "Expand all"
+  },
+  "wbCollapseAll": {
+    "message": "Collapse all"
+  },
+  "wbInputLabel": {
+    "message": "JSON text"
+  },
+  "wbInputPlaceholder": {
+    "message": "Paste or drop your JSON here"
+  },
+  "wbSearchPlaceholder": {
+    "message": "Search keys and values…"
+  },
+  "wbTreeLabel": {
+    "message": "JSON tree"
+  },
+  "wbEmpty": {
+    "message": "Paste some JSON to see it as a tree."
+  },
+  "wbFixIt": {
+    "message": "Fix the JSON on the left to see the tree."
+  },
+  "wbNoMatches": {
+    "message": "No matches"
+  },
+  "wbInvalid": {
+    "message": "Invalid JSON at line $LINE$, column $COLUMN$",
+    "placeholders": {
+      "line": {
+        "content": "$1"
+      },
+      "column": {
+        "content": "$2"
+      }
+    }
+  },
+  "wbInvalidNoPosition": {
+    "message": "Invalid JSON"
+  },
+  "wbValid": {
+    "message": "Valid JSON."
+  },
+  "wbStats": {
+    "message": "Size: $SIZE$. Keys: $KEYS$. Levels: $DEPTH$.",
+    "placeholders": {
+      "size": {
+        "content": "$1"
+      },
+      "keys": {
+        "content": "$2"
+      },
+      "depth": {
+        "content": "$3"
+      }
+    }
+  },
+  "wbKeysOne": {
+    "message": "1 key"
+  },
+  "wbKeysMany": {
+    "message": "$COUNT$ keys",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "wbItemsOne": {
+    "message": "1 item"
+  },
+  "wbItemsMany": {
+    "message": "$COUNT$ items",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "wbCopyPath": {
+    "message": "Copy path"
+  },
+  "wbCopyValue": {
+    "message": "Copy value"
+  },
+  "wbPathCopied": {
+    "message": "Path copied: $PATH$",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
+  },
+  "wbValueCopied": {
+    "message": "Value copied"
+  },
+  "wbTextCopied": {
+    "message": "JSON copied"
+  },
+  "wbShowMore": {
+    "message": "Show more ($COUNT$ left)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "wbMatchesOne": {
+    "message": "1 match"
+  },
+  "wbMatchesMany": {
+    "message": "$COUNT$ matches",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "wbMatchesCapped": {
+    "message": "First $COUNT$ matches",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "wbBigTree": {
+    "message": "The tree is large, so it was expanded only down to level 3"
   }
 }

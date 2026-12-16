@@ -1,0 +1,336 @@
+/* The page reuses the design tokens, the buttons and the form controls of sidepanel.css.
+   Here only what is specific to the viewer. */
+
+:root {
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+
+  /* Colors of the JSON values. Keys use the brand color. */
+  --t-key: #2457c9;
+  --t-string: #0f7a55;
+  --t-number: #a8570a;
+  --t-bool: #7a3fd1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --t-key: #9cc0ff;
+    --t-string: #3dd6a0;
+    --t-number: #f5a524;
+    --t-bool: #c4a1ff;
+  }
+}
+
+.wb {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.wb-page {
+  margin-left: 2px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 550;
+}
+
+/* ---------- Toolbar ---------- */
+
+.wb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 16px;
+}
+
+/* ---------- Panes ---------- */
+
+.wb-main {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  min-height: 0;
+  padding: 0 16px 12px;
+}
+
+.wb-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.wb-pane.dropping {
+  border-color: var(--focus);
+  box-shadow: inset 0 0 0 1px var(--focus);
+}
+
+#wb-input {
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+  resize: none;
+  tab-size: 2;
+  white-space: pre;
+}
+
+#wb-input:focus-visible {
+  outline: none;
+}
+
+.wb-pane:focus-within {
+  border-color: var(--focus);
+}
+
+.wb-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 6px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.wb-search input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  padding: 6px 4px;
+  background: transparent;
+  border: 0;
+}
+
+.wb-search input[type="text"]:focus-visible {
+  outline: none;
+}
+
+.wb-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 8px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.wb-empty {
+  margin: 28px 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- Tree ---------- */
+
+.tree,
+.tree ul,
+.matches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tree ul {
+  margin-left: 11px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+
+.tree .row {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 1px 4px;
+  border-radius: var(--radius-sm);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.tree .row:hover,
+.tree .row:focus-within {
+  background: var(--raised);
+}
+
+.tree .toggle,
+.tree .spacer {
+  flex: none;
+  width: 18px;
+  height: 20px;
+}
+
+.tree .toggle {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tree .toggle svg {
+  transition: transform 100ms;
+}
+
+.tree .toggle[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+
+.tree .k {
+  flex: none;
+  color: var(--t-key);
+}
+
+.tree .colon {
+  flex: none;
+  margin-left: -4px;
+  color: var(--muted);
+}
+
+.tree .v {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.v.string {
+  color: var(--t-string);
+}
+
+.v.number {
+  color: var(--t-number);
+}
+
+.v.boolean {
+  color: var(--t-bool);
+}
+
+.v.null,
+.tree .summary {
+  color: var(--muted);
+}
+
+.tree .summary {
+  margin-left: 6px;
+  font-family: var(--font);
+  font-size: 12px;
+}
+
+.tree .actions {
+  display: flex;
+  flex: none;
+  margin-left: auto;
+  opacity: 0;
+}
+
+.tree .row:hover .actions,
+.tree .row:focus-within .actions {
+  opacity: 1;
+}
+
+.tree .actions .icon-btn {
+  width: 22px;
+  height: 22px;
+}
+
+.tree .more {
+  margin: 2px 0 2px 22px;
+  padding: 2px 8px;
+  background: transparent;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tree .more:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+
+/* ---------- Search results ---------- */
+
+.matches li + li {
+  margin-top: 1px;
+}
+
+.match {
+  display: grid;
+  gap: 1px;
+  width: 100%;
+  padding: 5px 8px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.match:hover {
+  background: var(--raised);
+}
+
+.match .path {
+  color: var(--t-key);
+  overflow-wrap: anywhere;
+}
+
+.match .v {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.matches-note {
+  padding: 6px 8px 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ---------- State bar ---------- */
+
+.wb-state {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 38px;
+  margin: 0;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.wb-state[data-kind="ok"] .icon {
+  color: var(--ok);
+}
+
+.wb-state[data-kind="error"] {
+  color: var(--danger);
+}
+
+.wb-state .detail {
+  color: var(--muted);
+}
+
+/* ---------- Narrow window ---------- */
+
+@media (max-width: 760px) {
+  .wb-main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+}

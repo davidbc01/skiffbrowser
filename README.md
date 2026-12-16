@@ -41,6 +41,7 @@ Most of what it does, a browser can already do somewhere in its menus. Skiff put
 - **Stacks.** Switch on the stacks you work with: Front end, Back end, Astro, Laravel, Node and TypeScript, DevOps, Security and Git. Each one adds its documentation links, its common commands to copy and its own tools to the palette. The commands of the stacks that are off are still found when you search.
 - **Your own commands.** Add the links you open every day and the texts you paste all the time.
 - **UTM link builder.** Add `utm_source`, `utm_medium`, `utm_campaign` and, if you want, `utm_term` and `utm_content` to any link. It starts with the address of your current tab, shows the result as you type and remembers your last source, medium and campaign.
+- **JSON viewer.** A page in its own tab, opened from the palette. Paste, drop or open a JSON file and explore it as a collapsible tree, with a different color for each type of value. Search keys and values, copy the path (like `$.users[0].name`) or the value of any node, and format or minify the text. If the JSON is invalid it tells you the line and the column. Big documents are drawn little by little, so the page stays fast.
 - **Quick tools.**
   - Open localhost:3000 or localhost:5173, or GitHub.
   - Copy the tab URL, the tab title, or the tab as a Markdown link. Copy all the tabs of the window as a Markdown list.
@@ -86,7 +87,7 @@ If the shortcut does nothing, another extension may be using it. You can change 
 
 ## Permissions and privacy
 
-Skiff asks for the minimum it needs, and each permission is tied to a feature. There is no server and no analytics, and the extension makes no network requests by itself. Your spaces and their notes, your stacks, your own commands and your last UTM values are stored in your browser.
+Skiff asks for the minimum it needs, and each permission is tied to a feature. There is no server and no analytics, and the extension makes no network requests by itself. Your spaces and their notes, your stacks, your own commands and your last UTM values are stored in your browser. The JSON you open in the viewer is never saved or sent anywhere.
 
 | Permission | Why it is needed |
 | --- | --- |
@@ -94,7 +95,7 @@ Skiff asks for the minimum it needs, and each permission is tied to a feature. T
 | `tabs` | Opens, duplicates, closes and reads the tabs used by commands, spaces and the UTM builder. |
 | `tabGroups` | Opens a space as a named tab group. |
 | `storage` | Saves your spaces, stacks, own commands and last UTM values in your browser. |
-| `clipboardRead`, `clipboardWrite` | Copy URLs, links and generated values, and transform the text of the clipboard. |
+| `clipboardRead`, `clipboardWrite` | Copy URLs, links and generated values, transform the text of the clipboard, and start the JSON viewer with the JSON you have copied. |
 | `browsingData` | Clears the cookies and storage of the current site. Only runs when you pick that command. |
 | Optional: all sites | Requested only the first time you take a screenshot, because capturing a tab needs it. |
 
@@ -107,6 +108,7 @@ The checks on Security Headers, SSL Labs and the other services open their page 
 - The JWT tool only decodes. It never checks the signature, so do not use it to decide whether a token can be trusted.
 - The security snippets and checks are for sites and servers that you own or that you have permission to test.
 - The UTM builder replaces any `utm_*` parameter the link already had and turns spaces into hyphens. It keeps upper and lower case, because analytics tools treat them as different values.
+- The JSON viewer reads numbers like the browser does, so integers bigger than 2^53 can lose precision in the tree. The text on the left is never changed unless you press Format or Minify.
 
 ## Development
 
@@ -118,7 +120,7 @@ npm run icons       # regenerates the PNG icons from scripts/generate-icons.mjs
 
 The source is TypeScript bundled with esbuild. Texts live in `extension/_locales/{en,es}/messages.json`, and the two files must have the same keys. The CI workflow runs the typecheck and the build on every push and pull request.
 
-The stacks are plain data in `src/catalog.ts`, the local tools live in `src/devtools.ts` and the UTM builder in `src/utm.ts`. Adding a link or a snippet to a stack is a one-line change.
+The stacks are plain data in `src/catalog.ts`, the local tools live in `src/devtools.ts` and the UTM builder in `src/utm.ts`. The JSON viewer is the page `extension/workbench.html`, with its code in `src/workbench.ts` and the logic that does not touch the page in `src/json.ts`. Adding a link or a snippet to a stack is a one-line change.
 
 ## Roadmap
 
@@ -130,7 +132,8 @@ The stacks are plain data in `src/catalog.ts`, the local tools live in `src/devt
 - [x] Stack profiles and your own commands
 - [x] Tools for developers, DevOps and security
 - [x] UTM link builder and quick notes for each space
-- [ ] Page with a JSON viewer and an API client
+- [x] JSON viewer in its own page
+- [ ] API client in the same page
 - [ ] Helper written in Rust (native messaging) with a local request inspector
 - [ ] Patched Chromium build (optional, at the very end)
 

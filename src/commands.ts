@@ -123,6 +123,13 @@ const baseCommands: Command[] = [
     icon: "compress",
     run: minifyClipboardJson,
   },
+  {
+    id: "open-json-viewer",
+    title: t("cmdOpenJsonViewer"),
+    icon: "braces",
+    // The page starts with the clipboard if it holds JSON
+    run: () => openTab(chrome.runtime.getURL("workbench.html#clipboard")),
+  },
   tools.tabTitle,
   tools.tabsMarkdown,
   tools.closeDuplicates,
