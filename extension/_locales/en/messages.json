@@ -433,5 +433,58 @@
   },
   "errNoWebTabs": {
     "message": "There are no website tabs in this window"
+  },
+  "tabUtm": {
+    "message": "UTM"
+  },
+  "utmIntro": {
+    "message": "Build a link with UTM parameters to see where your visits come from."
+  },
+  "utmUrl": {
+    "message": "Page address"
+  },
+  "utmSource": {
+    "message": "Source"
+  },
+  "utmMedium": {
+    "message": "Medium"
+  },
+  "utmCampaign": {
+    "message": "Campaign"
+  },
+  "utmTerm": {
+    "message": "Term (optional)"
+  },
+  "utmContent": {
+    "message": "Content (optional)"
+  },
+  "utmResult": {
+    "message": "Result"
+  },
+  "utmCopy": {
+    "message": "Copy link"
+  },
+  "utmNew": {
+    "message": "New link"
+  },
+  "statusLinkCopied": {
+    "message": "Link copied"
+  },
+  "errUtmNoUrl": {
+    "message": "Enter the address of the page"
+  },
+  "errUtmMissing": {
+    "message": "Source, medium and campaign are required"
+  },
+  "spaceNotesPlaceholder": {
+    "message": "Notes (optional)"
+  },
+  "cmdCopySpaceNotes": {
+    "message": "Copy notes: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }

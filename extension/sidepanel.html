@@ -38,6 +38,10 @@
           <span class="icon" data-icon="layers" data-size="16"></span>
           <span data-i18n="tabProfiles">Stacks</span>
         </button>
+        <button id="tab-utm" type="button" aria-pressed="false">
+          <span class="icon" data-icon="link" data-size="16"></span>
+          <span data-i18n="tabUtm">UTM</span>
+        </button>
       </nav>
 
       <div class="views">
@@ -89,6 +93,12 @@
               data-i18n-placeholder="spaceUrlsPlaceholder"
               placeholder="One URL per line"
             ></textarea>
+            <textarea
+              id="space-notes"
+              rows="3"
+              data-i18n-placeholder="spaceNotesPlaceholder"
+              placeholder="Notes (optional)"
+            ></textarea>
             <div class="form-actions">
               <button type="submit" class="btn primary" data-i18n="saveButton">Save</button>
               <button type="button" id="space-cancel" class="btn" data-i18n="cancelButton">Cancel</button>
@@ -123,6 +133,65 @@
               <button type="button" id="custom-cancel" class="btn" data-i18n="cancelButton">Cancel</button>
             </div>
           </form>
+        </section>
+
+        <section id="view-utm" hidden>
+          <p class="intro" data-i18n="utmIntro">Build a link with UTM parameters.</p>
+          <form id="utm-form" class="form first">
+            <label class="field-label">
+              <span data-i18n="utmUrl">Page address</span>
+              <input id="utm-url" type="text" placeholder="example.com/landing" autocomplete="off" />
+            </label>
+            <label class="field-label">
+              <span data-i18n="utmSource">Source</span>
+              <input id="utm-source" type="text" list="utm-sources" placeholder="linkedin" autocomplete="off" />
+            </label>
+            <label class="field-label">
+              <span data-i18n="utmMedium">Medium</span>
+              <input id="utm-medium" type="text" list="utm-mediums" placeholder="social" autocomplete="off" />
+            </label>
+            <label class="field-label">
+              <span data-i18n="utmCampaign">Campaign</span>
+              <input id="utm-campaign" type="text" placeholder="spring-launch" autocomplete="off" />
+            </label>
+            <label class="field-label">
+              <span data-i18n="utmTerm">Term (optional)</span>
+              <input id="utm-term" type="text" autocomplete="off" />
+            </label>
+            <label class="field-label">
+              <span data-i18n="utmContent">Content (optional)</span>
+              <input id="utm-content" type="text" autocomplete="off" />
+            </label>
+            <label class="field-label">
+              <span data-i18n="utmResult">Result</span>
+              <textarea id="utm-result" rows="4" readonly></textarea>
+            </label>
+            <div class="form-actions">
+              <button type="submit" id="utm-copy" class="btn primary">
+                <span class="icon" data-icon="copy" data-size="16"></span>
+                <span data-i18n="utmCopy">Copy link</span>
+              </button>
+              <button type="button" id="utm-reset" class="btn" data-i18n="utmNew">New link</button>
+            </div>
+          </form>
+          <datalist id="utm-sources">
+            <option value="x"></option>
+            <option value="linkedin"></option>
+            <option value="youtube"></option>
+            <option value="newsletter"></option>
+            <option value="github"></option>
+            <option value="devto"></option>
+            <option value="reddit"></option>
+            <option value="producthunt"></option>
+          </datalist>
+          <datalist id="utm-mediums">
+            <option value="social"></option>
+            <option value="email"></option>
+            <option value="cpc"></option>
+            <option value="referral"></option>
+            <option value="video"></option>
+            <option value="organic"></option>
+          </datalist>
         </section>
       </div>
 

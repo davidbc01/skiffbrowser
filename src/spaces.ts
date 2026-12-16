@@ -4,13 +4,15 @@ export type Space = {
   id: string;
   name: string;
   urls: string[];
+  // Quick notes about the space (optional)
+  notes?: string;
 };
 
 // Export file format (no ids: they are generated on import)
 export type ExportFile = {
   app: "skiff";
   version: 1;
-  spaces: { name: string; urls: string[] }[];
+  spaces: { name: string; urls: string[]; notes?: string }[];
 };
 
 const STORAGE_KEY = "spaces";
@@ -64,13 +66,13 @@ export function buildExport(spaces: Space[]): string {
   const data: ExportFile = {
     app: "skiff",
     version: 1,
-    spaces: spaces.map(({ name, urls }) => ({ name, urls })),
+    spaces: spaces.map(({ name, urls, notes }) => ({ name, urls, ...(notes ? { notes } : {}) })),
   };
   return JSON.stringify(data, null, 2);
 }
 
 // Validates the text of an import file and returns the spaces it contains
-export function parseImport(text: string): { name: string; urls: string[] }[] {
+export function parseImport(text: string): { name: string; urls: string[]; notes?: string }[] {
   let data: unknown;
   try {
     data = JSON.parse(text);
@@ -82,7 +84,7 @@ export function parseImport(text: string): { name: string; urls: string[] }[] {
   if (!Array.isArray(list)) throw new Error(t("errNoSpacesList"));
 
   return list.map((item, index) => {
-    const { name, urls } = (item ?? {}) as { name?: unknown; urls?: unknown };
+    const { name, urls, notes } = (item ?? {}) as { name?: unknown; urls?: unknown; notes?: unknown };
     const valid =
       typeof name === "string" &&
       name.trim() !== "" &&
@@ -96,14 +98,16 @@ export function parseImport(text: string): { name: string; urls: string[] }[] {
         .map((url) => url.trim())
         .filter(Boolean)
         .map(normalizeUrl),
+      ...(typeof notes === "string" && notes.trim() ? { notes: notes.trim() } : {}),
     };
   });
 }
 
 // Merges imported spaces into the existing ones: same name (case-insensitive) = its URLs are updated
+// (and its notes too, when the imported space has them)
 export function mergeSpaces(
   current: Space[],
-  incoming: { name: string; urls: string[] }[],
+  incoming: { name: string; urls: string[]; notes?: string }[],
 ): { spaces: Space[]; added: number; updated: number } {
   const spaces = [...current];
   let added = 0;
@@ -112,10 +116,10 @@ export function mergeSpaces(
   for (const item of incoming) {
     const index = spaces.findIndex((s) => s.name.toLowerCase() === item.name.toLowerCase());
     if (index >= 0) {
-      spaces[index] = { ...spaces[index], urls: item.urls };
+      spaces[index] = { ...spaces[index], urls: item.urls, ...(item.notes ? { notes: item.notes } : {}) };
       updated++;
     } else {
-      spaces.push({ id: crypto.randomUUID(), name: item.name, urls: item.urls });
+      spaces.push({ id: crypto.randomUUID(), name: item.name, urls: item.urls, ...(item.notes ? { notes: item.notes } : {}) });
       added++;
     }
   }

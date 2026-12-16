@@ -36,10 +36,11 @@ Most of what it does, a browser can already do somewhere in its menus. Skiff put
 ## Features
 
 - **Command palette.** Press `Ctrl+Shift+K`, type, press `Enter`. Accent-insensitive search, arrow keys to move, `Esc` to clear.
-- **Spaces.** A saved set of URLs that opens as one tab group, with the name of the space as the group title. A routine is just a space.
+- **Spaces.** A saved set of URLs that opens as one tab group, with the name of the space as the group title. A routine is just a space. Each space can have quick notes, and the palette can copy them.
 - **Templates.** Start a space from a ready-made routine: daily check-in, weekly review, launch day, content day, or an Astro or Laravel development setup.
 - **Stacks.** Switch on the stacks you work with: Front end, Back end, Astro, Laravel, Node and TypeScript, DevOps, Security and Git. Each one adds its documentation links, its common commands to copy and its own tools to the palette. The commands of the stacks that are off are still found when you search.
 - **Your own commands.** Add the links you open every day and the texts you paste all the time.
+- **UTM link builder.** Add `utm_source`, `utm_medium`, `utm_campaign` and, if you want, `utm_term` and `utm_content` to any link. It starts with the address of your current tab, shows the result as you type and remembers your last source, medium and campaign.
 - **Quick tools.**
   - Open localhost:3000 or localhost:5173, or GitHub.
   - Copy the tab URL, the tab title, or the tab as a Markdown link. Copy all the tabs of the window as a Markdown list.
@@ -57,7 +58,7 @@ Most of what it does, a browser can already do somewhere in its menus. Skiff put
   - Copy a random secret (64 hex characters) or a strong password, generated with the browser's secure random generator.
   - SHA-256 hash of the clipboard.
   - Check the site of the current tab on Security Headers, SSL Labs, Observatory, VirusTotal, PageSpeed, DNS Checker or the Wayback Machine.
-- **Import and export.** Back up your spaces as a JSON file and move them between browsers.
+- **Import and export.** Back up your spaces, with their notes, as a JSON file and move them between browsers.
 - **Light and dark themes.** It follows the theme of your system.
 - **English and Spanish.** The interface uses your browser language.
 
@@ -85,14 +86,14 @@ If the shortcut does nothing, another extension may be using it. You can change 
 
 ## Permissions and privacy
 
-Skiff asks for the minimum it needs, and each permission is tied to a feature. There is no server and no analytics, and the extension makes no network requests by itself. Your spaces, your stacks and your own commands are stored in your browser.
+Skiff asks for the minimum it needs, and each permission is tied to a feature. There is no server and no analytics, and the extension makes no network requests by itself. Your spaces and their notes, your stacks, your own commands and your last UTM values are stored in your browser.
 
 | Permission | Why it is needed |
 | --- | --- |
 | `sidePanel` | Shows the palette in the browser side panel. |
-| `tabs` | Opens, duplicates, closes and reads the tabs used by commands and spaces. |
+| `tabs` | Opens, duplicates, closes and reads the tabs used by commands, spaces and the UTM builder. |
 | `tabGroups` | Opens a space as a named tab group. |
-| `storage` | Saves your spaces, stacks and own commands in your browser. |
+| `storage` | Saves your spaces, stacks, own commands and last UTM values in your browser. |
 | `clipboardRead`, `clipboardWrite` | Copy URLs, links and generated values, and transform the text of the clipboard. |
 | `browsingData` | Clears the cookies and storage of the current site. Only runs when you pick that command. |
 | Optional: all sites | Requested only the first time you take a screenshot, because capturing a tab needs it. |
@@ -105,6 +106,7 @@ The checks on Security Headers, SSL Labs and the other services open their page 
 - Clearing site data affects only the origin of the active tab.
 - The JWT tool only decodes. It never checks the signature, so do not use it to decide whether a token can be trusted.
 - The security snippets and checks are for sites and servers that you own or that you have permission to test.
+- The UTM builder replaces any `utm_*` parameter the link already had and turns spaces into hyphens. It keeps upper and lower case, because analytics tools treat them as different values.
 
 ## Development
 
@@ -116,7 +118,7 @@ npm run icons       # regenerates the PNG icons from scripts/generate-icons.mjs
 
 The source is TypeScript bundled with esbuild. Texts live in `extension/_locales/{en,es}/messages.json`, and the two files must have the same keys. The CI workflow runs the typecheck and the build on every push and pull request.
 
-The stacks are plain data in `src/catalog.ts`, and the local tools live in `src/devtools.ts`. Adding a link or a snippet to a stack is a one-line change.
+The stacks are plain data in `src/catalog.ts`, the local tools live in `src/devtools.ts` and the UTM builder in `src/utm.ts`. Adding a link or a snippet to a stack is a one-line change.
 
 ## Roadmap
 
@@ -127,7 +129,7 @@ The stacks are plain data in `src/catalog.ts`, and the local tools live in `src/
 - [x] Quick tools and space templates
 - [x] Stack profiles and your own commands
 - [x] Tools for developers, DevOps and security
-- [ ] UTM link builder and quick notes for each space
+- [x] UTM link builder and quick notes for each space
 - [ ] Page with a JSON viewer and an API client
 - [ ] Helper written in Rust (native messaging) with a local request inspector
 - [ ] Patched Chromium build (optional, at the very end)
