@@ -25,7 +25,7 @@ export async function saveSpaces(spaces: Space[]): Promise<void> {
 }
 
 // Adds the protocol if missing: http for localhost, https for everything else
-function normalizeUrl(raw: string): string {
+export function normalizeUrl(raw: string): string {
   if (/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)) return raw;
   if (/^(localhost|127\.0\.0\.1)(:|\/|$)/i.test(raw)) return `http://${raw}`;
   return `https://${raw}`;
