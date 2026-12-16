@@ -640,5 +640,140 @@
   },
   "wbBigTree": {
     "message": "The tree is large, so it was expanded only down to level 3"
+  },
+  "cmdOpenApiClient": {
+    "message": "Open API client"
+  },
+  "apiTitle": {
+    "message": "API client"
+  },
+  "apiMethod": {
+    "message": "Method"
+  },
+  "apiUrlLabel": {
+    "message": "Address"
+  },
+  "apiUrlPlaceholder": {
+    "message": "https://api.example.com/users"
+  },
+  "apiSend": {
+    "message": "Send"
+  },
+  "apiHeaders": {
+    "message": "Headers"
+  },
+  "apiAddHeader": {
+    "message": "Add header"
+  },
+  "apiHeaderName": {
+    "message": "Name"
+  },
+  "apiHeaderValue": {
+    "message": "Value"
+  },
+  "apiRemoveHeader": {
+    "message": "Remove header"
+  },
+  "apiBody": {
+    "message": "Body"
+  },
+  "apiBodyPlaceholder": {
+    "message": "Request body (JSON, text…)"
+  },
+  "apiNoBody": {
+    "message": "$METHOD$ requests have no body.",
+    "placeholders": {
+      "method": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiEmpty": {
+    "message": "Send a request to see the response here."
+  },
+  "apiMeta": {
+    "message": "Time: $TIME$. Size: $SIZE$.",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "size": {
+        "content": "$2"
+      }
+    }
+  },
+  "apiResponseHeaders": {
+    "message": "Response headers ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiBodyEmpty": {
+    "message": "The response has no body."
+  },
+  "apiBinary": {
+    "message": "Binary response ($TYPE$). It is not shown.",
+    "placeholders": {
+      "type": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiTruncated": {
+    "message": "Showing the first $COUNT$ characters.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiBodyCopied": {
+    "message": "Response copied"
+  },
+  "apiOpenInViewer": {
+    "message": "Open in JSON viewer"
+  },
+  "apiErrNoUrl": {
+    "message": "Enter the address to call"
+  },
+  "apiErrInvalidUrl": {
+    "message": "That address is not valid. Use http:// or https://"
+  },
+  "apiErrHeader": {
+    "message": "The header \"$NAME$\" is not valid",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiErrPermission": {
+    "message": "Skiff needs your permission to call $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiErrNetwork": {
+    "message": "Could not reach $HOST$. Check the address and that the server is running.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiErrTimeout": {
+    "message": "No response after $SECONDS$ seconds",
+    "placeholders": {
+      "seconds": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiCancelled": {
+    "message": "Request cancelled"
   }
 }

@@ -2,6 +2,18 @@
 
 All notable changes to Skiff Browser are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.12.0]
+
+### Added
+- API client in the second tab of the JSON viewer page, opened with the "Open API client" command. Pick a method, type the address, add headers and a body, and send. It shows the status, the time, the size, the response headers and the body, formatted if it is JSON.
+- Buttons to copy the response and to open it in the JSON viewer.
+- A JSON body gets a JSON content type unless you set one. A request with no answer after 30 seconds is cancelled, and you can cancel one yourself while it is on its way.
+- The permission is asked for one host at a time, the first time you call it, and it covers every port of that host.
+
+### Changed
+- The page now has two tabs, JSON and API, and the title of the browser tab follows the one you are on.
+- Requests are sent without cookies, and nothing is saved.
+
 ## [0.11.0]
 
 ### Added

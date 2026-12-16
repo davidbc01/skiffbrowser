@@ -640,5 +640,140 @@
   },
   "wbBigTree": {
     "message": "El árbol es grande, así que solo se ha expandido hasta el nivel 3"
+  },
+  "cmdOpenApiClient": {
+    "message": "Abrir cliente de APIs"
+  },
+  "apiTitle": {
+    "message": "Cliente de APIs"
+  },
+  "apiMethod": {
+    "message": "Método"
+  },
+  "apiUrlLabel": {
+    "message": "Dirección"
+  },
+  "apiUrlPlaceholder": {
+    "message": "https://api.ejemplo.com/usuarios"
+  },
+  "apiSend": {
+    "message": "Enviar"
+  },
+  "apiHeaders": {
+    "message": "Cabeceras"
+  },
+  "apiAddHeader": {
+    "message": "Añadir cabecera"
+  },
+  "apiHeaderName": {
+    "message": "Nombre"
+  },
+  "apiHeaderValue": {
+    "message": "Valor"
+  },
+  "apiRemoveHeader": {
+    "message": "Quitar cabecera"
+  },
+  "apiBody": {
+    "message": "Cuerpo"
+  },
+  "apiBodyPlaceholder": {
+    "message": "Cuerpo de la petición (JSON, texto…)"
+  },
+  "apiNoBody": {
+    "message": "Las peticiones $METHOD$ no llevan cuerpo.",
+    "placeholders": {
+      "method": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiEmpty": {
+    "message": "Envía una petición para ver aquí la respuesta."
+  },
+  "apiMeta": {
+    "message": "Tiempo: $TIME$. Tamaño: $SIZE$.",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "size": {
+        "content": "$2"
+      }
+    }
+  },
+  "apiResponseHeaders": {
+    "message": "Cabeceras de la respuesta ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiBodyEmpty": {
+    "message": "La respuesta no tiene cuerpo."
+  },
+  "apiBinary": {
+    "message": "Respuesta binaria ($TYPE$). No se muestra.",
+    "placeholders": {
+      "type": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiTruncated": {
+    "message": "Se muestran los primeros $COUNT$ caracteres.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiBodyCopied": {
+    "message": "Respuesta copiada"
+  },
+  "apiOpenInViewer": {
+    "message": "Abrir en el visor de JSON"
+  },
+  "apiErrNoUrl": {
+    "message": "Escribe la dirección a la que llamar"
+  },
+  "apiErrInvalidUrl": {
+    "message": "Esa dirección no es válida. Usa http:// o https://"
+  },
+  "apiErrHeader": {
+    "message": "La cabecera \"$NAME$\" no es válida",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiErrPermission": {
+    "message": "Skiff necesita tu permiso para llamar a $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiErrNetwork": {
+    "message": "No se ha podido conectar con $HOST$. Revisa la dirección y que el servidor esté en marcha.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiErrTimeout": {
+    "message": "Sin respuesta tras $SECONDS$ segundos",
+    "placeholders": {
+      "seconds": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiCancelled": {
+    "message": "Petición cancelada"
   }
 }

@@ -130,6 +130,12 @@ const baseCommands: Command[] = [
     // The page starts with the clipboard if it holds JSON
     run: () => openTab(chrome.runtime.getURL("workbench.html#clipboard")),
   },
+  {
+    id: "open-api-client",
+    title: t("cmdOpenApiClient"),
+    icon: "server",
+    run: () => openTab(chrome.runtime.getURL("workbench.html#api")),
+  },
   tools.tabTitle,
   tools.tabsMarkdown,
   tools.closeDuplicates,
