@@ -20,9 +20,11 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/palette.png" width="300" alt="Skiff command palette" />
+  <img src="docs/screenshots/palette.png" width="250" alt="Skiff command palette" />
   &nbsp;&nbsp;
-  <img src="docs/screenshots/spaces.png" width="300" alt="Skiff spaces" />
+  <img src="docs/screenshots/stacks.png" width="250" alt="Skiff stacks" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/spaces.png" width="250" alt="Skiff spaces" />
 </p>
 
 ## What is Skiff?

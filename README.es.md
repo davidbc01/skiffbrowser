@@ -20,9 +20,11 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/palette.png" width="300" alt="Paleta de comandos de Skiff" />
+  <img src="docs/screenshots/palette.png" width="250" alt="Paleta de comandos de Skiff" />
   &nbsp;&nbsp;
-  <img src="docs/screenshots/spaces.png" width="300" alt="Espacios de Skiff" />
+  <img src="docs/screenshots/stacks.png" width="250" alt="Stacks de Skiff" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/spaces.png" width="250" alt="Espacios de Skiff" />
 </p>
 
 ## ¿Qué es Skiff?
