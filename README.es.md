@@ -43,7 +43,7 @@ Casi todo lo que hace, un navegador ya lo puede hacer en algún menú. Skiff lo 
 - **Constructor de enlaces UTM.** Añade `utm_source`, `utm_medium`, `utm_campaign` y, si quieres, `utm_term` y `utm_content` a cualquier enlace. Empieza con la dirección de tu pestaña actual, enseña el resultado mientras escribes y recuerda tu última fuente, medio y campaña.
 - **Visor de JSON.** Una página en su propia pestaña, que se abre desde la paleta. Pega, suelta o abre un archivo JSON y explóralo como un árbol que se pliega y se despliega, con un color distinto para cada tipo de valor. Busca claves y valores, copia la ruta (como `$.users[0].name`) o el valor de cualquier nodo, y formatea o minifica el texto. Si el JSON no es válido, te dice la línea y la columna. Los documentos grandes se dibujan poco a poco, así que la página va fluida.
 - **Cliente de APIs.** La segunda pestaña de la misma página, que se abre desde la paleta. Elige el método, escribe la dirección, añade cabeceras y un cuerpo, y pulsa Enviar (o `Ctrl+Enter`). Ves el estado, el tiempo, el tamaño, las cabeceras de la respuesta y el cuerpo, formateado si es JSON, y puedes pasar la respuesta al visor de JSON. Las peticiones salen sin cookies y no se guarda nada.
-- **Ayudante (opcional).** Un programa pequeño escrito en Rust que se ejecuta en tu equipo y con el que Skiff habla mediante native messaging. Es la base de un inspector local de peticiones. De momento solo contesta a un ping, y la pestaña Inspector de la misma página te dice si está instalado y te da el comando para instalarlo. Nada más en Skiff lo necesita.
+- **Inspector de peticiones (necesita el ayudante).** La tercera pestaña de la misma página. El ayudante es un programa pequeño escrito en Rust que se ejecuta en tu equipo y con el que Skiff habla mediante native messaging. Inicia un proxy inverso delante de tu servidor local (por ejemplo, el puerto 8080 delante de `localhost:3000`), usa tu aplicación a través del proxy y la pestaña lista cada petición: método, ruta, estado, tiempo, cabeceras y cuerpos, con el JSON indentado. Filtra la lista, copia una petición como cURL, copia el cuerpo de una respuesta o ábrelo en el visor de JSON. La pestaña también te dice si el ayudante está instalado y te da el comando para instalarlo. Nada más en Skiff necesita el ayudante.
 - **Herramientas rápidas.**
   - Abrir localhost:3000 o localhost:5173, o GitHub.
   - Copiar la URL de la pestaña, su título, o la pestaña como enlace Markdown. Copiar todas las pestañas de la ventana como lista Markdown.
@@ -89,11 +89,11 @@ Si el atajo no hace nada, puede que otra extensión lo esté usando. Puedes camb
 
 ### El ayudante (opcional, Windows)
 
-Necesitas [Rust](https://rustup.rs). Abre la pestaña Inspector de Skiff (el comando "Abrir inspector de peticiones" de la paleta): te enseña el comando exacto para tu instalación. Compila el ayudante y lo registra en Brave, Chrome y Edge solo para tu extensión. Más detalles en [helper/README.md](helper/README.md).
+Necesitas [Rust](https://rustup.rs). Abre la pestaña Inspector de Skiff (el comando "Abrir inspector de peticiones" de la paleta): te enseña el comando exacto para tu instalación. Compila el ayudante y lo registra en Brave, Chrome y Edge solo para tu extensión. Después de actualizar Skiff, ejecuta el comando otra vez para recompilar el ayudante. Más detalles en [helper/README.md](helper/README.md).
 
 ## Permisos y privacidad
 
-Skiff pide lo mínimo que necesita y cada permiso está ligado a una función. No hay servidor ni analíticas, y la extensión no hace peticiones de red por sí sola. El cliente de APIs solo envía la petición que escribes, cuando pulsas Enviar, y sin cookies. Tus espacios y sus notas, tus stacks, tus comandos propios y tus últimos valores UTM se guardan en tu navegador. El JSON que abres en el visor y las peticiones y respuestas del cliente de APIs nunca se guardan ni se envían a ningún otro sitio. El ayudante se ejecuta en tu equipo, y solo la extensión Skiff con el ID para el que lo instalaste puede arrancarlo.
+Skiff pide lo mínimo que necesita y cada permiso está ligado a una función. No hay servidor ni analíticas, y la extensión no hace peticiones de red por sí sola. El cliente de APIs solo envía la petición que escribes, cuando pulsas Enviar, y sin cookies. Tus espacios y sus notas, tus stacks, tus comandos propios y tus últimos valores UTM se guardan en tu navegador. El JSON que abres en el visor y las peticiones y respuestas del cliente de APIs y del inspector nunca se guardan ni se envían a ningún otro sitio: el inspector las guarda solo en la memoria de su pestaña. El ayudante se ejecuta en tu equipo, y solo la extensión Skiff con el ID para el que lo instalaste puede arrancarlo. Su proxy escucha solo en tu propio equipo (127.0.0.1) y solo reenvía a direcciones de tu propio equipo.
 
 | Permiso | Para qué se necesita |
 | --- | --- |
@@ -103,7 +103,7 @@ Skiff pide lo mínimo que necesita y cada permiso está ligado a una función. N
 | `storage` | Guarda tus espacios, stacks, comandos propios y últimos valores UTM en tu navegador. |
 | `clipboardRead`, `clipboardWrite` | Copiar URLs, enlaces y valores generados, transformar el texto del portapapeles y arrancar el visor de JSON con el JSON que has copiado. |
 | `browsingData` | Borra las cookies y el almacenamiento del sitio actual. Solo se ejecuta cuando eliges ese comando. |
-| `nativeMessaging` | Habla con el ayudante de Skiff, un programa que instalas tú. No pasa nada hasta que lo instalas. |
+| `nativeMessaging` | Habla con el ayudante de Skiff, un programa que instalas tú. No pasa nada hasta que lo instalas y arrancas el proxy desde la pestaña Inspector. |
 | Opcional: otros sitios | Solo se pide cuando una función lo necesita: todos los sitios la primera vez que haces una captura, y un servidor cada vez, la primera vez que lo llamas desde el cliente de APIs. |
 
 Las comprobaciones en Security Headers, SSL Labs y los demás servicios abren su página en una pestaña nueva, con la dirección del sitio en el que estás. Solo se ejecutan cuando las eliges. La página que se abre pertenece a ese servicio, así que se aplica su propia política de privacidad.
@@ -119,6 +119,8 @@ Las comprobaciones en Security Headers, SSL Labs y los demás servicios abren su
 - El cliente de APIs pide permiso para un servidor cada vez, y el permiso cubre todos los puertos de ese servidor (permitir `localhost` cubre `localhost:3000` y `localhost:5173`). Una petición sin respuesta tras 30 segundos se cancela.
 - El cliente de APIs no envía cookies, y el navegador decide él mismo algunas cabeceras (como `Cookie`, `Host` u `Origin`), así que no se pueden fijar. Las respuestas se leen como texto UTF-8, los archivos binarios no se muestran y solo se dibujan los primeros 500 000 caracteres de un cuerpo.
 - Llama solo a APIs que sean tuyas o que tengas permiso para usar.
+- El inspector lee solo http plano (no https) y solo servidores de tu propio equipo. Abre `http://localhost:<puerto del proxy>` en tu navegador en lugar de la dirección de tu servidor. El proxy pide a tu servidor respuestas sin comprimir y cambia la cabecera `Host` por la del servidor. La lista guarda las últimas 500 peticiones y muestra los primeros 100 KB de cada cuerpo; los cuerpos binarios o comprimidos no se muestran. Los WebSockets y la recarga en caliente (como la de Vite) pasan por el proxy, pero sus mensajes no se registran. El proxy funciona mientras la pestaña Inspector está abierta, e iniciarlo vacía la lista.
+- Usa el inspector solo con servidores que sean tuyos o que tengas permiso para probar. Copiar como cURL usa comillas de bash: en PowerShell, escribe `curl.exe` y funciona igual.
 - El ayudante solo está probado en Windows por ahora. El instalador es un script de PowerShell y registra el ayudante para el usuario actual, así que no necesita permisos de administrador.
 
 ## Desarrollo
@@ -131,7 +133,7 @@ npm run icons       # regenera los iconos PNG desde scripts/generate-icons.mjs
 
 El código es TypeScript empaquetado con esbuild. Los textos están en `extension/_locales/{en,es}/messages.json`, y los dos archivos deben tener las mismas claves. El CI ejecuta la comprobación de tipos y la compilación en cada push y pull request.
 
-Los stacks son datos simples en `src/catalog.ts`, las herramientas locales están en `src/devtools.ts` y el constructor de UTM en `src/utm.ts`. La página con el visor de JSON, el cliente de APIs y el inspector es `extension/workbench.html`, con su código en `src/workbench.ts` (la página y el visor), `src/apiclient.ts` (el cliente) y `src/inspector.ts` (el estado del ayudante). La lógica que no toca la página está en `src/json.ts`, `src/api.ts` y `src/helper.ts`. Añadir un enlace o un comando a un stack es cambiar una línea.
+Los stacks son datos simples en `src/catalog.ts`, las herramientas locales están en `src/devtools.ts` y el constructor de UTM en `src/utm.ts`. La página con el visor de JSON, el cliente de APIs y el inspector es `extension/workbench.html`, con su código en `src/workbench.ts` (la página y el visor), `src/apiclient.ts` (el cliente) y `src/inspector.ts` (el inspector). La lógica que no toca la página está en `src/json.ts`, `src/api.ts`, `src/helper.ts` (hablar con el ayudante) y `src/inspect.ts` (el registro de peticiones). Añadir un enlace o un comando a un stack es cambiar una línea.
 
 El ayudante es un proyecto de Rust aparte en `helper/`, con sus propias comprobaciones:
 
@@ -155,7 +157,7 @@ cargo fmt --check
 - [x] Visor de JSON en su propia página
 - [x] Cliente de APIs en la misma página
 - [x] Ayudante en Rust, conectado mediante native messaging
-- [ ] Inspector local de peticiones en el ayudante (proxy inverso para tu servidor de desarrollo)
+- [x] Inspector de peticiones: proxy inverso para tu servidor de desarrollo, en el ayudante
 - [ ] Versión parcheada de Chromium (opcional, al final del todo)
 
 ## Contribuir

@@ -68,3 +68,35 @@ export async function pingHelper(): Promise<{ version: string }> {
   if (!isPong(answer)) throw new HelperFailure("other", "unexpected answer");
   return { version: answer.version };
 }
+
+// A connection that stays open, for the messages the helper sends by itself (the log of the proxy)
+export type Connection = {
+  send: (message: object) => void;
+  close: () => void;
+};
+
+// `onClose` runs only when the helper or the browser ends the connection, not after `close()`
+export function connectHelper(handlers: {
+  onMessage: (message: unknown) => void;
+  onClose: (failure: HelperFailure | null) => void;
+}): Connection {
+  const port = chrome.runtime.connectNative(HOST_NAME);
+  let closed = false;
+
+  port.onMessage.addListener((message: unknown) => handlers.onMessage(message));
+  port.onDisconnect.addListener(() => {
+    if (closed) return;
+    closed = true;
+    const message = chrome.runtime.lastError?.message;
+    handlers.onClose(message ? new HelperFailure(classifyFailure(message), message) : null);
+  });
+
+  return {
+    send: (message) => port.postMessage(message),
+    close: () => {
+      if (closed) return;
+      closed = true;
+      port.disconnect();
+    },
+  };
+}
