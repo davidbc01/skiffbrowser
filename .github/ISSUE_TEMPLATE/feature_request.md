@@ -1,13 +1,13 @@
 ---
-name: Idea o mejora
-about: Propón una función nueva
+name: Idea or improvement
+about: Suggest a new feature
 labels: enhancement
 ---
 
-## Qué problema resuelve
+## What problem does it solve
 
-¿Qué te cuesta hoy en tu día a día como desarrollador o emprendedor?
+What slows you down today in your day-to-day work as a developer or entrepreneur?
 
-## Cómo te imaginas la solución
+## How do you picture the solution
 
-## Alternativas que has probado
+## Alternatives you have tried

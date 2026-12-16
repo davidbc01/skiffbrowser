@@ -1,4 +1,5 @@
 import { getCommands, type Command } from "./commands";
+import { applyTranslations, t, tn } from "./i18n";
 import {
   buildExport,
   loadSpaces,
@@ -37,19 +38,19 @@ let selected = 0;
 let spaces: Space[] = [];
 let editingId: string | null = null;
 
+applyTranslations();
+
 const setStatus = (text: string) => {
   status.textContent = text;
 };
 
-const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
-
 const errorMessage = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
-// Quita tildes y pasa a minúsculas para buscar sin complicaciones
+// Strips accents and lowercases so searching is forgiving
 const normalize = (text: string) =>
   text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
-/* ---------- Vistas ---------- */
+/* ---------- Views ---------- */
 
 function showView(view: "palette" | "spaces"): void {
   const isPalette = view === "palette";
@@ -64,14 +65,14 @@ function showView(view: "palette" | "spaces"): void {
 tabPalette.addEventListener("click", () => showView("palette"));
 tabSpaces.addEventListener("click", () => showView("spaces"));
 
-/* ---------- Paleta ---------- */
+/* ---------- Palette ---------- */
 
-// Con quiet = true no se toca el mensaje de estado (se usa al recargar datos)
+// With quiet = true the status message is left alone (used when reloading data)
 function applyFilter(query: string, quiet = false): void {
   const q = normalize(query.trim());
   filtered = q ? commands.filter((c) => normalize(c.title).includes(q)) : commands;
   selected = 0;
-  if (!quiet) setStatus(filtered.length ? "" : "Sin resultados");
+  if (!quiet) setStatus(filtered.length ? "" : t("statusNoResults"));
   renderResults();
 }
 
@@ -91,9 +92,9 @@ function renderResults(): void {
 async function runCommand(cmd: Command): Promise<void> {
   try {
     await cmd.run();
-    setStatus(`Hecho: ${cmd.title}`);
+    setStatus(t("statusDone", cmd.title));
   } catch (error) {
-    setStatus(`Error: ${errorMessage(error)}`);
+    setStatus(t("statusError", errorMessage(error)));
   }
 }
 
@@ -116,7 +117,7 @@ input.addEventListener("keydown", (event) => {
   }
 });
 
-/* ---------- Espacios ---------- */
+/* ---------- Spaces ---------- */
 
 function button(label: string, onClick: () => void, className = ""): HTMLButtonElement {
   const el = document.createElement("button");
@@ -131,7 +132,7 @@ function renderSpaces(): void {
   if (spaces.length === 0) {
     const empty = document.createElement("li");
     empty.className = "empty";
-    empty.textContent = "Todavía no tienes espacios. Crea el primero abajo.";
+    empty.textContent = t("noSpaces");
     spaceList.replaceChildren(empty);
     return;
   }
@@ -147,21 +148,21 @@ function renderSpaces(): void {
       name.textContent = space.name;
       const count = document.createElement("div");
       count.className = "count";
-      count.textContent = `${space.urls.length} ${plural(space.urls.length, "URL", "URLs")}`;
+      count.textContent = tn(space.urls.length, "countUrlsOne", "countUrlsMany");
       info.append(name, count);
 
       const actions = document.createElement("div");
       actions.className = "actions";
       actions.append(
-        button("Abrir", () =>
+        button(t("openButton"), () =>
           void runCommand({
             id: space.id,
-            title: `Abrir espacio: ${space.name}`,
+            title: t("cmdOpenSpace", space.name),
             run: () => openSpace(space),
           }),
         ),
-        button("Editar", () => startEditing(space)),
-        button("Borrar", () => void removeSpace(space), "danger"),
+        button(t("editButton"), () => startEditing(space)),
+        button(t("deleteButton"), () => void removeSpace(space), "danger"),
       );
 
       li.append(info, actions);
@@ -172,23 +173,23 @@ function renderSpaces(): void {
 
 function resetForm(): void {
   editingId = null;
-  formTitle.textContent = "Nuevo espacio";
+  formTitle.textContent = t("formNewSpace");
   form.reset();
 }
 
 function startEditing(space: Space): void {
   editingId = space.id;
-  formTitle.textContent = `Editar espacio: ${space.name}`;
+  formTitle.textContent = t("formEditSpace", space.name);
   nameInput.value = space.name;
   urlsInput.value = space.urls.join("\n");
   nameInput.focus();
 }
 
 async function removeSpace(space: Space): Promise<void> {
-  if (!confirm(`¿Borrar el espacio "${space.name}"?`)) return;
+  if (!confirm(t("confirmDelete", space.name))) return;
   await saveSpaces(spaces.filter((s) => s.id !== space.id));
   if (editingId === space.id) resetForm();
-  setStatus("Espacio borrado");
+  setStatus(t("statusDeleted"));
 }
 
 form.addEventListener("submit", (event) => {
@@ -203,17 +204,17 @@ form.addEventListener("submit", (event) => {
 
   void saveSpaces(next).then(() => {
     resetForm();
-    setStatus("Espacio guardado");
+    setStatus(t("statusSaved"));
   });
 });
 
 cancelButton.addEventListener("click", resetForm);
 
-/* ---------- Importar y exportar ---------- */
+/* ---------- Import and export ---------- */
 
 exportButton.addEventListener("click", () => {
   if (spaces.length === 0) {
-    setStatus("No hay espacios que exportar");
+    setStatus(t("statusNothingToExport"));
     return;
   }
 
@@ -221,12 +222,12 @@ exportButton.addEventListener("click", () => {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `skiff-espacios-${new Date().toISOString().slice(0, 10)}.json`;
+  link.download = `skiff-spaces-${new Date().toISOString().slice(0, 10)}.json`;
   link.click();
   URL.revokeObjectURL(url);
 
   setStatus(
-    spaces.length === 1 ? "Exportado 1 espacio" : `Exportados ${spaces.length} espacios`,
+    spaces.length === 1 ? t("statusExportedOne") : t("statusExportedMany", spaces.length),
   );
 });
 
@@ -241,19 +242,16 @@ importFile.addEventListener("change", () => {
       const incoming = parseImport(await file.text());
       const result = mergeSpaces(spaces, incoming);
       await saveSpaces(result.spaces);
-      setStatus(
-        `Importado: ${result.added} ${plural(result.added, "nuevo", "nuevos")}, ` +
-          `${result.updated} ${plural(result.updated, "actualizado", "actualizados")}`,
-      );
+      setStatus(t("statusImported", result.added, result.updated));
     } catch (error) {
-      setStatus(`Error: ${errorMessage(error)}`);
+      setStatus(t("statusError", errorMessage(error)));
     } finally {
       importFile.value = "";
     }
   })();
 });
 
-/* ---------- Carga y sincronización ---------- */
+/* ---------- Loading and syncing ---------- */
 
 async function refresh(): Promise<void> {
   spaces = await loadSpaces();
@@ -262,7 +260,7 @@ async function refresh(): Promise<void> {
   renderSpaces();
 }
 
-// Cada vez que cambian los espacios guardados se recarga todo
+// Whenever the stored spaces change, everything is reloaded
 chrome.storage.onChanged.addListener(() => void refresh());
 
 void refresh();

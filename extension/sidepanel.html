@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <title>Skiff</title>
@@ -8,15 +8,16 @@
   <body>
     <main>
       <nav class="tabs">
-        <button id="tab-palette" type="button" aria-pressed="true">Paleta</button>
-        <button id="tab-spaces" type="button" aria-pressed="false">Espacios</button>
+        <button id="tab-palette" type="button" aria-pressed="true" data-i18n="tabPalette">Palette</button>
+        <button id="tab-spaces" type="button" aria-pressed="false" data-i18n="tabSpaces">Spaces</button>
       </nav>
 
       <section id="view-palette">
         <input
           id="search"
           type="text"
-          placeholder="Escribe un comando…"
+          data-i18n-placeholder="searchPlaceholder"
+          placeholder="Type a command…"
           autocomplete="off"
           autofocus
         />
@@ -25,24 +26,31 @@
 
       <section id="view-spaces" hidden>
         <div class="row toolbar">
-          <button id="space-export" type="button">Exportar</button>
-          <button id="space-import" type="button">Importar</button>
+          <button id="space-export" type="button" data-i18n="exportButton">Export</button>
+          <button id="space-import" type="button" data-i18n="importButton">Import</button>
           <input id="import-file" type="file" accept=".json,application/json" hidden />
         </div>
 
         <ul id="space-list"></ul>
 
         <form id="space-form">
-          <h2 id="form-title">Nuevo espacio</h2>
-          <input id="space-name" type="text" placeholder="Nombre (p. ej. Skiff)" required />
+          <h2 id="form-title" data-i18n="formNewSpace">New space</h2>
+          <input
+            id="space-name"
+            type="text"
+            data-i18n-placeholder="spaceNamePlaceholder"
+            placeholder="Name (e.g. Skiff)"
+            required
+          />
           <textarea
             id="space-urls"
             rows="6"
-            placeholder="Una URL por línea&#10;localhost:5173&#10;github.com/usuario/repo"
+            data-i18n-placeholder="spaceUrlsPlaceholder"
+            placeholder="One URL per line"
           ></textarea>
           <div class="row">
-            <button type="submit" class="primary">Guardar</button>
-            <button type="button" id="space-cancel">Cancelar</button>
+            <button type="submit" class="primary" data-i18n="saveButton">Save</button>
+            <button type="button" id="space-cancel" data-i18n="cancelButton">Cancel</button>
           </div>
         </form>
       </section>

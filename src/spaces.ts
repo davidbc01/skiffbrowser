@@ -1,10 +1,12 @@
+import { t } from "./i18n";
+
 export type Space = {
   id: string;
   name: string;
   urls: string[];
 };
 
-// Formato del archivo de exportación (sin ids, que se generan al importar)
+// Export file format (no ids: they are generated on import)
 export type ExportFile = {
   app: "skiff";
   version: 1;
@@ -22,7 +24,7 @@ export async function saveSpaces(spaces: Space[]): Promise<void> {
   await chrome.storage.local.set({ [STORAGE_KEY]: spaces });
 }
 
-// Añade el protocolo si falta: http para localhost, https para el resto
+// Adds the protocol if missing: http for localhost, https for everything else
 function normalizeUrl(raw: string): string {
   if (/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)) return raw;
   if (/^(localhost|127\.0\.0\.1)(:|\/|$)/i.test(raw)) return `http://${raw}`;
@@ -37,9 +39,9 @@ export function parseUrls(text: string): string[] {
     .map(normalizeUrl);
 }
 
-// Abre todas las URLs del espacio en pestañas agrupadas con el nombre del espacio
+// Opens every URL of the space in tabs grouped under the space name
 export async function openSpace(space: Space): Promise<void> {
-  if (space.urls.length === 0) throw new Error("El espacio no tiene URLs");
+  if (space.urls.length === 0) throw new Error(t("errSpaceNoUrls"));
 
   const tabIds: number[] = [];
   for (const url of space.urls) {
@@ -47,16 +49,16 @@ export async function openSpace(space: Space): Promise<void> {
     if (tab.id !== undefined) tabIds.push(tab.id);
   }
 
-  // chrome.tabs.group exige al menos un id, y los tipos lo piden así
+  // chrome.tabs.group needs at least one id, and the types enforce it
   const [first, ...rest] = tabIds;
-  if (first === undefined) throw new Error("No se pudo abrir ninguna pestaña");
+  if (first === undefined) throw new Error(t("errNoTabOpened"));
 
   const groupId = await chrome.tabs.group({ tabIds: [first, ...rest] });
   await chrome.tabGroups.update(groupId, { title: space.name, collapsed: false });
   await chrome.tabs.update(first, { active: true });
 }
 
-/* ---------- Importar y exportar ---------- */
+/* ---------- Import and export ---------- */
 
 export function buildExport(spaces: Space[]): string {
   const data: ExportFile = {
@@ -67,17 +69,17 @@ export function buildExport(spaces: Space[]): string {
   return JSON.stringify(data, null, 2);
 }
 
-// Valida el texto de un archivo de importación y devuelve los espacios que contiene
+// Validates the text of an import file and returns the spaces it contains
 export function parseImport(text: string): { name: string; urls: string[] }[] {
   let data: unknown;
   try {
     data = JSON.parse(text);
   } catch {
-    throw new Error("El archivo no es un JSON válido");
+    throw new Error(t("errInvalidJson"));
   }
 
   const list = (data as { spaces?: unknown } | null)?.spaces;
-  if (!Array.isArray(list)) throw new Error("El archivo no tiene la lista de espacios");
+  if (!Array.isArray(list)) throw new Error(t("errNoSpacesList"));
 
   return list.map((item, index) => {
     const { name, urls } = (item ?? {}) as { name?: unknown; urls?: unknown };
@@ -86,7 +88,7 @@ export function parseImport(text: string): { name: string; urls: string[] }[] {
       name.trim() !== "" &&
       Array.isArray(urls) &&
       urls.every((url) => typeof url === "string");
-    if (!valid) throw new Error(`El espacio número ${index + 1} no es válido`);
+    if (!valid) throw new Error(t("errInvalidSpace", index + 1));
 
     return {
       name: (name as string).trim(),
@@ -98,7 +100,7 @@ export function parseImport(text: string): { name: string; urls: string[] }[] {
   });
 }
 
-// Mezcla lo importado con lo existente: mismo nombre (sin mayúsculas) = se actualizan sus URLs
+// Merges imported spaces into the existing ones: same name (case-insensitive) = its URLs are updated
 export function mergeSpaces(
   current: Space[],
   incoming: { name: string; urls: string[] }[],

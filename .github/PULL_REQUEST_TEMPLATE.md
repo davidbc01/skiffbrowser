@@ -1,9 +1,9 @@
-## Qué cambia
+## What changes
 
-## Cómo probarlo
+## How to test it
 
-## Lista de comprobación
+## Checklist
 
-- [ ] `npm run typecheck` sin errores
-- [ ] `npm run build` correcto
-- [ ] Probado en el navegador
+- [ ] `npm run typecheck` passes
+- [ ] `npm run build` succeeds
+- [ ] Tested in the browser

@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 import { loadSpaces, openSpace } from "./spaces";
 
 export type Command = {
@@ -12,52 +13,52 @@ async function openTab(url: string): Promise<void> {
 
 async function activeTab(): Promise<chrome.tabs.Tab> {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (!tab) throw new Error("No hay pestaña activa");
+  if (!tab) throw new Error(t("errNoActiveTab"));
   return tab;
 }
 
 const baseCommands: Command[] = [
   {
     id: "open-localhost-3000",
-    title: "Abrir localhost:3000",
+    title: t("cmdOpenLocalhost3000"),
     run: () => openTab("http://localhost:3000"),
   },
   {
     id: "open-localhost-5173",
-    title: "Abrir localhost:5173 (Vite)",
+    title: t("cmdOpenLocalhost5173"),
     run: () => openTab("http://localhost:5173"),
   },
   {
     id: "open-github",
-    title: "Abrir GitHub",
+    title: t("cmdOpenGithub"),
     run: () => openTab("https://github.com"),
   },
   {
     id: "copy-url",
-    title: "Copiar URL de la pestaña actual",
+    title: t("cmdCopyUrl"),
     run: async () => {
       const tab = await activeTab();
-      if (!tab.url) throw new Error("La pestaña no tiene URL");
+      if (!tab.url) throw new Error(t("errTabNoUrl"));
       await navigator.clipboard.writeText(tab.url);
     },
   },
   {
     id: "duplicate-tab",
-    title: "Duplicar pestaña actual",
+    title: t("cmdDuplicateTab"),
     run: async () => {
       const tab = await activeTab();
-      if (tab.id === undefined) throw new Error("Pestaña sin id");
+      if (tab.id === undefined) throw new Error(t("errTabNoId"));
       await chrome.tabs.duplicate(tab.id);
     },
   },
 ];
 
-// Los comandos de espacios se generan a partir de lo guardado
+// Space commands are generated from what is stored
 export async function getCommands(): Promise<Command[]> {
   const spaces = await loadSpaces();
   const spaceCommands: Command[] = spaces.map((space) => ({
     id: `space-${space.id}`,
-    title: `Abrir espacio: ${space.name}`,
+    title: t("cmdOpenSpace", space.name),
     run: () => openSpace(space),
   }));
   return [...spaceCommands, ...baseCommands];

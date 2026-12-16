@@ -4,10 +4,10 @@ import { cp, mkdir, rm } from "node:fs/promises";
 await rm("dist", { recursive: true, force: true });
 await mkdir("dist", { recursive: true });
 
-// Archivos estáticos (manifest, html, css)
+// Static files (manifest, html, css, icons, locales)
 await cp("extension", "dist", { recursive: true });
 
-// Código TypeScript
+// TypeScript code
 await build({
   entryPoints: ["src/background.ts", "src/sidepanel.ts"],
   outdir: "dist",

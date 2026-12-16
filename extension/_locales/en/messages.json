@@ -1,0 +1,81 @@
+{
+  "extName": { "message": "Skiff" },
+  "extDescription": { "message": "Command palette and tools for developers and entrepreneurs." },
+  "actionTitle": { "message": "Open Skiff" },
+  "commandOpenPalette": { "message": "Open the Skiff command palette" },
+
+  "tabPalette": { "message": "Palette" },
+  "tabSpaces": { "message": "Spaces" },
+  "searchPlaceholder": { "message": "Type a command…" },
+  "exportButton": { "message": "Export" },
+  "importButton": { "message": "Import" },
+  "formNewSpace": { "message": "New space" },
+  "formEditSpace": {
+    "message": "Edit space: $NAME$",
+    "placeholders": { "name": { "content": "$1" } }
+  },
+  "spaceNamePlaceholder": { "message": "Name (e.g. Skiff)" },
+  "spaceUrlsPlaceholder": { "message": "One URL per line\nlocalhost:5173\ngithub.com/user/repo" },
+  "saveButton": { "message": "Save" },
+  "cancelButton": { "message": "Cancel" },
+  "openButton": { "message": "Open" },
+  "editButton": { "message": "Edit" },
+  "deleteButton": { "message": "Delete" },
+  "noSpaces": { "message": "You don't have any spaces yet. Create the first one below." },
+  "countUrlsOne": { "message": "1 URL" },
+  "countUrlsMany": {
+    "message": "$COUNT$ URLs",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmDelete": {
+    "message": "Delete the space \"$NAME$\"?",
+    "placeholders": { "name": { "content": "$1" } }
+  },
+
+  "statusNoResults": { "message": "No results" },
+  "statusDone": {
+    "message": "Done: $TITLE$",
+    "placeholders": { "title": { "content": "$1" } }
+  },
+  "statusError": {
+    "message": "Error: $MESSAGE$",
+    "placeholders": { "message": { "content": "$1" } }
+  },
+  "statusSaved": { "message": "Space saved" },
+  "statusDeleted": { "message": "Space deleted" },
+  "statusNothingToExport": { "message": "No spaces to export" },
+  "statusExportedOne": { "message": "Exported 1 space" },
+  "statusExportedMany": {
+    "message": "Exported $COUNT$ spaces",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "statusImported": {
+    "message": "Imported: $ADDED$ new, $UPDATED$ updated",
+    "placeholders": {
+      "added": { "content": "$1" },
+      "updated": { "content": "$2" }
+    }
+  },
+
+  "cmdOpenLocalhost3000": { "message": "Open localhost:3000" },
+  "cmdOpenLocalhost5173": { "message": "Open localhost:5173 (Vite)" },
+  "cmdOpenGithub": { "message": "Open GitHub" },
+  "cmdCopyUrl": { "message": "Copy current tab URL" },
+  "cmdDuplicateTab": { "message": "Duplicate current tab" },
+  "cmdOpenSpace": {
+    "message": "Open space: $NAME$",
+    "placeholders": { "name": { "content": "$1" } }
+  },
+
+  "errNoActiveTab": { "message": "There is no active tab" },
+  "errTabNoUrl": { "message": "The tab has no URL" },
+  "errTabNoId": { "message": "The tab has no id" },
+  "errSpaceNoUrls": { "message": "The space has no URLs" },
+  "errNoTabOpened": { "message": "Could not open any tab" },
+  "errInvalidJson": { "message": "The file is not valid JSON" },
+  "errNoSpacesList": { "message": "The file has no list of spaces" },
+  "errInvalidSpace": {
+    "message": "Space number $NUMBER$ is not valid",
+    "placeholders": { "number": { "content": "$1" } }
+  }
+}

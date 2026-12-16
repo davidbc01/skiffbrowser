@@ -3,12 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Skiff: navegador para desarrolladores y emprendedores, de código abierto",
+  "description": "Skiff: tools for developers and entrepreneurs in the browser. Open source.",
   "license": "MIT",
   "scripts": {
     "build": "node build.mjs",
     "typecheck": "tsc --noEmit",
-    "icons": "node scripts/generar-iconos.mjs"
+    "icons": "node scripts/generate-icons.mjs"
   },
   "devDependencies": {
     "@types/chrome": "^0.3.10",
