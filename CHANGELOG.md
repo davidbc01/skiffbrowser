@@ -2,6 +2,18 @@
 
 All notable changes to Skiff Browser are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.14.0]
+
+### Added
+- Request inspector in the Inspector tab. Start a reverse proxy in front of a local server (for example, port 8080 in front of `localhost:3000`) and see every request and response that goes through it: method, path, status, time, headers and bodies, with JSON indented.
+- Filter the list by path, method or status, copy a request as cURL, copy a response body, or open it in the JSON viewer.
+- Reverse proxy in the helper (now version 0.2.0), with `start` and `stop` messages and an event for each request, response and failure. It only listens on your computer and only forwards to addresses of your computer. WebSockets and hot reload go through as a tunnel.
+- If the server does not answer, the browser gets a 502 with an explanation and the request shows as "No answer" in the list.
+
+### Changed
+- After updating, run the helper install command again so the helper is rebuilt.
+- The Inspector tab hides the introduction once the helper is connected.
+
 ## [0.13.0]
 
 ### Added

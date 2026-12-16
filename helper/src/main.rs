@@ -3,9 +3,16 @@
 //! The browser starts this program and exchanges messages with it over stdin and stdout.
 //! Each message is a JSON text preceded by its length as 4 bytes (little endian).
 //! Anything meant for a human goes to stderr, because stdout belongs to the protocol.
+//!
+//! The extension can ask for a reverse proxy for a local server (`start`), and while it runs the
+//! helper sends an event for every request and response that goes through it.
 
+mod proxy;
+
+use proxy::{parse_target, Emit, Proxy};
 use serde::{Deserialize, Serialize};
 use std::io::{self, Read, Write};
+use std::sync::{Arc, Mutex};
 
 /// The browser never sends the helper more than this, so anything bigger is a bug or an attack.
 const MAX_MESSAGE: usize = 1024 * 1024;
@@ -14,24 +21,69 @@ const MAX_MESSAGE: usize = 1024 * 1024;
 #[serde(tag = "type", rename_all = "snake_case")]
 enum Request {
     Ping,
+    Start { listen: u16, target: String },
+    Stop,
 }
 
 #[derive(Debug, Serialize, PartialEq)]
 #[serde(tag = "type", rename_all = "snake_case")]
 enum Response {
     Pong { version: &'static str },
+    Started { listen: u16, target: String },
+    Stopped,
     Error { message: String },
 }
 
+/// What the helper keeps between messages.
+#[derive(Default)]
+struct State {
+    proxy: Option<Proxy>,
+}
+
+fn error(message: impl Into<String>) -> Response {
+    Response::Error {
+        message: message.into(),
+    }
+}
+
 /// Turns the bytes of one message into the answer to send back.
-fn handle(body: &[u8]) -> Response {
+fn handle(body: &[u8], state: &mut State, emit: &Emit) -> Response {
     match serde_json::from_slice::<Request>(body) {
         Ok(Request::Ping) => Response::Pong {
             version: env!("CARGO_PKG_VERSION"),
         },
-        Err(error) => Response::Error {
-            message: format!("unknown or invalid message: {error}"),
-        },
+        Ok(Request::Start { listen, target }) => {
+            if state.proxy.is_some() {
+                return error("the proxy is already running");
+            }
+            let target = match parse_target(&target) {
+                Ok(target) => target,
+                Err(message) => return error(message),
+            };
+            if target.port == listen {
+                return error("the proxy cannot listen on the port of your server");
+            }
+            let shown = target.display();
+            match Proxy::start(listen, target, emit.clone()) {
+                Ok(proxy) => {
+                    let listen = proxy.port();
+                    state.proxy = Some(proxy);
+                    Response::Started {
+                        listen,
+                        target: shown,
+                    }
+                }
+                Err(failure) if failure.kind() == io::ErrorKind::AddrInUse => {
+                    error(format!("port {listen} is already in use"))
+                }
+                Err(failure) => error(format!("could not listen on port {listen}: {failure}")),
+            }
+        }
+        Ok(Request::Stop) => {
+            state.proxy = None;
+            Response::Stopped
+        }
+        Err(failure) => error(format!("unknown or invalid message: {failure}")),
     }
 }
 
@@ -64,12 +116,27 @@ fn write_message(output: &mut impl Write, message: &impl Serialize) -> io::Resul
     output.flush()
 }
 
+type Out = Arc<Mutex<io::Stdout>>;
+
+/// Everything that goes to the browser passes here, so messages from different threads never mix.
+fn send(out: &Out, message: &impl Serialize) -> io::Result<()> {
+    let mut stdout = out.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+    write_message(&mut *stdout, message)
+}
+
 fn main() -> io::Result<()> {
     let mut input = io::stdin().lock();
-    let mut output = io::stdout().lock();
+    let out: Out = Arc::new(Mutex::new(io::stdout()));
+    let emit: Emit = {
+        let out = out.clone();
+        Arc::new(move |event| {
+            let _ = send(&out, &event);
+        })
+    };
+    let mut state = State::default();
 
     while let Some(body) = read_message(&mut input)? {
-        write_message(&mut output, &handle(&body))?;
+        send(&out, &handle(&body, &mut state, &emit))?;
     }
     Ok(())
 }
@@ -79,6 +146,14 @@ mod tests {
     use super::*;
     use std::io::Cursor;
 
+    fn quiet() -> Emit {
+        Arc::new(|_| {})
+    }
+
+    fn reply(body: &[u8]) -> Response {
+        handle(body, &mut State::default(), &quiet())
+    }
+
     fn frame(text: &str) -> Vec<u8> {
         let mut bytes = (text.len() as u32).to_le_bytes().to_vec();
         bytes.extend_from_slice(text.as_bytes());
@@ -87,7 +162,7 @@ mod tests {
 
     #[test]
     fn ping_gets_a_pong_with_the_version() {
-        let answer = handle(br#"{"type":"ping"}"#);
+        let answer = reply(br#"{"type":"ping"}"#);
         assert_eq!(
             answer,
             Response::Pong {
@@ -99,16 +174,16 @@ mod tests {
     #[test]
     fn unknown_type_is_an_error() {
         assert!(matches!(
-            handle(br#"{"type":"nope"}"#),
+            reply(br#"{"type":"nope"}"#),
             Response::Error { .. }
         ));
     }
 
     #[test]
     fn text_that_is_not_json_is_an_error() {
-        assert!(matches!(handle(b"hola"), Response::Error { .. }));
-        assert!(matches!(handle(b""), Response::Error { .. }));
-        assert!(matches!(handle(b"{}"), Response::Error { .. }));
+        assert!(matches!(reply(b"hola"), Response::Error { .. }));
+        assert!(matches!(reply(b""), Response::Error { .. }));
+        assert!(matches!(reply(b"{}"), Response::Error { .. }));
     }
 
     #[test]
@@ -150,5 +225,64 @@ mod tests {
         let body = br#"{"type":"pong","version":"1.2.3"}"#;
         assert_eq!(&out[..4], &(body.len() as u32).to_le_bytes());
         assert_eq!(&out[4..], &body[..]);
+    }
+
+    #[test]
+    fn the_proxy_starts_once_and_stops() {
+        let mut state = State::default();
+        let emit = quiet();
+        let mut ask = |text: &str| handle(text.as_bytes(), &mut state, &emit);
+
+        let started = ask(r#"{"type":"start","listen":0,"target":"http://localhost:3000"}"#);
+        assert!(
+            matches!(&started, Response::Started { listen, target } if *listen != 0 && target == "localhost:3000")
+        );
+
+        let again = ask(r#"{"type":"start","listen":0,"target":"localhost:3000"}"#);
+        assert!(
+            matches!(&again, Response::Error { message } if message.contains("already running"))
+        );
+
+        assert_eq!(ask(r#"{"type":"stop"}"#), Response::Stopped);
+        assert_eq!(ask(r#"{"type":"stop"}"#), Response::Stopped);
+
+        // After stopping it can start again
+        let restarted = ask(r#"{"type":"start","listen":0,"target":"localhost:3000"}"#);
+        assert!(matches!(restarted, Response::Started { .. }));
+    }
+
+    #[test]
+    fn start_refuses_what_it_should() {
+        let refuse = |text: &str| match reply(text.as_bytes()) {
+            Response::Error { message } => message,
+            other => panic!("expected an error, got {other:?}"),
+        };
+        assert!(
+            refuse(r#"{"type":"start","listen":8080,"target":"example.com:80"}"#)
+                .contains("this computer")
+        );
+        assert!(
+            refuse(r#"{"type":"start","listen":3000,"target":"localhost:3000"}"#)
+                .contains("port of your server")
+        );
+        assert!(refuse(r#"{"type":"start","listen":8080}"#).contains("invalid"));
+        assert!(
+            refuse(r#"{"type":"start","listen":70000,"target":"localhost:3000"}"#)
+                .contains("invalid")
+        );
+    }
+
+    #[test]
+    fn a_port_in_use_is_reported() {
+        let taken = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = taken.local_addr().unwrap().port();
+        let text = format!(
+            r#"{{"type":"start","listen":{port},"target":"localhost:{}"}}"#,
+            port.wrapping_add(1).max(1024)
+        );
+        match reply(text.as_bytes()) {
+            Response::Error { message } => assert!(message.contains("already in use"), "{message}"),
+            other => panic!("expected an error, got {other:?}"),
+        }
     }
 }

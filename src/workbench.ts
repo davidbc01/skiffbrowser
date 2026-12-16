@@ -463,16 +463,15 @@ const panels: Record<Tab, HTMLElement> = {
   inspector: $<HTMLElement>("#panel-inspector"),
 };
 
-const api = initApi({
-  // Shows the response in the JSON viewer
-  openInViewer: (text) => {
-    setText(text);
-    setStatus("");
-    showTab("json");
-  },
-  onSuccess: sail,
-});
-const inspector = initInspector({ onSuccess: sail });
+// Shows a response in the JSON viewer
+function openInViewer(text: string): void {
+  setText(text);
+  setStatus("");
+  showTab("json");
+}
+
+const api = initApi({ openInViewer, onSuccess: sail });
+const inspector = initInspector({ onSuccess: sail, openInViewer });
 
 const tabTitles: Record<Tab, () => string> = {
   json: () => t("wbTitle"),

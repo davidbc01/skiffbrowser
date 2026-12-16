@@ -836,5 +836,148 @@
   },
   "insCommandCopied": {
     "message": "Comando copiado"
+  },
+  "insListenLabel": {
+    "message": "Puerto del proxy"
+  },
+  "insTargetLabel": {
+    "message": "Tu servidor"
+  },
+  "insStart": {
+    "message": "Iniciar proxy"
+  },
+  "insStop": {
+    "message": "Parar proxy"
+  },
+  "insRunning": {
+    "message": "Escuchando en http://localhost:$PORT$. Abre esa dirección en lugar de $TARGET$ y cada petición aparecerá aquí.",
+    "placeholders": {
+      "port": {
+        "content": "$1"
+      },
+      "target": {
+        "content": "$2"
+      }
+    }
+  },
+  "insStoppedMsg": {
+    "message": "Proxy parado"
+  },
+  "insClosed": {
+    "message": "El ayudante se ha detenido, así que el proxy está apagado."
+  },
+  "insErrPort": {
+    "message": "Escribe un puerto entre 1 y 65535"
+  },
+  "insErrTargetEmpty": {
+    "message": "Escribe la dirección de tu servidor, como localhost:3000"
+  },
+  "insErrTargetHttps": {
+    "message": "Solo funcionan las direcciones http. Skiff no puede leer tráfico https."
+  },
+  "insErrTargetPath": {
+    "message": "Escribe solo el servidor y el puerto, como localhost:3000"
+  },
+  "insErrTargetRemote": {
+    "message": "Solo se permiten direcciones de este equipo: localhost, 127.0.0.1 o [::1]"
+  },
+  "insErrTargetPort": {
+    "message": "El puerto de tu servidor no es válido"
+  },
+  "insErrSamePort": {
+    "message": "El proxy necesita un puerto distinto al de tu servidor"
+  },
+  "insErrPortInUse": {
+    "message": "El puerto $PORT$ ya está en uso. Prueba con otro.",
+    "placeholders": {
+      "port": {
+        "content": "$1"
+      }
+    }
+  },
+  "insProxyError": {
+    "message": "El proxy no ha arrancado: $MESSAGE$",
+    "placeholders": {
+      "message": {
+        "content": "$1"
+      }
+    }
+  },
+  "insFilterPlaceholder": {
+    "message": "Filtrar por ruta, método o estado…"
+  },
+  "insListLabel": {
+    "message": "Peticiones"
+  },
+  "insEmptyOff": {
+    "message": "Inicia el proxy para ver aquí las peticiones de tu servidor."
+  },
+  "insEmptyWaiting": {
+    "message": "Esperando peticiones…"
+  },
+  "insRequestsOne": {
+    "message": "1 petición"
+  },
+  "insRequestsMany": {
+    "message": "$COUNT$ peticiones",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "insPickOne": {
+    "message": "Elige una petición para ver sus detalles."
+  },
+  "insRequestTitle": {
+    "message": "Petición"
+  },
+  "insResponseTitle": {
+    "message": "Respuesta"
+  },
+  "insHeadersCount": {
+    "message": "Cabeceras ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "insNoBody": {
+    "message": "Sin cuerpo."
+  },
+  "insBinaryBody": {
+    "message": "Contenido binario ($SIZE$). No se muestra.",
+    "placeholders": {
+      "size": {
+        "content": "$1"
+      }
+    }
+  },
+  "insTruncated": {
+    "message": "Solo se muestra la primera parte. Tamaño total: $SIZE$.",
+    "placeholders": {
+      "size": {
+        "content": "$1"
+      }
+    }
+  },
+  "insPending": {
+    "message": "Esperando la respuesta…"
+  },
+  "insNoAnswer": {
+    "message": "Sin respuesta"
+  },
+  "insCopyCurl": {
+    "message": "Copiar como cURL"
+  },
+  "insCurlCopied": {
+    "message": "Comando cURL copiado"
+  },
+  "insCopyBody": {
+    "message": "Copiar cuerpo"
+  },
+  "insBodyCopied": {
+    "message": "Cuerpo copiado"
   }
 }

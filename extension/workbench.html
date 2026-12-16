@@ -141,35 +141,65 @@
       </section>
 
       <section id="panel-inspector" class="wb-panel" hidden>
-        <div class="wb-scroll">
-          <div class="ins-page">
-            <p class="ins-intro" data-i18n="insIntro">The helper is a small program that runs on your computer.</p>
+        <div class="ins-top">
+          <p class="ins-intro" data-i18n="insIntro">The helper is a small program that runs on your computer.</p>
 
-            <div class="ins-card">
-              <div class="ins-head">
-                <span id="ins-badge" class="badge"></span>
-                <span class="grow"></span>
-                <button id="ins-check" type="button" class="btn" data-i18n="insCheck">Check again</button>
-              </div>
-              <p id="ins-text" class="ins-text"></p>
+          <div class="ins-card">
+            <div class="ins-head">
+              <span id="ins-badge" class="badge"></span>
+              <span class="grow"></span>
+              <button id="ins-check" type="button" class="btn" data-i18n="insCheck">Check again</button>
             </div>
+            <p id="ins-text" class="ins-text"></p>
+          </div>
 
-            <div id="ins-help" class="ins-card" hidden>
-              <h2 class="api-title" data-i18n="insInstallTitle">Install the helper</h2>
-              <ol class="ins-steps">
-                <li data-i18n="insStep1">Install Rust.</li>
-                <li>
-                  <span data-i18n="insStep2">Run this command:</span>
-                  <div class="ins-cmd">
-                    <code id="ins-cmd"></code>
-                    <button id="ins-copy" type="button" class="btn ghost" data-i18n="wbCopy">Copy</button>
-                  </div>
-                </li>
-                <li data-i18n="insStep3">Come back here and press Check again.</li>
-              </ol>
-            </div>
+          <div id="ins-help" class="ins-card" hidden>
+            <h2 class="api-title" data-i18n="insInstallTitle">Install the helper</h2>
+            <ol class="ins-steps">
+              <li data-i18n="insStep1">Install Rust.</li>
+              <li>
+                <span data-i18n="insStep2">Run this command:</span>
+                <div class="ins-cmd">
+                  <code id="ins-cmd"></code>
+                  <button id="ins-copy" type="button" class="btn ghost" data-i18n="wbCopy">Copy</button>
+                </div>
+              </li>
+              <li data-i18n="insStep3">Come back here and press Check again.</li>
+            </ol>
           </div>
         </div>
+
+        <div id="ins-proxy" class="ins-proxy" hidden>
+          <label class="ins-field">
+            <span data-i18n="insListenLabel">Proxy port</span>
+            <input id="ins-listen" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="8080" />
+          </label>
+          <label class="ins-field grow">
+            <span data-i18n="insTargetLabel">Your server</span>
+            <input id="ins-target" type="text" autocomplete="off" spellcheck="false" value="localhost:3000" />
+          </label>
+          <button id="ins-toggle" type="button" class="btn primary" data-i18n="insStart">Start proxy</button>
+          <button id="ins-clear" type="button" class="btn ghost" data-i18n="wbClear">Clear</button>
+        </div>
+        <p id="ins-running" class="ins-running" hidden></p>
+
+        <main id="ins-traffic" class="wb-main ins-traffic" hidden>
+          <section class="wb-pane">
+            <div class="wb-search">
+              <span class="icon" data-icon="search" data-size="16"></span>
+              <input id="ins-filter" type="text" autocomplete="off" />
+              <span id="ins-count" class="ins-count"></span>
+            </div>
+            <div class="wb-scroll">
+              <p id="ins-empty" class="wb-empty"></p>
+              <ul id="ins-list" class="ins-list" hidden></ul>
+            </div>
+          </section>
+          <section class="wb-pane">
+            <div id="ins-detail" class="wb-scroll ins-detail"></div>
+          </section>
+        </main>
+
         <p id="ins-status" class="status" aria-live="polite" hidden></p>
       </section>
     </div>
