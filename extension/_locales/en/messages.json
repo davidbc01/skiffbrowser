@@ -61,7 +61,16 @@
   "cmdOpenLocalhost5173": { "message": "Open localhost:5173 (Vite)" },
   "cmdOpenGithub": { "message": "Open GitHub" },
   "cmdCopyUrl": { "message": "Copy current tab URL" },
+  "cmdCopyMarkdownLink": { "message": "Copy tab as Markdown link" },
   "cmdDuplicateTab": { "message": "Duplicate current tab" },
+  "cmdClearSiteData": { "message": "Clear site data and reload" },
+  "cmdScreenshot": { "message": "Save screenshot of the visible tab" },
+  "cmdResizeMobile": { "message": "Resize window: mobile (500 × 900)" },
+  "cmdResizeTablet": { "message": "Resize window: tablet (820 × 1180)" },
+  "cmdResizeLaptop": { "message": "Resize window: laptop (1280 × 800)" },
+  "cmdMaximizeWindow": { "message": "Maximize window" },
+  "cmdFormatJson": { "message": "Format JSON in clipboard" },
+  "cmdMinifyJson": { "message": "Minify JSON in clipboard" },
   "cmdOpenSpace": {
     "message": "Open space: $NAME$",
     "placeholders": { "name": { "content": "$1" } }
@@ -77,5 +86,8 @@
   "errInvalidSpace": {
     "message": "Space number $NUMBER$ is not valid",
     "placeholders": { "number": { "content": "$1" } }
-  }
+  },
+  "errCannotClearData": { "message": "Site data can't be cleared on this page" },
+  "errPermissionDenied": { "message": "Permission denied" },
+  "errClipboardNotJson": { "message": "The clipboard doesn't contain valid JSON" }
 }

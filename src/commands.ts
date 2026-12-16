@@ -1,5 +1,15 @@
 import { t } from "./i18n";
 import { loadSpaces, openSpace } from "./spaces";
+import {
+  activeTab,
+  clearSiteData,
+  copyMarkdownLink,
+  formatClipboardJson,
+  maximizeWindow,
+  minifyClipboardJson,
+  resizeWindow,
+  saveScreenshot,
+} from "./tools";
 
 export type Command = {
   id: string;
@@ -9,12 +19,6 @@ export type Command = {
 
 async function openTab(url: string): Promise<void> {
   await chrome.tabs.create({ url });
-}
-
-async function activeTab(): Promise<chrome.tabs.Tab> {
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (!tab) throw new Error(t("errNoActiveTab"));
-  return tab;
 }
 
 const baseCommands: Command[] = [
@@ -43,6 +47,11 @@ const baseCommands: Command[] = [
     },
   },
   {
+    id: "copy-markdown-link",
+    title: t("cmdCopyMarkdownLink"),
+    run: copyMarkdownLink,
+  },
+  {
     id: "duplicate-tab",
     title: t("cmdDuplicateTab"),
     run: async () => {
@@ -50,6 +59,46 @@ const baseCommands: Command[] = [
       if (tab.id === undefined) throw new Error(t("errTabNoId"));
       await chrome.tabs.duplicate(tab.id);
     },
+  },
+  {
+    id: "clear-site-data",
+    title: t("cmdClearSiteData"),
+    run: clearSiteData,
+  },
+  {
+    id: "screenshot",
+    title: t("cmdScreenshot"),
+    run: saveScreenshot,
+  },
+  {
+    id: "resize-mobile",
+    title: t("cmdResizeMobile"),
+    run: () => resizeWindow(500, 900),
+  },
+  {
+    id: "resize-tablet",
+    title: t("cmdResizeTablet"),
+    run: () => resizeWindow(820, 1180),
+  },
+  {
+    id: "resize-laptop",
+    title: t("cmdResizeLaptop"),
+    run: () => resizeWindow(1280, 800),
+  },
+  {
+    id: "maximize-window",
+    title: t("cmdMaximizeWindow"),
+    run: maximizeWindow,
+  },
+  {
+    id: "format-json",
+    title: t("cmdFormatJson"),
+    run: formatClipboardJson,
+  },
+  {
+    id: "minify-json",
+    title: t("cmdMinifyJson"),
+    run: minifyClipboardJson,
   },
 ];
 
