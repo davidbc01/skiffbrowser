@@ -159,6 +159,10 @@ textarea:focus {
   margin-top: 8px;
 }
 
+.toolbar {
+  margin-top: 0;
+}
+
 .empty {
   color: var(--muted);
   font-size: 12px;

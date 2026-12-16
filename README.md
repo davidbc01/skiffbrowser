@@ -13,6 +13,7 @@ Hoy es una extensión para navegadores basados en Chromium (Chrome, Brave, Edge.
 
 - **Paleta de comandos** en el panel lateral, con atajo `Ctrl+Shift+K`.
 - **Espacios por proyecto**: guarda las URLs de un proyecto (localhost, repo, despliegue, documentación) y ábrelas todas de un clic, agrupadas en pestañas con el nombre del proyecto.
+- **Importar y exportar** tus espacios en un archivo JSON, para llevarlos a otro equipo o no perderlos al reinstalar.
 - Comandos rápidos: abrir `localhost:3000` y `localhost:5173`, copiar la URL actual, duplicar la pestaña.
 
 ## Instalación
@@ -35,13 +36,14 @@ Después:
 
 - **Paleta:** escribe para filtrar, flechas para moverte, `Enter` para ejecutar y `Esc` para limpiar.
 - **Espacios:** en la pestaña "Espacios" crea uno con un nombre y una URL por línea. Si no pones protocolo, se usa `http` para localhost y `https` para el resto. Luego ábrelo desde ahí o desde la paleta con "Abrir espacio: ...".
+- **Importar y exportar:** los botones de arriba de la pestaña "Espacios" guardan y cargan un archivo `.json`. Al importar, si ya existe un espacio con el mismo nombre, se actualizan sus URLs en lugar de duplicarlo.
 
 ## Hoja de ruta
 
 - [x] Panel lateral y paleta de comandos
 - [x] Espacios por proyecto
-- [ ] Icono y presentación de la extensión
-- [ ] Importar y exportar espacios
+- [x] Icono y presentación de la extensión
+- [x] Importar y exportar espacios
 - [ ] Herramientas de desarrollo: cliente de API, visor de JSON, viewports, capturas
 - [ ] Programa auxiliar en Rust para un inspector de peticiones local
 - [ ] Explorar un fork parcheado de Chromium
@@ -54,6 +56,7 @@ Mantener un fork de Chromium exige publicar actualizaciones de seguridad casi ca
 
     npm run build        # compila en dist/
     npm run typecheck    # comprueba los tipos
+    npm run icons        # regenera los iconos de la extensión
 
 Más detalles en [CONTRIBUTING.md](CONTRIBUTING.md).
 
