@@ -372,8 +372,18 @@ kbd {
   white-space: nowrap;
 }
 
+#results .badge {
+  flex: none;
+  padding: 1px 8px;
+  background: var(--brand-soft);
+  border-radius: 999px;
+  color: var(--brand-text);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
 #results kbd {
-  display: none;
+  visibility: hidden;
 }
 
 #results li[aria-selected="true"] {
@@ -397,7 +407,7 @@ kbd {
 }
 
 #results li[aria-selected="true"] kbd {
-  display: inline-flex;
+  visibility: visible;
 }
 
 /* ---------- Spaces ---------- */
@@ -409,7 +419,7 @@ kbd {
   margin-bottom: 8px;
 }
 
-#space-list {
+.list {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -419,45 +429,48 @@ kbd {
   overflow: hidden;
 }
 
-#space-list li {
+.list li {
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 9px 8px 9px 12px;
 }
 
-#space-list li + li {
+.list li + li {
   border-top: 1px solid var(--line);
 }
 
-#space-list .space-icon {
+.list .space-icon {
   color: var(--brand-text);
 }
 
-#space-list .info {
+.list .info {
   flex: 1;
   min-width: 0;
 }
 
-#space-list .name {
+.list .name {
   overflow: hidden;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-#space-list .count {
+.list .count {
+  overflow: hidden;
   color: var(--muted);
   font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-#space-list .actions {
+.list .actions {
   display: flex;
   flex: none;
   gap: 2px;
 }
 
-#space-list li.empty {
+.list li.empty {
   flex-direction: column;
   gap: 8px;
   padding: 22px 16px;
@@ -483,6 +496,75 @@ kbd {
   display: flex;
   gap: 6px;
   margin-top: 2px;
+}
+
+.intro {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.section-title {
+  margin: 24px 0 4px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.section-title + .intro {
+  margin-bottom: 8px;
+}
+
+/* ---------- Stacks ---------- */
+
+#profile-list li {
+  padding: 0;
+}
+
+.switch-row {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+
+.switch-row:hover {
+  background: var(--raised);
+}
+
+.switch {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  margin: 0;
+  background: var(--wave);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 120ms;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 120ms;
+}
+
+.switch:checked {
+  background: var(--brand);
+}
+
+.switch:checked::after {
+  transform: translateX(14px);
 }
 
 /* ---------- Status and hints ---------- */

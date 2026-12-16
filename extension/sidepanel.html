@@ -34,6 +34,10 @@
           <span class="icon" data-icon="anchor" data-size="16"></span>
           <span data-i18n="tabSpaces">Spaces</span>
         </button>
+        <button id="tab-profiles" type="button" aria-pressed="false">
+          <span class="icon" data-icon="layers" data-size="16"></span>
+          <span data-i18n="tabProfiles">Stacks</span>
+        </button>
       </nav>
 
       <div class="views">
@@ -65,7 +69,7 @@
             <input id="import-file" type="file" accept=".json,application/json" hidden />
           </div>
 
-          <ul id="space-list"></ul>
+          <ul id="space-list" class="list"></ul>
 
           <form id="space-form" class="form">
             <h2 id="form-title" data-i18n="formNewSpace">New space</h2>
@@ -88,6 +92,35 @@
             <div class="form-actions">
               <button type="submit" class="btn primary" data-i18n="saveButton">Save</button>
               <button type="button" id="space-cancel" class="btn" data-i18n="cancelButton">Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="view-profiles" hidden>
+          <p class="intro" data-i18n="profilesIntro">Pick the stacks you work with.</p>
+          <ul id="profile-list" class="list"></ul>
+
+          <h2 class="section-title" data-i18n="customHeading">Your own commands</h2>
+          <p class="intro" data-i18n="customIntro">Add a link or a text you copy often.</p>
+          <ul id="custom-list" class="list"></ul>
+
+          <form id="custom-form" class="form">
+            <h2 id="custom-form-title" data-i18n="customFormNew">New command</h2>
+            <input
+              id="custom-title"
+              type="text"
+              data-i18n-placeholder="customNamePlaceholder"
+              placeholder="Name"
+              required
+            />
+            <select id="custom-kind">
+              <option value="link" data-i18n="customKindLink">Link</option>
+              <option value="snippet" data-i18n="customKindSnippet">Text to copy</option>
+            </select>
+            <textarea id="custom-value" rows="3" required></textarea>
+            <div class="form-actions">
+              <button type="submit" class="btn primary" data-i18n="saveButton">Save</button>
+              <button type="button" id="custom-cancel" class="btn" data-i18n="cancelButton">Cancel</button>
             </div>
           </form>
         </section>

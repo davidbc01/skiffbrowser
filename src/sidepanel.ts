@@ -1,6 +1,15 @@
+import { profiles } from "./catalog";
 import { getCommands, type Command } from "./commands";
 import { applyTranslations, t, tn } from "./i18n";
 import { applyIcons, icon, type IconName } from "./icons";
+import {
+  loadActiveProfiles,
+  loadCustomCommands,
+  saveActiveProfiles,
+  saveCustomCommands,
+  toValidUrl,
+  type CustomCommand,
+} from "./profiles";
 import {
   buildExport,
   loadSpaces,
@@ -16,10 +25,16 @@ import { templates } from "./templates";
 const $ = <T extends Element>(selector: string) => document.querySelector<T>(selector)!;
 
 const logo = $<SVGSVGElement>(".logo");
-const tabPalette = $<HTMLButtonElement>("#tab-palette");
-const tabSpaces = $<HTMLButtonElement>("#tab-spaces");
-const viewPalette = $<HTMLElement>("#view-palette");
-const viewSpaces = $<HTMLElement>("#view-spaces");
+const tabs = {
+  palette: $<HTMLButtonElement>("#tab-palette"),
+  spaces: $<HTMLButtonElement>("#tab-spaces"),
+  profiles: $<HTMLButtonElement>("#tab-profiles"),
+};
+const views = {
+  palette: $<HTMLElement>("#view-palette"),
+  spaces: $<HTMLElement>("#view-spaces"),
+  profiles: $<HTMLElement>("#view-profiles"),
+};
 const hints = $<HTMLElement>("#hints");
 
 const input = $<HTMLInputElement>("#search");
@@ -37,11 +52,23 @@ const exportButton = $<HTMLButtonElement>("#space-export");
 const importButton = $<HTMLButtonElement>("#space-import");
 const importFile = $<HTMLInputElement>("#import-file");
 
+const profileList = $<HTMLUListElement>("#profile-list");
+const customList = $<HTMLUListElement>("#custom-list");
+const customForm = $<HTMLFormElement>("#custom-form");
+const customFormTitle = $<HTMLHeadingElement>("#custom-form-title");
+const customTitle = $<HTMLInputElement>("#custom-title");
+const customKind = $<HTMLSelectElement>("#custom-kind");
+const customValue = $<HTMLTextAreaElement>("#custom-value");
+const customCancel = $<HTMLButtonElement>("#custom-cancel");
+
 let commands: Command[] = [];
 let filtered: Command[] = [];
 let selected = 0;
 let spaces: Space[] = [];
+let activeProfiles: string[] = [];
+let customCommands: CustomCommand[] = [];
 let editingId: string | null = null;
+let editingCustomId: string | null = null;
 
 applyTranslations();
 applyIcons();
@@ -95,26 +122,31 @@ const normalize = (text: string) =>
 
 /* ---------- Views ---------- */
 
-function showView(view: "palette" | "spaces"): void {
-  const isPalette = view === "palette";
-  viewPalette.hidden = !isPalette;
-  viewSpaces.hidden = isPalette;
-  hints.hidden = !isPalette;
-  tabPalette.setAttribute("aria-pressed", String(isPalette));
-  tabSpaces.setAttribute("aria-pressed", String(!isPalette));
+type ViewName = keyof typeof views;
+
+function showView(view: ViewName): void {
+  for (const name of Object.keys(views) as ViewName[]) {
+    views[name].hidden = name !== view;
+    tabs[name].setAttribute("aria-pressed", String(name === view));
+  }
+  hints.hidden = view !== "palette";
   setStatus("");
-  if (isPalette) input.focus();
+  if (view === "palette") input.focus();
 }
 
-tabPalette.addEventListener("click", () => showView("palette"));
-tabSpaces.addEventListener("click", () => showView("spaces"));
+tabs.palette.addEventListener("click", () => showView("palette"));
+tabs.spaces.addEventListener("click", () => showView("spaces"));
+tabs.profiles.addEventListener("click", () => showView("profiles"));
 
 /* ---------- Palette ---------- */
 
-// With quiet = true the status message is left alone (used when reloading data)
+// Without a search only the commands of active stacks show up; searching looks through everything.
+// With quiet = true the status message is left alone (used when reloading data).
 function applyFilter(query: string, quiet = false): void {
   const q = normalize(query.trim());
-  filtered = q ? commands.filter((c) => normalize(c.title).includes(q)) : commands;
+  filtered = q
+    ? commands.filter((c) => normalize(`${c.title} ${c.badge ?? ""}`).includes(q))
+    : commands.filter((c) => !c.inactive);
   selected = 0;
   if (!quiet) setStatus(filtered.length ? "" : t("statusNoResults"));
   renderResults();
@@ -126,6 +158,7 @@ function renderResults(scrollToSelected = false): void {
       const li = document.createElement("li");
       li.setAttribute("role", "option");
       li.setAttribute("aria-selected", String(i === selected));
+      li.title = cmd.title;
 
       const iconWrap = document.createElement("span");
       iconWrap.className = "icon";
@@ -135,10 +168,19 @@ function renderResults(scrollToSelected = false): void {
       title.className = "title";
       title.textContent = cmd.title;
 
+      li.append(iconWrap, title);
+
+      if (cmd.badge) {
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = cmd.badge;
+        li.append(badge);
+      }
+
       const enter = document.createElement("kbd");
       enter.textContent = "↵";
+      li.append(enter);
 
-      li.append(iconWrap, title, enter);
       li.addEventListener("click", () => void runCommand(cmd));
       return li;
     }),
@@ -177,7 +219,7 @@ input.addEventListener("keydown", (event) => {
   }
 });
 
-/* ---------- Spaces ---------- */
+/* ---------- Shared pieces of the lists ---------- */
 
 function iconButton(
   name: IconName,
@@ -195,40 +237,46 @@ function iconButton(
   return el;
 }
 
+function iconWrap(name: IconName, size = 18, className = "icon"): HTMLSpanElement {
+  const wrap = document.createElement("span");
+  wrap.className = className;
+  wrap.append(icon(name, size));
+  return wrap;
+}
+
+function infoBlock(name: string, detail: string): HTMLDivElement {
+  const info = document.createElement("div");
+  info.className = "info";
+  const nameEl = document.createElement("div");
+  nameEl.className = "name";
+  nameEl.textContent = name;
+  const detailEl = document.createElement("div");
+  detailEl.className = "count";
+  detailEl.textContent = detail;
+  info.append(nameEl, detailEl);
+  return info;
+}
+
+function emptyItem(name: IconName, text: string): HTMLLIElement {
+  const li = document.createElement("li");
+  li.className = "empty";
+  const message = document.createElement("span");
+  message.textContent = text;
+  li.append(iconWrap(name, 28), message);
+  return li;
+}
+
+/* ---------- Spaces ---------- */
+
 function renderSpaces(): void {
   if (spaces.length === 0) {
-    const empty = document.createElement("li");
-    empty.className = "empty";
-
-    const iconWrap = document.createElement("span");
-    iconWrap.className = "icon";
-    iconWrap.append(icon("anchor", 28));
-
-    const text = document.createElement("span");
-    text.textContent = t("noSpaces");
-
-    empty.append(iconWrap, text);
-    spaceList.replaceChildren(empty);
+    spaceList.replaceChildren(emptyItem("anchor", t("noSpaces")));
     return;
   }
 
   spaceList.replaceChildren(
     ...spaces.map((space) => {
       const li = document.createElement("li");
-
-      const iconWrap = document.createElement("span");
-      iconWrap.className = "icon space-icon";
-      iconWrap.append(icon("anchor"));
-
-      const info = document.createElement("div");
-      info.className = "info";
-      const name = document.createElement("div");
-      name.className = "name";
-      name.textContent = space.name;
-      const count = document.createElement("div");
-      count.className = "count";
-      count.textContent = tn(space.urls.length, "countUrlsOne", "countUrlsMany");
-      info.append(name, count);
 
       const actions = document.createElement("div");
       actions.className = "actions";
@@ -245,7 +293,11 @@ function renderSpaces(): void {
         iconButton("trash", t("deleteButton"), () => void removeSpace(space), "danger"),
       );
 
-      li.append(iconWrap, info, actions);
+      li.append(
+        iconWrap("anchor", 18, "icon space-icon"),
+        infoBlock(space.name, tn(space.urls.length, "countUrlsOne", "countUrlsMany")),
+        actions,
+      );
       return li;
     }),
   );
@@ -345,16 +397,149 @@ importFile.addEventListener("change", () => {
   })();
 });
 
+/* ---------- Stacks ---------- */
+
+function renderProfiles(): void {
+  profileList.replaceChildren(
+    ...profiles.map((profile) => {
+      const name = t(profile.nameKey);
+      const total = profile.links.length + profile.snippets.length;
+
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.className = "switch";
+      box.setAttribute("role", "switch");
+      box.setAttribute("aria-label", name);
+      box.checked = activeProfiles.includes(profile.id);
+      box.addEventListener("change", () => {
+        const next = box.checked
+          ? [...activeProfiles, profile.id]
+          : activeProfiles.filter((id) => id !== profile.id);
+        void saveActiveProfiles(next);
+      });
+
+      const label = document.createElement("label");
+      label.className = "switch-row";
+      label.append(
+        iconWrap(profile.icon, 18, "icon space-icon"),
+        infoBlock(name, tn(total, "countCommandsOne", "countCommandsMany")),
+        box,
+      );
+
+      const li = document.createElement("li");
+      li.append(label);
+      return li;
+    }),
+  );
+}
+
+/* ---------- Own commands ---------- */
+
+function updateValuePlaceholder(): void {
+  customValue.placeholder =
+    customKind.value === "link" ? t("customValueLinkPlaceholder") : t("customValueSnippetPlaceholder");
+}
+
+function renderCustom(): void {
+  if (customCommands.length === 0) {
+    customList.replaceChildren(emptyItem("terminal", t("noCustom")));
+    return;
+  }
+
+  customList.replaceChildren(
+    ...customCommands.map((item) => {
+      const li = document.createElement("li");
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+      actions.append(
+        iconButton("pencil", t("editButton"), () => startEditingCustom(item)),
+        iconButton("trash", t("deleteButton"), () => void removeCustom(item), "danger"),
+      );
+
+      const firstLine = item.value.split(/\r?\n/)[0];
+      li.append(
+        iconWrap(item.kind === "link" ? "link" : "terminal", 18, "icon space-icon"),
+        infoBlock(item.title, firstLine),
+        actions,
+      );
+      return li;
+    }),
+  );
+}
+
+function resetCustomForm(): void {
+  editingCustomId = null;
+  customFormTitle.textContent = t("customFormNew");
+  customForm.reset();
+  updateValuePlaceholder();
+}
+
+function startEditingCustom(item: CustomCommand): void {
+  editingCustomId = item.id;
+  customFormTitle.textContent = t("customFormEdit", item.title);
+  customTitle.value = item.title;
+  customKind.value = item.kind;
+  customValue.value = item.value;
+  updateValuePlaceholder();
+  customTitle.focus();
+}
+
+async function removeCustom(item: CustomCommand): Promise<void> {
+  if (!confirm(t("confirmDeleteCommand", item.title))) return;
+  await saveCustomCommands(customCommands.filter((c) => c.id !== item.id));
+  if (editingCustomId === item.id) resetCustomForm();
+  setStatus(t("statusCustomDeleted"), "ok");
+}
+
+customKind.addEventListener("change", updateValuePlaceholder);
+
+customForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const title = customTitle.value.trim();
+  const kind = customKind.value === "link" ? "link" : "snippet";
+  const raw = customValue.value.trim();
+  if (!title || !raw) return;
+
+  let value = raw;
+  if (kind === "link") {
+    try {
+      value = toValidUrl(raw);
+    } catch (error) {
+      setStatus(errorMessage(error), "error");
+      return;
+    }
+  }
+
+  const next: CustomCommand[] = editingCustomId
+    ? customCommands.map((c) => (c.id === editingCustomId ? { ...c, title, kind, value } : c))
+    : [...customCommands, { id: crypto.randomUUID(), title, kind, value }];
+
+  void saveCustomCommands(next).then(() => {
+    resetCustomForm();
+    setStatus(t("statusCustomSaved"), "ok");
+  });
+});
+
+customCancel.addEventListener("click", resetCustomForm);
+updateValuePlaceholder();
+
 /* ---------- Loading and syncing ---------- */
 
 async function refresh(): Promise<void> {
-  spaces = await loadSpaces();
-  commands = await getCommands();
+  [spaces, activeProfiles, customCommands, commands] = await Promise.all([
+    loadSpaces(),
+    loadActiveProfiles(),
+    loadCustomCommands(),
+    getCommands(),
+  ]);
   applyFilter(input.value, true);
   renderSpaces();
+  renderProfiles();
+  renderCustom();
 }
 
-// Whenever the stored spaces change, everything is reloaded
+// Whenever something stored changes, everything is reloaded
 chrome.storage.onChanged.addListener(() => void refresh());
 
 void refresh();

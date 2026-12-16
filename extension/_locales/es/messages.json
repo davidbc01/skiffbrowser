@@ -241,5 +241,120 @@
   },
   "hintClear": {
     "message": "limpiar"
+  },
+  "tabProfiles": {
+    "message": "Stacks"
+  },
+  "profilesIntro": {
+    "message": "Elige los stacks con los que trabajas. Sus comandos salen en la paleta. El resto siguen ahí cuando buscas."
+  },
+  "customHeading": {
+    "message": "Tus propios comandos"
+  },
+  "customIntro": {
+    "message": "Añade un enlace o un texto que uses a menudo."
+  },
+  "customFormNew": {
+    "message": "Nuevo comando"
+  },
+  "customFormEdit": {
+    "message": "Editar comando: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "customNamePlaceholder": {
+    "message": "Nombre (p. ej. Panel de staging)"
+  },
+  "customKindLink": {
+    "message": "Enlace: se abre en una pestaña nueva"
+  },
+  "customKindSnippet": {
+    "message": "Texto: se copia al portapapeles"
+  },
+  "customValueLinkPlaceholder": {
+    "message": "ejemplo.com/panel"
+  },
+  "customValueSnippetPlaceholder": {
+    "message": "El texto que se copia"
+  },
+  "noCustom": {
+    "message": "Todavía no tienes comandos propios. Añade uno abajo."
+  },
+  "confirmDeleteCommand": {
+    "message": "¿Borrar el comando \"$NAME$\"?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusCustomSaved": {
+    "message": "Comando guardado"
+  },
+  "statusCustomDeleted": {
+    "message": "Comando borrado"
+  },
+  "errInvalidUrl": {
+    "message": "Ese enlace no es válido"
+  },
+  "countCommandsOne": {
+    "message": "1 comando"
+  },
+  "countCommandsMany": {
+    "message": "$COUNT$ comandos",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "cmdOpenSite": {
+    "message": "Abrir $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "cmdCopySnippet": {
+    "message": "Copiar: $TEXT$",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "profileFrontend": {
+    "message": "Front end"
+  },
+  "profileBackend": {
+    "message": "Back end"
+  },
+  "profileAstro": {
+    "message": "Astro"
+  },
+  "profileLaravel": {
+    "message": "Laravel"
+  },
+  "profileNode": {
+    "message": "Node y TypeScript"
+  },
+  "profileDevops": {
+    "message": "DevOps"
+  },
+  "profileSecurity": {
+    "message": "Seguridad"
+  },
+  "profileGit": {
+    "message": "Git"
+  },
+  "tplAstro": {
+    "message": "Desarrollo con Astro"
+  },
+  "tplLaravel": {
+    "message": "Desarrollo con Laravel"
   }
 }

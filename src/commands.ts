@@ -1,5 +1,7 @@
+import { profiles } from "./catalog";
 import { t } from "./i18n";
 import type { IconName } from "./icons";
+import { copyText, loadActiveProfiles, loadCustomCommands, openLink } from "./profiles";
 import { loadSpaces, openSpace } from "./spaces";
 import {
   activeTab,
@@ -17,6 +19,10 @@ export type Command = {
   title: string;
   icon: IconName;
   run: () => Promise<void>;
+  // Small label shown at the end of the row (the name of the stack the command comes from)
+  badge?: string;
+  // Commands of stacks that are switched off: hidden until the user searches
+  inactive?: boolean;
 };
 
 async function openTab(url: string): Promise<void> {
@@ -118,14 +124,63 @@ const baseCommands: Command[] = [
   },
 ];
 
-// Space commands are generated from what is stored
+// Commands of every built-in stack. Those of stacks that are switched off are marked as inactive
+function profileCommands(activeIds: string[]): Command[] {
+  return profiles.flatMap((profile) => {
+    const badge = t(profile.nameKey);
+    const inactive = !activeIds.includes(profile.id);
+
+    const links: Command[] = profile.links.map((link) => ({
+      id: `${profile.id}-link-${link.name}`,
+      title: t("cmdOpenSite", link.name),
+      icon: link.icon ?? "book",
+      run: () => openLink(link.url),
+      badge,
+      inactive,
+    }));
+
+    const snippets: Command[] = profile.snippets.map((text) => ({
+      id: `${profile.id}-snippet-${text}`,
+      title: t("cmdCopySnippet", text),
+      icon: "terminal",
+      run: () => copyText(text),
+      badge,
+      inactive,
+    }));
+
+    return [...links, ...snippets];
+  });
+}
+
+// Order: spaces, own commands, general commands, active stacks, and finally the inactive stacks
 export async function getCommands(): Promise<Command[]> {
-  const spaces = await loadSpaces();
+  const [spaces, custom, activeIds] = await Promise.all([
+    loadSpaces(),
+    loadCustomCommands(),
+    loadActiveProfiles(),
+  ]);
+
   const spaceCommands: Command[] = spaces.map((space) => ({
     id: `space-${space.id}`,
     title: t("cmdOpenSpace", space.name),
     icon: "anchor",
     run: () => openSpace(space),
   }));
-  return [...spaceCommands, ...baseCommands];
+
+  const customCommands: Command[] = custom.map((item) => ({
+    id: `custom-${item.id}`,
+    title: item.title,
+    icon: item.kind === "link" ? "link" : "terminal",
+    run: () => (item.kind === "link" ? openLink(item.value) : copyText(item.value)),
+  }));
+
+  const stackCommands = profileCommands(activeIds);
+
+  return [
+    ...spaceCommands,
+    ...customCommands,
+    ...baseCommands,
+    ...stackCommands.filter((c) => !c.inactive),
+    ...stackCommands.filter((c) => c.inactive),
+  ];
 }

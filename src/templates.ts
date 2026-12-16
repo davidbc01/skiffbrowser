@@ -35,6 +35,16 @@ export const templates: Template[] = [
     ],
   },
   {
+    id: "astro",
+    nameKey: "tplAstro",
+    urls: ["localhost:4321", "docs.astro.build", "github.com/pulls"],
+  },
+  {
+    id: "laravel",
+    nameKey: "tplLaravel",
+    urls: ["localhost:8000", "laravel.com/docs", "livewire.laravel.com/docs", "github.com/pulls"],
+  },
+  {
     id: "content",
     nameKey: "tplContent",
     urls: ["dev.to/dashboard", "dev.to/new", "linkedin.com/feed", "x.com/home"],

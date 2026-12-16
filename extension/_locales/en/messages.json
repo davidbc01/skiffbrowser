@@ -241,5 +241,120 @@
   },
   "hintClear": {
     "message": "clear"
+  },
+  "tabProfiles": {
+    "message": "Stacks"
+  },
+  "profilesIntro": {
+    "message": "Pick the stacks you work with. Their commands show up in the palette. The rest are still there when you search."
+  },
+  "customHeading": {
+    "message": "Your own commands"
+  },
+  "customIntro": {
+    "message": "Add a link or a text you use often."
+  },
+  "customFormNew": {
+    "message": "New command"
+  },
+  "customFormEdit": {
+    "message": "Edit command: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "customNamePlaceholder": {
+    "message": "Name (e.g. Staging dashboard)"
+  },
+  "customKindLink": {
+    "message": "Link: opens in a new tab"
+  },
+  "customKindSnippet": {
+    "message": "Text: copied to the clipboard"
+  },
+  "customValueLinkPlaceholder": {
+    "message": "example.com/dashboard"
+  },
+  "customValueSnippetPlaceholder": {
+    "message": "The text that gets copied"
+  },
+  "noCustom": {
+    "message": "No commands of your own yet. Add one below."
+  },
+  "confirmDeleteCommand": {
+    "message": "Delete the command \"$NAME$\"?",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusCustomSaved": {
+    "message": "Command saved"
+  },
+  "statusCustomDeleted": {
+    "message": "Command deleted"
+  },
+  "errInvalidUrl": {
+    "message": "That is not a valid link"
+  },
+  "countCommandsOne": {
+    "message": "1 command"
+  },
+  "countCommandsMany": {
+    "message": "$COUNT$ commands",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "cmdOpenSite": {
+    "message": "Open $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "cmdCopySnippet": {
+    "message": "Copy: $TEXT$",
+    "placeholders": {
+      "text": {
+        "content": "$1"
+      }
+    }
+  },
+  "profileFrontend": {
+    "message": "Front end"
+  },
+  "profileBackend": {
+    "message": "Back end"
+  },
+  "profileAstro": {
+    "message": "Astro"
+  },
+  "profileLaravel": {
+    "message": "Laravel"
+  },
+  "profileNode": {
+    "message": "Node and TypeScript"
+  },
+  "profileDevops": {
+    "message": "DevOps"
+  },
+  "profileSecurity": {
+    "message": "Security"
+  },
+  "profileGit": {
+    "message": "Git"
+  },
+  "tplAstro": {
+    "message": "Astro development"
+  },
+  "tplLaravel": {
+    "message": "Laravel development"
   }
 }
