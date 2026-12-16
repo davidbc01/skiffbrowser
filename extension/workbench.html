@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Skiff</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+    <link rel="stylesheet" href="workbench.css" />
+  </head>
+  <body>
+    <div class="wb">
+      <header class="brand">
+        <svg class="logo" viewBox="0 0 100 100" width="30" height="30" aria-hidden="true">
+          <defs>
+            <linearGradient id="skiff-sea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5b9bff" />
+              <stop offset="1" stop-color="#2a56c6" />
+            </linearGradient>
+          </defs>
+          <rect width="100" height="100" rx="22" fill="url(#skiff-sea)" />
+          <path d="M18 68h64l-12 12H30z" fill="#fff" />
+          <path d="M52 20v42h26z" fill="#fff" />
+          <path d="M46 30v32H26z" fill="#fff" fill-opacity="0.85" />
+        </svg>
+        <span class="wordmark">Skiff</span>
+        <span class="wb-page" data-i18n="wbTitle">JSON viewer</span>
+      </header>
+      <div class="waterline" aria-hidden="true"></div>
+
+      <div class="wb-toolbar">
+        <button id="wb-paste" type="button" class="btn">
+          <span class="icon" data-icon="clipboard" data-size="16"></span>
+          <span data-i18n="wbPaste">Paste</span>
+        </button>
+        <button id="wb-open" type="button" class="btn">
+          <span class="icon" data-icon="upload" data-size="16"></span>
+          <span data-i18n="wbOpenFile">Open file</span>
+        </button>
+        <button id="wb-format" type="button" class="btn">
+          <span class="icon" data-icon="braces" data-size="16"></span>
+          <span data-i18n="wbFormat">Format</span>
+        </button>
+        <button id="wb-minify" type="button" class="btn">
+          <span class="icon" data-icon="compress" data-size="16"></span>
+          <span data-i18n="wbMinify">Minify</span>
+        </button>
+        <button id="wb-copy" type="button" class="btn">
+          <span class="icon" data-icon="copy" data-size="16"></span>
+          <span data-i18n="wbCopy">Copy</span>
+        </button>
+        <button id="wb-clear" type="button" class="btn ghost">
+          <span class="icon" data-icon="trash" data-size="16"></span>
+          <span data-i18n="wbClear">Clear</span>
+        </button>
+        <input id="wb-file" type="file" accept=".json,application/json" hidden />
+      </div>
+
+      <main class="wb-main">
+        <section class="wb-pane" id="wb-input-pane">
+          <textarea id="wb-input" spellcheck="false" data-i18n-placeholder="wbInputPlaceholder"></textarea>
+        </section>
+
+        <section class="wb-pane wb-output">
+          <div class="wb-search">
+            <span class="icon" data-icon="search" data-size="16"></span>
+            <input id="wb-search" type="text" autocomplete="off" />
+            <button id="wb-expand" type="button" class="btn ghost" data-i18n="wbExpandAll">Expand all</button>
+            <button id="wb-collapse" type="button" class="btn ghost" data-i18n="wbCollapseAll">Collapse all</button>
+          </div>
+          <div class="wb-scroll">
+            <p id="wb-empty" class="wb-empty" data-i18n="wbEmpty">Paste some JSON to see it as a tree.</p>
+            <ul id="wb-tree" class="tree" role="tree" hidden></ul>
+            <ul id="wb-matches" class="matches" hidden></ul>
+          </div>
+        </section>
+      </main>
+
+      <p id="status" class="status" aria-live="polite" hidden></p>
+      <p id="wb-state" class="wb-state" aria-live="polite"></p>
+    </div>
+    <script type="module" src="workbench.js"></script>
+  </body>
+</html>

@@ -486,5 +486,159 @@
         "content": "$1"
       }
     }
+  },
+  "cmdOpenJsonViewer": {
+    "message": "Abrir visor de JSON"
+  },
+  "wbTitle": {
+    "message": "Visor de JSON"
+  },
+  "wbPaste": {
+    "message": "Pegar"
+  },
+  "wbOpenFile": {
+    "message": "Abrir archivo"
+  },
+  "wbFormat": {
+    "message": "Formatear"
+  },
+  "wbMinify": {
+    "message": "Minificar"
+  },
+  "wbCopy": {
+    "message": "Copiar"
+  },
+  "wbClear": {
+    "message": "Vaciar"
+  },
+  "wbExpandAll": {
+    "message": "Expandir todo"
+  },
+  "wbCollapseAll": {
+    "message": "Contraer todo"
+  },
+  "wbInputLabel": {
+    "message": "Texto JSON"
+  },
+  "wbInputPlaceholder": {
+    "message": "Pega o suelta aquí tu JSON"
+  },
+  "wbSearchPlaceholder": {
+    "message": "Buscar claves y valores…"
+  },
+  "wbTreeLabel": {
+    "message": "Árbol JSON"
+  },
+  "wbEmpty": {
+    "message": "Pega un JSON para verlo como árbol."
+  },
+  "wbFixIt": {
+    "message": "Corrige el JSON de la izquierda para ver el árbol."
+  },
+  "wbNoMatches": {
+    "message": "Sin coincidencias"
+  },
+  "wbInvalid": {
+    "message": "JSON no válido en la línea $LINE$, columna $COLUMN$",
+    "placeholders": {
+      "line": {
+        "content": "$1"
+      },
+      "column": {
+        "content": "$2"
+      }
+    }
+  },
+  "wbInvalidNoPosition": {
+    "message": "JSON no válido"
+  },
+  "wbValid": {
+    "message": "JSON válido."
+  },
+  "wbStats": {
+    "message": "Tamaño: $SIZE$. Claves: $KEYS$. Niveles: $DEPTH$.",
+    "placeholders": {
+      "size": {
+        "content": "$1"
+      },
+      "keys": {
+        "content": "$2"
+      },
+      "depth": {
+        "content": "$3"
+      }
+    }
+  },
+  "wbKeysOne": {
+    "message": "1 clave"
+  },
+  "wbKeysMany": {
+    "message": "$COUNT$ claves",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "wbItemsOne": {
+    "message": "1 elemento"
+  },
+  "wbItemsMany": {
+    "message": "$COUNT$ elementos",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "wbCopyPath": {
+    "message": "Copiar ruta"
+  },
+  "wbCopyValue": {
+    "message": "Copiar valor"
+  },
+  "wbPathCopied": {
+    "message": "Ruta copiada: $PATH$",
+    "placeholders": {
+      "path": {
+        "content": "$1"
+      }
+    }
+  },
+  "wbValueCopied": {
+    "message": "Valor copiado"
+  },
+  "wbTextCopied": {
+    "message": "JSON copiado"
+  },
+  "wbShowMore": {
+    "message": "Mostrar más (quedan $COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "wbMatchesOne": {
+    "message": "1 coincidencia"
+  },
+  "wbMatchesMany": {
+    "message": "$COUNT$ coincidencias",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "wbMatchesCapped": {
+    "message": "Primeras $COUNT$ coincidencias",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "wbBigTree": {
+    "message": "El árbol es grande, así que solo se ha expandido hasta el nivel 3"
   }
 }

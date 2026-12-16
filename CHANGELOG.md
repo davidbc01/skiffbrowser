@@ -2,6 +2,18 @@
 
 All notable changes to Skiff Browser are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.11.0]
+
+### Added
+- JSON viewer in its own page, opened with the "Open JSON viewer" command. If the clipboard holds JSON, the page starts with it.
+- Collapsible tree with a color for each type of value, search over keys and values, and buttons to copy the path (like `$.users[0].name`) or the value of any node.
+- Paste, open a file or drop a file on the text box. Format, minify, copy and clear.
+- Line and column of the error when the JSON is not valid.
+- Big documents are drawn little by little, so the page stays fast.
+
+### Changed
+- The build compiles the script of the new page.
+
 ## [0.10.0]
 
 ### Added

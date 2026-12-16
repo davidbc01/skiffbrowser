@@ -9,7 +9,7 @@ await cp("extension", "dist", { recursive: true });
 
 // TypeScript code
 await build({
-  entryPoints: ["src/background.ts", "src/sidepanel.ts"],
+  entryPoints: ["src/background.ts", "src/sidepanel.ts", "src/workbench.ts"],
   outdir: "dist",
   bundle: true,
   format: "esm",
