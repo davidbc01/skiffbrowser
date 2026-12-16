@@ -1,13 +1,13 @@
-// Genera los iconos de la extensión (PNG) sin dependencias externas.
-// Uso: npm run icons
+// Generates the extension icons (PNG) with no external dependencies.
+// Usage: npm run icons
 import { deflateSync } from "node:zlib";
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const SIZES = [16, 32, 48, 128];
 const OUT_DIR = "extension/icons";
-const SS = 4; // supersampling por eje, para bordes suaves
+const SS = 4; // supersampling per axis, for smooth edges
 
-// ---------- Dibujo (coordenadas de 0 a 1) ----------
+// ---------- Drawing (coordinates from 0 to 1) ----------
 
 const TOP = [0x5b, 0x9b, 0xff];
 const BOTTOM = [0x2a, 0x56, 0xc6];
@@ -47,7 +47,7 @@ function inPolygon(x, y, poly) {
   return inside;
 }
 
-// Color (r, g, b, a) en un punto, con a entre 0 y 1
+// Color (r, g, b, a) at a point, with a between 0 and 1
 function shade(x, y) {
   if (!inRoundedSquare(x, y)) return [0, 0, 0, 0];
 
@@ -91,7 +91,7 @@ function render(size) {
   return pixels;
 }
 
-// ---------- Codificador PNG mínimo ----------
+// ---------- Minimal PNG encoder ----------
 
 const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
   let c = n;
@@ -118,13 +118,13 @@ function encodePng(size, rgba) {
   const header = Buffer.alloc(13);
   header.writeUInt32BE(size, 0);
   header.writeUInt32BE(size, 4);
-  header[8] = 8; // 8 bits por canal
+  header[8] = 8; // 8 bits per channel
   header[9] = 6; // RGBA
 
   const stride = size * 4;
   const raw = Buffer.alloc((stride + 1) * size);
   for (let y = 0; y < size; y++) {
-    raw[y * (stride + 1)] = 0; // sin filtro
+    raw[y * (stride + 1)] = 0; // no filter
     rgba.copy(raw, y * (stride + 1) + 1, y * stride, (y + 1) * stride);
   }
 
@@ -136,7 +136,7 @@ function encodePng(size, rgba) {
   ]);
 }
 
-// ---------- Salida ----------
+// ---------- Output ----------
 
 mkdirSync(OUT_DIR, { recursive: true });
 for (const size of SIZES) {

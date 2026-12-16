@@ -1,27 +1,27 @@
 ---
-name: Error
-about: Algo no funciona como debería
+name: Bug report
+about: Something is not working as it should
 labels: bug
 ---
 
-## Qué ha pasado
+## What happened
 
-Describe el error con pocas palabras.
+Describe the bug in a few words.
 
-## Cómo reproducirlo
+## How to reproduce it
 
 1.
 2.
 3.
 
-## Qué esperabas que pasara
+## What you expected to happen
 
-## Entorno
+## Environment
 
-- Navegador y versión (Chrome, Brave, Edge...):
-- Sistema operativo:
-- Versión de Skiff (la ves en la página de extensiones):
+- Browser and version (Chrome, Brave, Edge...):
+- Operating system:
+- Skiff version (shown on the extensions page):
 
-## Errores o capturas
+## Errors or screenshots
 
-Si hay errores en `chrome://extensions` (botón "Errores"), pégalos aquí.
+If there are errors on the extensions page ("Errors" button), paste them here.

@@ -1,65 +1,73 @@
 # Skiff
 
 [![CI](https://github.com/davidbc01/skiffbrowser/actions/workflows/ci.yml/badge.svg)](https://github.com/davidbc01/skiffbrowser/actions/workflows/ci.yml)
-[![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Herramientas para desarrolladores y emprendedores dentro del navegador. Código abierto, hecho para aprender en público.
+English | [Español](README.es.md)
 
-Hoy es una extensión para navegadores basados en Chromium (Chrome, Brave, Edge...). La idea a largo plazo es acercarse a un navegador pensado para quien construye cosas, paso a paso y sin forzar nada.
+Tools for developers and entrepreneurs, right inside the browser. Open source, built to learn in public.
 
-> Estado: en desarrollo temprano. Todavía no está publicada en ninguna tienda.
+Today it is an extension for Chromium-based browsers (Chrome, Brave, Edge...). The long-term idea is to get closer to a browser made for people who build things, step by step and without forcing anything.
 
-## Qué hace ahora
+> Status: early development. Not published on any store yet.
 
-- **Paleta de comandos** en el panel lateral, con atajo `Ctrl+Shift+K`.
-- **Espacios por proyecto**: guarda las URLs de un proyecto (localhost, repo, despliegue, documentación) y ábrelas todas de un clic, agrupadas en pestañas con el nombre del proyecto.
-- **Importar y exportar** tus espacios en un archivo JSON, para llevarlos a otro equipo o no perderlos al reinstalar.
-- Comandos rápidos: abrir `localhost:3000` y `localhost:5173`, copiar la URL actual, duplicar la pestaña.
+## What it does today
 
-## Instalación
+- **Command palette** in the side panel, opened with `Ctrl+Shift+K`.
+- **Project spaces**: save the URLs of a project (localhost, repo, deployment, docs) and open them all with one click, grouped in tabs named after the project.
+- **Import and export** your spaces as a JSON file, to move them to another machine or keep them safe when reinstalling.
+- **Quick commands**: open `localhost:3000` and `localhost:5173`, copy the current URL, duplicate the tab.
+- **English and Spanish interface**, picked automatically from your browser language.
 
-Todavía hay que compilarla tú:
+## Install
+
+For now you have to build it yourself:
 
     git clone https://github.com/davidbc01/skiffbrowser.git
     cd skiffbrowser
     npm install
     npm run build
 
-Después:
+Then:
 
-1. Abre la página de extensiones de tu navegador (`chrome://extensions` o `brave://extensions`).
-2. Activa el **modo de desarrollador**.
-3. Pulsa **Cargar descomprimida** y elige la carpeta `dist`.
-4. Fija la extensión y pulsa su icono para abrir el panel.
+1. Open your browser's extensions page (`chrome://extensions` or `brave://extensions`).
+2. Turn on **Developer mode**.
+3. Click **Load unpacked** and pick the `dist` folder.
+4. Pin the extension and click its icon to open the panel.
 
-## Cómo usarlo
+## How to use it
 
-- **Paleta:** escribe para filtrar, flechas para moverte, `Enter` para ejecutar y `Esc` para limpiar.
-- **Espacios:** en la pestaña "Espacios" crea uno con un nombre y una URL por línea. Si no pones protocolo, se usa `http` para localhost y `https` para el resto. Luego ábrelo desde ahí o desde la paleta con "Abrir espacio: ...".
-- **Importar y exportar:** los botones de arriba de la pestaña "Espacios" guardan y cargan un archivo `.json`. Al importar, si ya existe un espacio con el mismo nombre, se actualizan sus URLs en lugar de duplicarlo.
+- **Palette:** type to filter, arrow keys to move, `Enter` to run and `Esc` to clear.
+- **Spaces:** in the "Spaces" tab, create one with a name and one URL per line. If you leave out the protocol, `http` is used for localhost and `https` for everything else. Then open it from there or from the palette with "Open space: ...".
+- **Import and export:** the buttons at the top of the "Spaces" tab save and load a `.json` file. When importing, if a space with the same name already exists, its URLs are updated instead of duplicating it.
 
-## Hoja de ruta
+## Roadmap
 
-- [x] Panel lateral y paleta de comandos
-- [x] Espacios por proyecto
-- [x] Icono y presentación de la extensión
-- [x] Importar y exportar espacios
-- [ ] Herramientas de desarrollo: cliente de API, visor de JSON, viewports, capturas
-- [ ] Programa auxiliar en Rust para un inspector de peticiones local
-- [ ] Explorar un fork parcheado de Chromium
+- [x] Side panel and command palette
+- [x] Project spaces
+- [x] Icon and extension branding
+- [x] Import and export spaces
+- [x] English and Spanish interface
+- [ ] Quick tools in the palette (window size presets, clear site data, copy as Markdown link, screenshots, JSON formatter)
+- [ ] Routines and templates for entrepreneurs
+- [ ] Developer tools with their own page: API client, JSON viewer
+- [ ] Helper program in Rust for a local request inspector
+- [ ] Explore a patched Chromium fork
 
-## Por qué una extensión y no un fork
+## Why an extension and not a fork
 
-Mantener un fork de Chromium exige publicar actualizaciones de seguridad casi cada semana. Para un proyecto personal es mucha carga, así que primero se construye el valor (el flujo de trabajo) como extensión y solo se plantea el fork si de verdad hace falta.
+Maintaining a Chromium fork means shipping security updates almost every week. For a personal project that is a lot of weight, so the value (the workflow) is built first as an extension, and a fork is only considered if it is really needed.
 
-## Desarrollo
+## Development
 
-    npm run build        # compila en dist/
-    npm run typecheck    # comprueba los tipos
-    npm run icons        # regenera los iconos de la extensión
+    npm run build        # builds into dist/
+    npm run typecheck    # checks the types
+    npm run icons        # regenerates the extension icons
 
-Más detalles en [CONTRIBUTING.md](CONTRIBUTING.md).
+Texts live in `extension/_locales/<lang>/messages.json`. To add a language, copy the `en` folder and translate it.
 
-## Licencia
+More details in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
 
 [MIT](LICENSE)

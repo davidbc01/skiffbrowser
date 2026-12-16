@@ -1,9 +1,9 @@
 chrome.runtime.onInstalled.addListener(() => {
-  // Al pulsar el icono de la extensión se abre el panel lateral
+  // Clicking the extension icon opens the side panel
   chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
 });
 
-// Atajo de teclado (Ctrl+Shift+K) para abrir la paleta
+// Keyboard shortcut (Ctrl+Shift+K) to open the palette
 chrome.commands.onCommand.addListener((command, tab) => {
   if (command === "open-palette" && tab?.windowId !== undefined) {
     chrome.sidePanel.open({ windowId: tab.windowId });

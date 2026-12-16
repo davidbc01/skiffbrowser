@@ -1,0 +1,81 @@
+{
+  "extName": { "message": "Skiff" },
+  "extDescription": { "message": "Paleta de comandos y herramientas para desarrolladores y emprendedores." },
+  "actionTitle": { "message": "Abrir Skiff" },
+  "commandOpenPalette": { "message": "Abrir la paleta de comandos de Skiff" },
+
+  "tabPalette": { "message": "Paleta" },
+  "tabSpaces": { "message": "Espacios" },
+  "searchPlaceholder": { "message": "Escribe un comando…" },
+  "exportButton": { "message": "Exportar" },
+  "importButton": { "message": "Importar" },
+  "formNewSpace": { "message": "Nuevo espacio" },
+  "formEditSpace": {
+    "message": "Editar espacio: $NAME$",
+    "placeholders": { "name": { "content": "$1" } }
+  },
+  "spaceNamePlaceholder": { "message": "Nombre (p. ej. Skiff)" },
+  "spaceUrlsPlaceholder": { "message": "Una URL por línea\nlocalhost:5173\ngithub.com/usuario/repo" },
+  "saveButton": { "message": "Guardar" },
+  "cancelButton": { "message": "Cancelar" },
+  "openButton": { "message": "Abrir" },
+  "editButton": { "message": "Editar" },
+  "deleteButton": { "message": "Borrar" },
+  "noSpaces": { "message": "Todavía no tienes espacios. Crea el primero abajo." },
+  "countUrlsOne": { "message": "1 URL" },
+  "countUrlsMany": {
+    "message": "$COUNT$ URLs",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "confirmDelete": {
+    "message": "¿Borrar el espacio \"$NAME$\"?",
+    "placeholders": { "name": { "content": "$1" } }
+  },
+
+  "statusNoResults": { "message": "Sin resultados" },
+  "statusDone": {
+    "message": "Hecho: $TITLE$",
+    "placeholders": { "title": { "content": "$1" } }
+  },
+  "statusError": {
+    "message": "Error: $MESSAGE$",
+    "placeholders": { "message": { "content": "$1" } }
+  },
+  "statusSaved": { "message": "Espacio guardado" },
+  "statusDeleted": { "message": "Espacio borrado" },
+  "statusNothingToExport": { "message": "No hay espacios que exportar" },
+  "statusExportedOne": { "message": "Exportado 1 espacio" },
+  "statusExportedMany": {
+    "message": "Exportados $COUNT$ espacios",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "statusImported": {
+    "message": "Importación: $ADDED$ nuevos, $UPDATED$ actualizados",
+    "placeholders": {
+      "added": { "content": "$1" },
+      "updated": { "content": "$2" }
+    }
+  },
+
+  "cmdOpenLocalhost3000": { "message": "Abrir localhost:3000" },
+  "cmdOpenLocalhost5173": { "message": "Abrir localhost:5173 (Vite)" },
+  "cmdOpenGithub": { "message": "Abrir GitHub" },
+  "cmdCopyUrl": { "message": "Copiar URL de la pestaña actual" },
+  "cmdDuplicateTab": { "message": "Duplicar pestaña actual" },
+  "cmdOpenSpace": {
+    "message": "Abrir espacio: $NAME$",
+    "placeholders": { "name": { "content": "$1" } }
+  },
+
+  "errNoActiveTab": { "message": "No hay pestaña activa" },
+  "errTabNoUrl": { "message": "La pestaña no tiene URL" },
+  "errTabNoId": { "message": "La pestaña no tiene id" },
+  "errSpaceNoUrls": { "message": "El espacio no tiene URLs" },
+  "errNoTabOpened": { "message": "No se pudo abrir ninguna pestaña" },
+  "errInvalidJson": { "message": "El archivo no es un JSON válido" },
+  "errNoSpacesList": { "message": "El archivo no tiene la lista de espacios" },
+  "errInvalidSpace": {
+    "message": "El espacio número $NUMBER$ no es válido",
+    "placeholders": { "number": { "content": "$1" } }
+  }
+}
