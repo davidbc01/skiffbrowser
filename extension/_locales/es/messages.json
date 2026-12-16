@@ -32,6 +32,12 @@
     "placeholders": { "name": { "content": "$1" } }
   },
 
+  "templatePlaceholder": { "message": "Empezar desde una plantilla…" },
+  "tplDaily": { "message": "Revisión diaria" },
+  "tplWeekly": { "message": "Revisión semanal" },
+  "tplLaunch": { "message": "Día de lanzamiento" },
+  "tplContent": { "message": "Día de contenido" },
+
   "statusNoResults": { "message": "Sin resultados" },
   "statusDone": {
     "message": "Hecho: $TITLE$",

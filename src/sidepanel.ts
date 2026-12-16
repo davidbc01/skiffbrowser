@@ -10,6 +10,7 @@ import {
   saveSpaces,
   type Space,
 } from "./spaces";
+import { templates } from "./templates";
 
 const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 
@@ -25,6 +26,7 @@ const status = $<HTMLParagraphElement>("#status");
 const spaceList = $<HTMLUListElement>("#space-list");
 const form = $<HTMLFormElement>("#space-form");
 const formTitle = $<HTMLHeadingElement>("#form-title");
+const templateSelect = $<HTMLSelectElement>("#space-template");
 const nameInput = $<HTMLInputElement>("#space-name");
 const urlsInput = $<HTMLTextAreaElement>("#space-urls");
 const cancelButton = $<HTMLButtonElement>("#space-cancel");
@@ -39,6 +41,14 @@ let spaces: Space[] = [];
 let editingId: string | null = null;
 
 applyTranslations();
+
+// The placeholder option already exists in the HTML; the templates are added after it
+for (const template of templates) {
+  const option = document.createElement("option");
+  option.value = template.id;
+  option.textContent = t(template.nameKey);
+  templateSelect.append(option);
+}
 
 const setStatus = (text: string) => {
   status.textContent = text;
@@ -175,6 +185,7 @@ function resetForm(): void {
   editingId = null;
   formTitle.textContent = t("formNewSpace");
   form.reset();
+  templateSelect.disabled = false;
 }
 
 function startEditing(space: Space): void {
@@ -182,6 +193,7 @@ function startEditing(space: Space): void {
   formTitle.textContent = t("formEditSpace", space.name);
   nameInput.value = space.name;
   urlsInput.value = space.urls.join("\n");
+  templateSelect.disabled = true;
   nameInput.focus();
 }
 
@@ -191,6 +203,17 @@ async function removeSpace(space: Space): Promise<void> {
   if (editingId === space.id) resetForm();
   setStatus(t("statusDeleted"));
 }
+
+// Choosing a template fills the form; the user can still change everything before saving
+templateSelect.addEventListener("change", () => {
+  const template = templates.find((item) => item.id === templateSelect.value);
+  if (!template) return;
+
+  nameInput.value = t(template.nameKey);
+  urlsInput.value = template.urls.join("\n");
+  templateSelect.value = "";
+  nameInput.focus();
+});
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();

@@ -69,7 +69,8 @@ button.danger:hover {
 }
 
 input[type="text"],
-textarea {
+textarea,
+select {
   width: 100%;
   padding: 10px 12px;
   background: var(--panel);
@@ -80,13 +81,24 @@ textarea {
   font: inherit;
 }
 
+select {
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 textarea {
   resize: vertical;
   margin-top: 8px;
 }
 
 input[type="text"]:focus,
-textarea:focus {
+textarea:focus,
+select:focus {
   border-color: var(--accent);
 }
 

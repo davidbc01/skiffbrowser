@@ -14,7 +14,8 @@ Today it is an extension for Chromium-based browsers (Chrome, Brave, Edge...). T
 ## What it does today
 
 - **Command palette** in the side panel, opened with `Ctrl+Shift+K`.
-- **Project spaces**: save the URLs of a project (localhost, repo, deployment, docs) and open them all with one click, grouped in tabs named after the project.
+- **Project spaces**: save the URLs of a project (localhost, repo, deployment, docs) and open them all with one click, grouped in tabs named after the project. A space also works as a routine: the dashboards you check every morning, opened at once.
+- **Space templates** to start fast: daily check-in, weekly review, launch day and content day. They are just starting points, edit the URLs to your own tools.
 - **Import and export** your spaces as a JSON file, to move them to another machine or keep them safe when reinstalling.
 - **Quick tools** in the palette:
   - Copy the current tab as a Markdown link or copy its URL
@@ -44,7 +45,7 @@ Then:
 ## How to use it
 
 - **Palette:** type to filter, arrow keys to move, `Enter` to run and `Esc` to clear.
-- **Spaces:** in the "Spaces" tab, create one with a name and one URL per line. If you leave out the protocol, `http` is used for localhost and `https` for everything else. Then open it from there or from the palette with "Open space: ...".
+- **Spaces:** in the "Spaces" tab, create one with a name and one URL per line, or pick a template to start from. If you leave out the protocol, `http` is used for localhost and `https` for everything else. Then open it from there or from the palette with "Open space: ...".
 - **Import and export:** the buttons at the top of the "Spaces" tab save and load a `.json` file. When importing, if a space with the same name already exists, its URLs are updated instead of duplicating it.
 - **Window sizes:** they set the outer size of the window, so browsers enforce a minimum width and the side panel takes part of the page. For real device emulation, use the DevTools device mode.
 
@@ -69,7 +70,8 @@ Skiff does not make any network requests and everything stays in your browser. E
 - [x] Import and export spaces
 - [x] English and Spanish interface
 - [x] Quick tools in the palette
-- [ ] Routines and templates for entrepreneurs
+- [x] Space templates for entrepreneurs
+- [ ] More entrepreneur tools: UTM link builder, quick notes per space
 - [ ] Developer tools with their own page: API client, JSON viewer
 - [ ] Helper program in Rust for a local request inspector
 - [ ] Explore a patched Chromium fork
