@@ -2,6 +2,17 @@
 
 All notable changes to Skiff Browser are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.13.0]
+
+### Added
+- Helper written in Rust in `helper/`, which the extension talks to through native messaging. For now it answers a ping with its version.
+- Install script for Windows (`helper/install.ps1`) that builds the helper and registers it in Brave, Chrome and Edge for one extension id. It can also remove the registration.
+- Inspector tab on the same page, with the "Open request inspector" command. It shows whether the helper is installed and gives you the command for your extension.
+- CI for the helper: format, lint, tests and build on Linux and Windows.
+
+### Changed
+- New permission `nativeMessaging`. Skiff only uses it to talk to its own helper, and nothing happens until you install it.
+
 ## [0.12.0]
 
 ### Added

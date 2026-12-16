@@ -775,5 +775,66 @@
   },
   "apiCancelled": {
     "message": "Request cancelled"
+  },
+  "cmdOpenInspector": {
+    "message": "Open request inspector"
+  },
+  "insTitle": {
+    "message": "Request inspector"
+  },
+  "insIntro": {
+    "message": "The helper is a small program written in Rust that runs on your computer. It lets Skiff do things an extension cannot, like listening on a local port to inspect requests."
+  },
+  "insChecking": {
+    "message": "Looking for the helper…"
+  },
+  "insBadgeChecking": {
+    "message": "Checking"
+  },
+  "insBadgeOk": {
+    "message": "Connected"
+  },
+  "insBadgeOff": {
+    "message": "Not connected"
+  },
+  "insConnected": {
+    "message": "Helper connected (version $VERSION$).",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "insMissing": {
+    "message": "Skiff cannot find the helper. Install it with the steps below."
+  },
+  "insForbidden": {
+    "message": "The helper is installed for another extension. Install it again with the command below, which carries the id of this one."
+  },
+  "insFailed": {
+    "message": "The helper did not answer properly: $MESSAGE$",
+    "placeholders": {
+      "message": {
+        "content": "$1"
+      }
+    }
+  },
+  "insInstallTitle": {
+    "message": "Install the helper"
+  },
+  "insStep1": {
+    "message": "Install Rust from rustup.rs if you do not have it."
+  },
+  "insStep2": {
+    "message": "Open a terminal in the folder of the Skiff repository and run this command. It builds the helper and registers it in the browser:"
+  },
+  "insStep3": {
+    "message": "Come back here and press \"Check again\"."
+  },
+  "insCheck": {
+    "message": "Check again"
+  },
+  "insCommandCopied": {
+    "message": "Command copied"
   }
 }
