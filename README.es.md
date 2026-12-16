@@ -29,21 +29,32 @@
 
 Skiff es un proyecto personal de código abierto para aprender hasta dónde se puede llevar un navegador Chromium pensado para quien construye cosas. Empieza como una extensión que funciona en Chrome, Brave, Edge y cualquier navegador basado en Chromium, y va creciendo paso a paso.
 
-Casi todo lo que hace, un navegador ya lo puede hacer en algún menú. Skiff lo pone detrás de un atajo y un cuadro de búsqueda, y te deja agruparlo en rutinas.
+Casi todo lo que hace, un navegador ya lo puede hacer en algún menú. Skiff lo pone detrás de un atajo y un cuadro de búsqueda, lo agrupa en rutinas y lo adapta al stack con el que trabajas.
 
 ## Funciones
 
 - **Paleta de comandos.** Pulsa `Ctrl+Shift+K`, escribe y pulsa `Enter`. La búsqueda ignora los acentos, las flechas mueven la selección y `Esc` limpia.
 - **Espacios.** Un conjunto guardado de URLs que se abre como un único grupo de pestañas, con el nombre del espacio como título. Una rutina es simplemente un espacio.
-- **Plantillas.** Crea un espacio a partir de una rutina ya hecha: revisión diaria, revisión semanal, día de lanzamiento o día de contenido.
+- **Plantillas.** Crea un espacio a partir de una rutina ya hecha: revisión diaria, revisión semanal, día de lanzamiento, día de contenido, o un entorno de desarrollo con Astro o con Laravel.
+- **Stacks.** Activa los stacks con los que trabajas: Front end, Back end, Astro, Laravel, Node y TypeScript, DevOps, Seguridad y Git. Cada uno añade a la paleta sus enlaces de documentación, sus comandos habituales para copiar y sus propias herramientas. Los comandos de los stacks apagados se siguen encontrando al buscar.
+- **Tus propios comandos.** Añade los enlaces que abres a diario y los textos que pegas todo el rato.
 - **Herramientas rápidas.**
   - Abrir localhost:3000 o localhost:5173, o GitHub.
-  - Copiar la URL de la pestaña, o copiarla como enlace Markdown.
-  - Duplicar la pestaña.
+  - Copiar la URL de la pestaña, su título, o la pestaña como enlace Markdown. Copiar todas las pestañas de la ventana como lista Markdown.
+  - Duplicar una pestaña, o cerrar las pestañas duplicadas de la ventana.
   - Borrar los datos del sitio actual y recargar.
   - Guardar una captura de la pestaña visible.
   - Cambiar el tamaño de la ventana a móvil, tablet o portátil, o maximizarla.
   - Formatear o minificar el JSON del portapapeles.
+- **Herramientas para desarrollo.** Trabajan con el portapapeles y se ejecutan en tu equipo.
+  - Codificar y decodificar Base64 y URL.
+  - Decodificar un JWT: cabecera, contenido y las fechas de `exp`, `iat` y `nbf`. La firma no se verifica.
+  - Copiar un UUID nuevo.
+  - Convertir un timestamp Unix en fecha y al revés, o copiar el timestamp actual.
+- **Herramientas de DevOps y seguridad.**
+  - Copiar un secreto aleatorio (64 caracteres hex) o una contraseña segura, generados con el generador aleatorio seguro del navegador.
+  - Hash SHA-256 del portapapeles.
+  - Comprobar el sitio de la pestaña actual en Security Headers, SSL Labs, Observatory, VirusTotal, PageSpeed, DNS Checker o la Wayback Machine.
 - **Importar y exportar.** Haz una copia de tus espacios en un archivo JSON y llévalos de un navegador a otro.
 - **Tema claro y oscuro.** Sigue el tema de tu sistema.
 - **Inglés y español.** La interfaz usa el idioma de tu navegador.
@@ -70,24 +81,28 @@ Después, en tu navegador:
 
 Si el atajo no hace nada, puede que otra extensión lo esté usando. Puedes cambiarlo en `chrome://extensions/shortcuts`.
 
-## Permisos
+## Permisos y privacidad
 
-Skiff pide lo mínimo que necesita y cada permiso está ligado a una función. Nada sale de tu navegador: no hay servidor, ni analíticas, ni peticiones de red hechas por la extensión.
+Skiff pide lo mínimo que necesita y cada permiso está ligado a una función. No hay servidor ni analíticas, y la extensión no hace peticiones de red por sí sola. Tus espacios, tus stacks y tus comandos propios se guardan en tu navegador.
 
 | Permiso | Para qué se necesita |
 | --- | --- |
 | `sidePanel` | Muestra la paleta en el panel lateral del navegador. |
-| `tabs` | Abre, duplica y lee las pestañas que usan los comandos y los espacios. |
+| `tabs` | Abre, duplica, cierra y lee las pestañas que usan los comandos y los espacios. |
 | `tabGroups` | Abre un espacio como un grupo de pestañas con nombre. |
-| `storage` | Guarda tus espacios en tu navegador. |
-| `clipboardRead`, `clipboardWrite` | Copiar URLs y enlaces Markdown, y formatear o minificar JSON desde el portapapeles. |
+| `storage` | Guarda tus espacios, stacks y comandos propios en tu navegador. |
+| `clipboardRead`, `clipboardWrite` | Copiar URLs, enlaces y valores generados, y transformar el texto del portapapeles. |
 | `browsingData` | Borra las cookies y el almacenamiento del sitio actual. Solo se ejecuta cuando eliges ese comando. |
 | Opcional: todos los sitios | Solo se pide la primera vez que haces una captura, porque capturar una pestaña lo necesita. |
+
+Las comprobaciones en Security Headers, SSL Labs y los demás servicios abren su página en una pestaña nueva, con la dirección del sitio en el que estás. Solo se ejecutan cuando las eliges. La página que se abre pertenece a ese servicio, así que se aplica su propia política de privacidad.
 
 ## Notas
 
 - Los comandos de tamaño de ventana fijan el tamaño exterior de la ventana. El navegador tiene un ancho mínimo y el panel lateral ocupa parte, así que la página puede quedar más estrecha que el tamaño elegido.
 - Borrar los datos del sitio afecta solo al origen de la pestaña activa.
+- La herramienta de JWT solo decodifica. Nunca comprueba la firma, así que no la uses para decidir si un token es de fiar.
+- Los comandos y comprobaciones de seguridad son para sitios y servidores que sean tuyos o que tengas permiso para probar.
 
 ## Desarrollo
 
@@ -99,6 +114,8 @@ npm run icons       # regenera los iconos PNG desde scripts/generate-icons.mjs
 
 El código es TypeScript empaquetado con esbuild. Los textos están en `extension/_locales/{en,es}/messages.json`, y los dos archivos deben tener las mismas claves. El CI ejecuta la comprobación de tipos y la compilación en cada push y pull request.
 
+Los stacks son datos simples en `src/catalog.ts`, y las herramientas locales están en `src/devtools.ts`. Añadir un enlace o un comando a un stack es cambiar una línea.
+
 ## Hoja de ruta
 
 - [x] Panel lateral y paleta de comandos
@@ -106,8 +123,8 @@ El código es TypeScript empaquetado con esbuild. Los textos están en `extensio
 - [x] Icono, paleta de color de marca y temas claro y oscuro
 - [x] Inglés y español
 - [x] Herramientas rápidas y plantillas de espacios
-- [ ] Perfiles de stack: conjuntos de comandos y espacios ya preparados para front, back, Astro, Laravel y más
-- [ ] Más herramientas para desarrollo, DevOps y seguridad
+- [x] Perfiles de stack y comandos propios
+- [x] Herramientas para desarrollo, DevOps y seguridad
 - [ ] Constructor de enlaces UTM y notas rápidas por espacio
 - [ ] Página con visor de JSON y cliente de APIs
 - [ ] Ayudante en Rust (native messaging) con un inspector local de peticiones
