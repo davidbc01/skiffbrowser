@@ -1,99 +1,245 @@
 {
-  "extName": { "message": "Skiff" },
-  "extDescription": { "message": "Paleta de comandos y herramientas para desarrolladores y emprendedores." },
-  "actionTitle": { "message": "Abrir Skiff" },
-  "commandOpenPalette": { "message": "Abrir la paleta de comandos de Skiff" },
-
-  "tabPalette": { "message": "Paleta" },
-  "tabSpaces": { "message": "Espacios" },
-  "searchPlaceholder": { "message": "Escribe un comando…" },
-  "exportButton": { "message": "Exportar" },
-  "importButton": { "message": "Importar" },
-  "formNewSpace": { "message": "Nuevo espacio" },
+  "extName": {
+    "message": "Skiff"
+  },
+  "extDescription": {
+    "message": "Paleta de comandos y herramientas para desarrolladores y emprendedores."
+  },
+  "actionTitle": {
+    "message": "Abrir Skiff"
+  },
+  "commandOpenPalette": {
+    "message": "Abrir la paleta de comandos de Skiff"
+  },
+  "tabPalette": {
+    "message": "Paleta"
+  },
+  "tabSpaces": {
+    "message": "Espacios"
+  },
+  "searchPlaceholder": {
+    "message": "Escribe un comando…"
+  },
+  "exportButton": {
+    "message": "Exportar"
+  },
+  "importButton": {
+    "message": "Importar"
+  },
+  "formNewSpace": {
+    "message": "Nuevo espacio"
+  },
   "formEditSpace": {
     "message": "Editar espacio: $NAME$",
-    "placeholders": { "name": { "content": "$1" } }
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   },
-  "spaceNamePlaceholder": { "message": "Nombre (p. ej. Skiff)" },
-  "spaceUrlsPlaceholder": { "message": "Una URL por línea\nlocalhost:5173\ngithub.com/usuario/repo" },
-  "saveButton": { "message": "Guardar" },
-  "cancelButton": { "message": "Cancelar" },
-  "openButton": { "message": "Abrir" },
-  "editButton": { "message": "Editar" },
-  "deleteButton": { "message": "Borrar" },
-  "noSpaces": { "message": "Todavía no tienes espacios. Crea el primero abajo." },
-  "countUrlsOne": { "message": "1 URL" },
+  "spaceNamePlaceholder": {
+    "message": "Nombre (p. ej. Skiff)"
+  },
+  "spaceUrlsPlaceholder": {
+    "message": "Una URL por línea\nlocalhost:5173\ngithub.com/usuario/repo"
+  },
+  "saveButton": {
+    "message": "Guardar"
+  },
+  "cancelButton": {
+    "message": "Cancelar"
+  },
+  "openButton": {
+    "message": "Abrir"
+  },
+  "editButton": {
+    "message": "Editar"
+  },
+  "deleteButton": {
+    "message": "Borrar"
+  },
+  "noSpaces": {
+    "message": "Todavía no hay espacios. Elige una plantilla o crea el tuyo abajo."
+  },
+  "countUrlsOne": {
+    "message": "1 URL"
+  },
   "countUrlsMany": {
     "message": "$COUNT$ URLs",
-    "placeholders": { "count": { "content": "$1" } }
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "confirmDelete": {
     "message": "¿Borrar el espacio \"$NAME$\"?",
-    "placeholders": { "name": { "content": "$1" } }
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   },
-
-  "templatePlaceholder": { "message": "Empezar desde una plantilla…" },
-  "tplDaily": { "message": "Revisión diaria" },
-  "tplWeekly": { "message": "Revisión semanal" },
-  "tplLaunch": { "message": "Día de lanzamiento" },
-  "tplContent": { "message": "Día de contenido" },
-
-  "statusNoResults": { "message": "Sin resultados" },
+  "statusNoResults": {
+    "message": "Sin resultados"
+  },
   "statusDone": {
     "message": "Hecho: $TITLE$",
-    "placeholders": { "title": { "content": "$1" } }
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
   },
   "statusError": {
     "message": "Error: $MESSAGE$",
-    "placeholders": { "message": { "content": "$1" } }
+    "placeholders": {
+      "message": {
+        "content": "$1"
+      }
+    }
   },
-  "statusSaved": { "message": "Espacio guardado" },
-  "statusDeleted": { "message": "Espacio borrado" },
-  "statusNothingToExport": { "message": "No hay espacios que exportar" },
-  "statusExportedOne": { "message": "Exportado 1 espacio" },
+  "statusSaved": {
+    "message": "Espacio guardado"
+  },
+  "statusDeleted": {
+    "message": "Espacio borrado"
+  },
+  "statusNothingToExport": {
+    "message": "No hay espacios que exportar"
+  },
+  "statusExportedOne": {
+    "message": "Exportado 1 espacio"
+  },
   "statusExportedMany": {
     "message": "Exportados $COUNT$ espacios",
-    "placeholders": { "count": { "content": "$1" } }
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "statusImported": {
     "message": "Importación: $ADDED$ nuevos, $UPDATED$ actualizados",
     "placeholders": {
-      "added": { "content": "$1" },
-      "updated": { "content": "$2" }
+      "added": {
+        "content": "$1"
+      },
+      "updated": {
+        "content": "$2"
+      }
     }
   },
-
-  "cmdOpenLocalhost3000": { "message": "Abrir localhost:3000" },
-  "cmdOpenLocalhost5173": { "message": "Abrir localhost:5173 (Vite)" },
-  "cmdOpenGithub": { "message": "Abrir GitHub" },
-  "cmdCopyUrl": { "message": "Copiar URL de la pestaña actual" },
-  "cmdCopyMarkdownLink": { "message": "Copiar pestaña como enlace Markdown" },
-  "cmdDuplicateTab": { "message": "Duplicar pestaña actual" },
-  "cmdClearSiteData": { "message": "Borrar datos del sitio y recargar" },
-  "cmdScreenshot": { "message": "Guardar captura de la pestaña visible" },
-  "cmdResizeMobile": { "message": "Cambiar tamaño de ventana: móvil (500 × 900)" },
-  "cmdResizeTablet": { "message": "Cambiar tamaño de ventana: tablet (820 × 1180)" },
-  "cmdResizeLaptop": { "message": "Cambiar tamaño de ventana: portátil (1280 × 800)" },
-  "cmdMaximizeWindow": { "message": "Maximizar ventana" },
-  "cmdFormatJson": { "message": "Formatear JSON del portapapeles" },
-  "cmdMinifyJson": { "message": "Minificar JSON del portapapeles" },
+  "cmdOpenLocalhost3000": {
+    "message": "Abrir localhost:3000"
+  },
+  "cmdOpenLocalhost5173": {
+    "message": "Abrir localhost:5173 (Vite)"
+  },
+  "cmdOpenGithub": {
+    "message": "Abrir GitHub"
+  },
+  "cmdCopyUrl": {
+    "message": "Copiar URL de la pestaña actual"
+  },
+  "cmdDuplicateTab": {
+    "message": "Duplicar pestaña actual"
+  },
   "cmdOpenSpace": {
     "message": "Abrir espacio: $NAME$",
-    "placeholders": { "name": { "content": "$1" } }
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   },
-
-  "errNoActiveTab": { "message": "No hay pestaña activa" },
-  "errTabNoUrl": { "message": "La pestaña no tiene URL" },
-  "errTabNoId": { "message": "La pestaña no tiene id" },
-  "errSpaceNoUrls": { "message": "El espacio no tiene URLs" },
-  "errNoTabOpened": { "message": "No se pudo abrir ninguna pestaña" },
-  "errInvalidJson": { "message": "El archivo no es un JSON válido" },
-  "errNoSpacesList": { "message": "El archivo no tiene la lista de espacios" },
+  "errNoActiveTab": {
+    "message": "No hay pestaña activa"
+  },
+  "errTabNoUrl": {
+    "message": "La pestaña no tiene URL"
+  },
+  "errTabNoId": {
+    "message": "La pestaña no tiene id"
+  },
+  "errSpaceNoUrls": {
+    "message": "El espacio no tiene URLs"
+  },
+  "errNoTabOpened": {
+    "message": "No se pudo abrir ninguna pestaña"
+  },
+  "errInvalidJson": {
+    "message": "El archivo no es un JSON válido"
+  },
+  "errNoSpacesList": {
+    "message": "El archivo no tiene la lista de espacios"
+  },
   "errInvalidSpace": {
     "message": "El espacio número $NUMBER$ no es válido",
-    "placeholders": { "number": { "content": "$1" } }
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
   },
-  "errCannotClearData": { "message": "No se pueden borrar los datos de esta página" },
-  "errPermissionDenied": { "message": "Permiso denegado" },
-  "errClipboardNotJson": { "message": "El portapapeles no contiene un JSON válido" }
+  "cmdResizeMobile": {
+    "message": "Cambiar tamaño de ventana: móvil (500 × 900)"
+  },
+  "cmdResizeTablet": {
+    "message": "Cambiar tamaño de ventana: tablet (820 × 1180)"
+  },
+  "cmdResizeLaptop": {
+    "message": "Cambiar tamaño de ventana: portátil (1280 × 800)"
+  },
+  "cmdMaximizeWindow": {
+    "message": "Maximizar ventana"
+  },
+  "cmdClearSiteData": {
+    "message": "Borrar datos del sitio y recargar"
+  },
+  "cmdCopyMarkdownLink": {
+    "message": "Copiar pestaña como enlace Markdown"
+  },
+  "cmdScreenshot": {
+    "message": "Guardar captura de la pestaña visible"
+  },
+  "cmdFormatJson": {
+    "message": "Formatear JSON del portapapeles"
+  },
+  "cmdMinifyJson": {
+    "message": "Minificar JSON del portapapeles"
+  },
+  "errCannotClearData": {
+    "message": "No se pueden borrar los datos de esta página"
+  },
+  "errPermissionDenied": {
+    "message": "Permiso denegado"
+  },
+  "errClipboardNotJson": {
+    "message": "El portapapeles no contiene un JSON válido"
+  },
+  "templatePlaceholder": {
+    "message": "Empezar desde una plantilla…"
+  },
+  "tplDaily": {
+    "message": "Revisión diaria"
+  },
+  "tplWeekly": {
+    "message": "Revisión semanal"
+  },
+  "tplLaunch": {
+    "message": "Día de lanzamiento"
+  },
+  "tplContent": {
+    "message": "Día de contenido"
+  },
+  "hintNavigate": {
+    "message": "mover"
+  },
+  "hintRun": {
+    "message": "ejecutar"
+  },
+  "hintClear": {
+    "message": "limpiar"
+  }
 }

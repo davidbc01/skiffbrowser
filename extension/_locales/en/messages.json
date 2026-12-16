@@ -1,99 +1,245 @@
 {
-  "extName": { "message": "Skiff" },
-  "extDescription": { "message": "Command palette and tools for developers and entrepreneurs." },
-  "actionTitle": { "message": "Open Skiff" },
-  "commandOpenPalette": { "message": "Open the Skiff command palette" },
-
-  "tabPalette": { "message": "Palette" },
-  "tabSpaces": { "message": "Spaces" },
-  "searchPlaceholder": { "message": "Type a command…" },
-  "exportButton": { "message": "Export" },
-  "importButton": { "message": "Import" },
-  "formNewSpace": { "message": "New space" },
+  "extName": {
+    "message": "Skiff"
+  },
+  "extDescription": {
+    "message": "Command palette and tools for developers and entrepreneurs."
+  },
+  "actionTitle": {
+    "message": "Open Skiff"
+  },
+  "commandOpenPalette": {
+    "message": "Open the Skiff command palette"
+  },
+  "tabPalette": {
+    "message": "Palette"
+  },
+  "tabSpaces": {
+    "message": "Spaces"
+  },
+  "searchPlaceholder": {
+    "message": "Type a command…"
+  },
+  "exportButton": {
+    "message": "Export"
+  },
+  "importButton": {
+    "message": "Import"
+  },
+  "formNewSpace": {
+    "message": "New space"
+  },
   "formEditSpace": {
     "message": "Edit space: $NAME$",
-    "placeholders": { "name": { "content": "$1" } }
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   },
-  "spaceNamePlaceholder": { "message": "Name (e.g. Skiff)" },
-  "spaceUrlsPlaceholder": { "message": "One URL per line\nlocalhost:5173\ngithub.com/user/repo" },
-  "saveButton": { "message": "Save" },
-  "cancelButton": { "message": "Cancel" },
-  "openButton": { "message": "Open" },
-  "editButton": { "message": "Edit" },
-  "deleteButton": { "message": "Delete" },
-  "noSpaces": { "message": "You don't have any spaces yet. Create the first one below." },
-  "countUrlsOne": { "message": "1 URL" },
+  "spaceNamePlaceholder": {
+    "message": "Name (e.g. Skiff)"
+  },
+  "spaceUrlsPlaceholder": {
+    "message": "One URL per line\nlocalhost:5173\ngithub.com/user/repo"
+  },
+  "saveButton": {
+    "message": "Save"
+  },
+  "cancelButton": {
+    "message": "Cancel"
+  },
+  "openButton": {
+    "message": "Open"
+  },
+  "editButton": {
+    "message": "Edit"
+  },
+  "deleteButton": {
+    "message": "Delete"
+  },
+  "noSpaces": {
+    "message": "No spaces yet. Pick a template or add your own below."
+  },
+  "countUrlsOne": {
+    "message": "1 URL"
+  },
   "countUrlsMany": {
     "message": "$COUNT$ URLs",
-    "placeholders": { "count": { "content": "$1" } }
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "confirmDelete": {
     "message": "Delete the space \"$NAME$\"?",
-    "placeholders": { "name": { "content": "$1" } }
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   },
-
-  "templatePlaceholder": { "message": "Start from a template…" },
-  "tplDaily": { "message": "Daily check-in" },
-  "tplWeekly": { "message": "Weekly review" },
-  "tplLaunch": { "message": "Launch day" },
-  "tplContent": { "message": "Content day" },
-
-  "statusNoResults": { "message": "No results" },
+  "statusNoResults": {
+    "message": "No results"
+  },
   "statusDone": {
     "message": "Done: $TITLE$",
-    "placeholders": { "title": { "content": "$1" } }
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
   },
   "statusError": {
     "message": "Error: $MESSAGE$",
-    "placeholders": { "message": { "content": "$1" } }
+    "placeholders": {
+      "message": {
+        "content": "$1"
+      }
+    }
   },
-  "statusSaved": { "message": "Space saved" },
-  "statusDeleted": { "message": "Space deleted" },
-  "statusNothingToExport": { "message": "No spaces to export" },
-  "statusExportedOne": { "message": "Exported 1 space" },
+  "statusSaved": {
+    "message": "Space saved"
+  },
+  "statusDeleted": {
+    "message": "Space deleted"
+  },
+  "statusNothingToExport": {
+    "message": "No spaces to export"
+  },
+  "statusExportedOne": {
+    "message": "Exported 1 space"
+  },
   "statusExportedMany": {
     "message": "Exported $COUNT$ spaces",
-    "placeholders": { "count": { "content": "$1" } }
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "statusImported": {
     "message": "Imported: $ADDED$ new, $UPDATED$ updated",
     "placeholders": {
-      "added": { "content": "$1" },
-      "updated": { "content": "$2" }
+      "added": {
+        "content": "$1"
+      },
+      "updated": {
+        "content": "$2"
+      }
     }
   },
-
-  "cmdOpenLocalhost3000": { "message": "Open localhost:3000" },
-  "cmdOpenLocalhost5173": { "message": "Open localhost:5173 (Vite)" },
-  "cmdOpenGithub": { "message": "Open GitHub" },
-  "cmdCopyUrl": { "message": "Copy current tab URL" },
-  "cmdCopyMarkdownLink": { "message": "Copy tab as Markdown link" },
-  "cmdDuplicateTab": { "message": "Duplicate current tab" },
-  "cmdClearSiteData": { "message": "Clear site data and reload" },
-  "cmdScreenshot": { "message": "Save screenshot of the visible tab" },
-  "cmdResizeMobile": { "message": "Resize window: mobile (500 × 900)" },
-  "cmdResizeTablet": { "message": "Resize window: tablet (820 × 1180)" },
-  "cmdResizeLaptop": { "message": "Resize window: laptop (1280 × 800)" },
-  "cmdMaximizeWindow": { "message": "Maximize window" },
-  "cmdFormatJson": { "message": "Format JSON in clipboard" },
-  "cmdMinifyJson": { "message": "Minify JSON in clipboard" },
+  "cmdOpenLocalhost3000": {
+    "message": "Open localhost:3000"
+  },
+  "cmdOpenLocalhost5173": {
+    "message": "Open localhost:5173 (Vite)"
+  },
+  "cmdOpenGithub": {
+    "message": "Open GitHub"
+  },
+  "cmdCopyUrl": {
+    "message": "Copy current tab URL"
+  },
+  "cmdDuplicateTab": {
+    "message": "Duplicate current tab"
+  },
   "cmdOpenSpace": {
     "message": "Open space: $NAME$",
-    "placeholders": { "name": { "content": "$1" } }
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   },
-
-  "errNoActiveTab": { "message": "There is no active tab" },
-  "errTabNoUrl": { "message": "The tab has no URL" },
-  "errTabNoId": { "message": "The tab has no id" },
-  "errSpaceNoUrls": { "message": "The space has no URLs" },
-  "errNoTabOpened": { "message": "Could not open any tab" },
-  "errInvalidJson": { "message": "The file is not valid JSON" },
-  "errNoSpacesList": { "message": "The file has no list of spaces" },
+  "errNoActiveTab": {
+    "message": "There is no active tab"
+  },
+  "errTabNoUrl": {
+    "message": "The tab has no URL"
+  },
+  "errTabNoId": {
+    "message": "The tab has no id"
+  },
+  "errSpaceNoUrls": {
+    "message": "The space has no URLs"
+  },
+  "errNoTabOpened": {
+    "message": "Could not open any tab"
+  },
+  "errInvalidJson": {
+    "message": "The file is not valid JSON"
+  },
+  "errNoSpacesList": {
+    "message": "The file has no list of spaces"
+  },
   "errInvalidSpace": {
     "message": "Space number $NUMBER$ is not valid",
-    "placeholders": { "number": { "content": "$1" } }
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
   },
-  "errCannotClearData": { "message": "Site data can't be cleared on this page" },
-  "errPermissionDenied": { "message": "Permission denied" },
-  "errClipboardNotJson": { "message": "The clipboard doesn't contain valid JSON" }
+  "cmdResizeMobile": {
+    "message": "Resize window: mobile (500 × 900)"
+  },
+  "cmdResizeTablet": {
+    "message": "Resize window: tablet (820 × 1180)"
+  },
+  "cmdResizeLaptop": {
+    "message": "Resize window: laptop (1280 × 800)"
+  },
+  "cmdMaximizeWindow": {
+    "message": "Maximize window"
+  },
+  "cmdClearSiteData": {
+    "message": "Clear site data and reload"
+  },
+  "cmdCopyMarkdownLink": {
+    "message": "Copy tab as Markdown link"
+  },
+  "cmdScreenshot": {
+    "message": "Save screenshot of the visible tab"
+  },
+  "cmdFormatJson": {
+    "message": "Format JSON in clipboard"
+  },
+  "cmdMinifyJson": {
+    "message": "Minify JSON in clipboard"
+  },
+  "errCannotClearData": {
+    "message": "Site data can't be cleared on this page"
+  },
+  "errPermissionDenied": {
+    "message": "Permission denied"
+  },
+  "errClipboardNotJson": {
+    "message": "The clipboard doesn't contain valid JSON"
+  },
+  "templatePlaceholder": {
+    "message": "Start from a template…"
+  },
+  "tplDaily": {
+    "message": "Daily check-in"
+  },
+  "tplWeekly": {
+    "message": "Weekly review"
+  },
+  "tplLaunch": {
+    "message": "Launch day"
+  },
+  "tplContent": {
+    "message": "Content day"
+  },
+  "hintNavigate": {
+    "message": "navigate"
+  },
+  "hintRun": {
+    "message": "run"
+  },
+  "hintClear": {
+    "message": "clear"
+  }
 }

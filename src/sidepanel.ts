@@ -1,5 +1,6 @@
 import { getCommands, type Command } from "./commands";
 import { applyTranslations, t, tn } from "./i18n";
+import { applyIcons, icon, type IconName } from "./icons";
 import {
   buildExport,
   loadSpaces,
@@ -12,12 +13,14 @@ import {
 } from "./spaces";
 import { templates } from "./templates";
 
-const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+const $ = <T extends Element>(selector: string) => document.querySelector<T>(selector)!;
 
+const logo = $<SVGSVGElement>(".logo");
 const tabPalette = $<HTMLButtonElement>("#tab-palette");
 const tabSpaces = $<HTMLButtonElement>("#tab-spaces");
 const viewPalette = $<HTMLElement>("#view-palette");
 const viewSpaces = $<HTMLElement>("#view-spaces");
+const hints = $<HTMLElement>("#hints");
 
 const input = $<HTMLInputElement>("#search");
 const results = $<HTMLUListElement>("#results");
@@ -41,6 +44,7 @@ let spaces: Space[] = [];
 let editingId: string | null = null;
 
 applyTranslations();
+applyIcons();
 
 // The placeholder option already exists in the HTML; the templates are added after it
 for (const template of templates) {
@@ -50,9 +54,38 @@ for (const template of templates) {
   templateSelect.append(option);
 }
 
-const setStatus = (text: string) => {
-  status.textContent = text;
-};
+/* ---------- Status ---------- */
+
+type StatusKind = "info" | "ok" | "error";
+
+// The logo rocks once when something goes well
+function sail(): void {
+  logo.classList.remove("sail");
+  void logo.getBoundingClientRect();
+  logo.classList.add("sail");
+}
+
+logo.addEventListener("animationend", () => logo.classList.remove("sail"));
+
+function setStatus(text: string, kind: StatusKind = "info"): void {
+  if (!text) {
+    status.hidden = true;
+    status.replaceChildren();
+    return;
+  }
+
+  const message = document.createElement("span");
+  message.textContent = text;
+
+  status.dataset.kind = kind;
+  status.replaceChildren(
+    ...(kind === "info" ? [] : [icon(kind === "ok" ? "check" : "alert", 16)]),
+    message,
+  );
+  status.hidden = false;
+
+  if (kind === "ok") sail();
+}
 
 const errorMessage = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
@@ -66,6 +99,7 @@ function showView(view: "palette" | "spaces"): void {
   const isPalette = view === "palette";
   viewPalette.hidden = !isPalette;
   viewSpaces.hidden = isPalette;
+  hints.hidden = !isPalette;
   tabPalette.setAttribute("aria-pressed", String(isPalette));
   tabSpaces.setAttribute("aria-pressed", String(!isPalette));
   setStatus("");
@@ -86,25 +120,41 @@ function applyFilter(query: string, quiet = false): void {
   renderResults();
 }
 
-function renderResults(): void {
+function renderResults(scrollToSelected = false): void {
   results.replaceChildren(
     ...filtered.map((cmd, i) => {
       const li = document.createElement("li");
-      li.textContent = cmd.title;
       li.setAttribute("role", "option");
       li.setAttribute("aria-selected", String(i === selected));
+
+      const iconWrap = document.createElement("span");
+      iconWrap.className = "icon";
+      iconWrap.append(icon(cmd.icon));
+
+      const title = document.createElement("span");
+      title.className = "title";
+      title.textContent = cmd.title;
+
+      const enter = document.createElement("kbd");
+      enter.textContent = "↵";
+
+      li.append(iconWrap, title, enter);
       li.addEventListener("click", () => void runCommand(cmd));
       return li;
     }),
   );
+
+  if (scrollToSelected) {
+    results.children[selected]?.scrollIntoView({ block: "nearest" });
+  }
 }
 
 async function runCommand(cmd: Command): Promise<void> {
   try {
     await cmd.run();
-    setStatus(t("statusDone", cmd.title));
+    setStatus(t("statusDone", cmd.title), "ok");
   } catch (error) {
-    setStatus(t("statusError", errorMessage(error)));
+    setStatus(t("statusError", errorMessage(error)), "error");
   }
 }
 
@@ -114,11 +164,11 @@ input.addEventListener("keydown", (event) => {
   if (event.key === "ArrowDown" && filtered.length) {
     event.preventDefault();
     selected = (selected + 1) % filtered.length;
-    renderResults();
+    renderResults(true);
   } else if (event.key === "ArrowUp" && filtered.length) {
     event.preventDefault();
     selected = (selected - 1 + filtered.length) % filtered.length;
-    renderResults();
+    renderResults(true);
   } else if (event.key === "Enter" && filtered[selected]) {
     void runCommand(filtered[selected]);
   } else if (event.key === "Escape") {
@@ -129,11 +179,18 @@ input.addEventListener("keydown", (event) => {
 
 /* ---------- Spaces ---------- */
 
-function button(label: string, onClick: () => void, className = ""): HTMLButtonElement {
+function iconButton(
+  name: IconName,
+  label: string,
+  onClick: () => void,
+  className = "",
+): HTMLButtonElement {
   const el = document.createElement("button");
   el.type = "button";
-  el.textContent = label;
-  if (className) el.className = className;
+  el.className = `icon-btn ${className}`.trim();
+  el.title = label;
+  el.setAttribute("aria-label", label);
+  el.append(icon(name, 16));
   el.addEventListener("click", onClick);
   return el;
 }
@@ -142,7 +199,15 @@ function renderSpaces(): void {
   if (spaces.length === 0) {
     const empty = document.createElement("li");
     empty.className = "empty";
-    empty.textContent = t("noSpaces");
+
+    const iconWrap = document.createElement("span");
+    iconWrap.className = "icon";
+    iconWrap.append(icon("anchor", 28));
+
+    const text = document.createElement("span");
+    text.textContent = t("noSpaces");
+
+    empty.append(iconWrap, text);
     spaceList.replaceChildren(empty);
     return;
   }
@@ -150,6 +215,10 @@ function renderSpaces(): void {
   spaceList.replaceChildren(
     ...spaces.map((space) => {
       const li = document.createElement("li");
+
+      const iconWrap = document.createElement("span");
+      iconWrap.className = "icon space-icon";
+      iconWrap.append(icon("anchor"));
 
       const info = document.createElement("div");
       info.className = "info";
@@ -164,18 +233,19 @@ function renderSpaces(): void {
       const actions = document.createElement("div");
       actions.className = "actions";
       actions.append(
-        button(t("openButton"), () =>
+        iconButton("play", t("openButton"), () =>
           void runCommand({
             id: space.id,
             title: t("cmdOpenSpace", space.name),
+            icon: "anchor",
             run: () => openSpace(space),
           }),
         ),
-        button(t("editButton"), () => startEditing(space)),
-        button(t("deleteButton"), () => void removeSpace(space), "danger"),
+        iconButton("pencil", t("editButton"), () => startEditing(space)),
+        iconButton("trash", t("deleteButton"), () => void removeSpace(space), "danger"),
       );
 
-      li.append(info, actions);
+      li.append(iconWrap, info, actions);
       return li;
     }),
   );
@@ -201,7 +271,7 @@ async function removeSpace(space: Space): Promise<void> {
   if (!confirm(t("confirmDelete", space.name))) return;
   await saveSpaces(spaces.filter((s) => s.id !== space.id));
   if (editingId === space.id) resetForm();
-  setStatus(t("statusDeleted"));
+  setStatus(t("statusDeleted"), "ok");
 }
 
 // Choosing a template fills the form; the user can still change everything before saving
@@ -227,7 +297,7 @@ form.addEventListener("submit", (event) => {
 
   void saveSpaces(next).then(() => {
     resetForm();
-    setStatus(t("statusSaved"));
+    setStatus(t("statusSaved"), "ok");
   });
 });
 
@@ -251,6 +321,7 @@ exportButton.addEventListener("click", () => {
 
   setStatus(
     spaces.length === 1 ? t("statusExportedOne") : t("statusExportedMany", spaces.length),
+    "ok",
   );
 });
 
@@ -265,9 +336,9 @@ importFile.addEventListener("change", () => {
       const incoming = parseImport(await file.text());
       const result = mergeSpaces(spaces, incoming);
       await saveSpaces(result.spaces);
-      setStatus(t("statusImported", result.added, result.updated));
+      setStatus(t("statusImported", result.added, result.updated), "ok");
     } catch (error) {
-      setStatus(t("statusError", errorMessage(error)));
+      setStatus(t("statusError", errorMessage(error)), "error");
     } finally {
       importFile.value = "";
     }

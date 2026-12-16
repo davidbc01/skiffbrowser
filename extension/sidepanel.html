@@ -2,64 +2,105 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
     <title>Skiff</title>
     <link rel="stylesheet" href="sidepanel.css" />
   </head>
   <body>
-    <main>
+    <div class="app">
+      <header class="brand">
+        <svg class="logo" viewBox="0 0 100 100" width="30" height="30" aria-hidden="true">
+          <defs>
+            <linearGradient id="skiff-sea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5b9bff" />
+              <stop offset="1" stop-color="#2a56c6" />
+            </linearGradient>
+          </defs>
+          <rect width="100" height="100" rx="22" fill="url(#skiff-sea)" />
+          <path d="M18 68h64l-12 12H30z" fill="#fff" />
+          <path d="M52 20v42h26z" fill="#fff" />
+          <path d="M46 30v32H26z" fill="#fff" fill-opacity="0.85" />
+        </svg>
+        <span class="wordmark">Skiff</span>
+      </header>
+      <div class="waterline" aria-hidden="true"></div>
+
       <nav class="tabs">
-        <button id="tab-palette" type="button" aria-pressed="true" data-i18n="tabPalette">Palette</button>
-        <button id="tab-spaces" type="button" aria-pressed="false" data-i18n="tabSpaces">Spaces</button>
+        <button id="tab-palette" type="button" aria-pressed="true">
+          <span class="icon" data-icon="compass" data-size="16"></span>
+          <span data-i18n="tabPalette">Palette</span>
+        </button>
+        <button id="tab-spaces" type="button" aria-pressed="false">
+          <span class="icon" data-icon="anchor" data-size="16"></span>
+          <span data-i18n="tabSpaces">Spaces</span>
+        </button>
       </nav>
 
-      <section id="view-palette">
-        <input
-          id="search"
-          type="text"
-          data-i18n-placeholder="searchPlaceholder"
-          placeholder="Type a command…"
-          autocomplete="off"
-          autofocus
-        />
-        <ul id="results" role="listbox"></ul>
-      </section>
-
-      <section id="view-spaces" hidden>
-        <div class="row toolbar">
-          <button id="space-export" type="button" data-i18n="exportButton">Export</button>
-          <button id="space-import" type="button" data-i18n="importButton">Import</button>
-          <input id="import-file" type="file" accept=".json,application/json" hidden />
-        </div>
-
-        <ul id="space-list"></ul>
-
-        <form id="space-form">
-          <h2 id="form-title" data-i18n="formNewSpace">New space</h2>
-          <select id="space-template">
-            <option value="" data-i18n="templatePlaceholder">Start from a template…</option>
-          </select>
-          <input
-            id="space-name"
-            type="text"
-            data-i18n-placeholder="spaceNamePlaceholder"
-            placeholder="Name (e.g. Skiff)"
-            required
-          />
-          <textarea
-            id="space-urls"
-            rows="6"
-            data-i18n-placeholder="spaceUrlsPlaceholder"
-            placeholder="One URL per line"
-          ></textarea>
-          <div class="row">
-            <button type="submit" class="primary" data-i18n="saveButton">Save</button>
-            <button type="button" id="space-cancel" data-i18n="cancelButton">Cancel</button>
+      <div class="views">
+        <section id="view-palette">
+          <div class="field">
+            <span class="icon" data-icon="search"></span>
+            <input
+              id="search"
+              type="text"
+              data-i18n-placeholder="searchPlaceholder"
+              placeholder="Type a command…"
+              autocomplete="off"
+              autofocus
+            />
           </div>
-        </form>
-      </section>
+          <ul id="results" role="listbox"></ul>
+        </section>
 
-      <p id="status" aria-live="polite"></p>
-    </main>
+        <section id="view-spaces" hidden>
+          <div class="toolbar">
+            <button id="space-export" type="button" class="btn ghost">
+              <span class="icon" data-icon="download" data-size="16"></span>
+              <span data-i18n="exportButton">Export</span>
+            </button>
+            <button id="space-import" type="button" class="btn ghost">
+              <span class="icon" data-icon="upload" data-size="16"></span>
+              <span data-i18n="importButton">Import</span>
+            </button>
+            <input id="import-file" type="file" accept=".json,application/json" hidden />
+          </div>
+
+          <ul id="space-list"></ul>
+
+          <form id="space-form" class="form">
+            <h2 id="form-title" data-i18n="formNewSpace">New space</h2>
+            <select id="space-template">
+              <option value="" data-i18n="templatePlaceholder">Start from a template…</option>
+            </select>
+            <input
+              id="space-name"
+              type="text"
+              data-i18n-placeholder="spaceNamePlaceholder"
+              placeholder="Name (e.g. Skiff)"
+              required
+            />
+            <textarea
+              id="space-urls"
+              rows="6"
+              data-i18n-placeholder="spaceUrlsPlaceholder"
+              placeholder="One URL per line"
+            ></textarea>
+            <div class="form-actions">
+              <button type="submit" class="btn primary" data-i18n="saveButton">Save</button>
+              <button type="button" id="space-cancel" class="btn" data-i18n="cancelButton">Cancel</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <p id="status" class="status" aria-live="polite" hidden></p>
+
+      <footer id="hints" class="hints">
+        <span><kbd>↑</kbd><kbd>↓</kbd><span data-i18n="hintNavigate">navigate</span></span>
+        <span><kbd>↵</kbd><span data-i18n="hintRun">run</span></span>
+        <span><kbd>esc</kbd><span data-i18n="hintClear">clear</span></span>
+      </footer>
+    </div>
     <script type="module" src="sidepanel.js"></script>
   </body>
 </html>
