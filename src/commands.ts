@@ -1,3 +1,5 @@
+import { loadSpaces, openSpace } from "./spaces";
+
 export type Command = {
   id: string;
   title: string;
@@ -14,7 +16,7 @@ async function activeTab(): Promise<chrome.tabs.Tab> {
   return tab;
 }
 
-export const commands: Command[] = [
+const baseCommands: Command[] = [
   {
     id: "open-localhost-3000",
     title: "Abrir localhost:3000",
@@ -49,3 +51,14 @@ export const commands: Command[] = [
     },
   },
 ];
+
+// Los comandos de espacios se generan a partir de lo guardado
+export async function getCommands(): Promise<Command[]> {
+  const spaces = await loadSpaces();
+  const spaceCommands: Command[] = spaces.map((space) => ({
+    id: `space-${space.id}`,
+    title: `Abrir espacio: ${space.name}`,
+    run: () => openSpace(space),
+  }));
+  return [...spaceCommands, ...baseCommands];
+}

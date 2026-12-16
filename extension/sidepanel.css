@@ -6,10 +6,15 @@
   --text: #e6e8ee;
   --muted: #8b93a7;
   --accent: #4f8cff;
+  --danger: #ff6b6b;
 }
 
 * {
   box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 body {
@@ -23,7 +28,48 @@ main {
   padding: 12px;
 }
 
-#search {
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+button.danger:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.tabs button {
+  flex: 1;
+}
+
+.tabs button[aria-pressed="true"] {
+  border-color: var(--accent);
+  outline: 1px solid var(--accent);
+}
+
+input[type="text"],
+textarea {
   width: 100%;
   padding: 10px 12px;
   background: var(--panel);
@@ -31,13 +77,21 @@ main {
   border: 1px solid var(--border);
   border-radius: 8px;
   outline: none;
+  font: inherit;
 }
 
-#search:focus {
+textarea {
+  resize: vertical;
+  margin-top: 8px;
+}
+
+input[type="text"]:focus,
+textarea:focus {
   border-color: var(--accent);
 }
 
-#results {
+#results,
+#space-list {
   list-style: none;
   margin: 10px 0 0;
   padding: 0;
@@ -52,6 +106,63 @@ main {
 #results li[aria-selected="true"] {
   background: var(--panel);
   outline: 1px solid var(--accent);
+}
+
+#space-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+#space-list .info {
+  min-width: 0;
+}
+
+#space-list .name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#space-list .count {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#space-list .actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+#space-form {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+#form-title {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.row {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.empty {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 4px 2px;
 }
 
 #status {
