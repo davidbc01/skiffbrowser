@@ -4,6 +4,13 @@ export type Space = {
   urls: string[];
 };
 
+// Formato del archivo de exportación (sin ids, que se generan al importar)
+export type ExportFile = {
+  app: "skiff";
+  version: 1;
+  spaces: { name: string; urls: string[] }[];
+};
+
 const STORAGE_KEY = "spaces";
 
 export async function loadSpaces(): Promise<Space[]> {
@@ -47,4 +54,69 @@ export async function openSpace(space: Space): Promise<void> {
   const groupId = await chrome.tabs.group({ tabIds: [first, ...rest] });
   await chrome.tabGroups.update(groupId, { title: space.name, collapsed: false });
   await chrome.tabs.update(first, { active: true });
+}
+
+/* ---------- Importar y exportar ---------- */
+
+export function buildExport(spaces: Space[]): string {
+  const data: ExportFile = {
+    app: "skiff",
+    version: 1,
+    spaces: spaces.map(({ name, urls }) => ({ name, urls })),
+  };
+  return JSON.stringify(data, null, 2);
+}
+
+// Valida el texto de un archivo de importación y devuelve los espacios que contiene
+export function parseImport(text: string): { name: string; urls: string[] }[] {
+  let data: unknown;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new Error("El archivo no es un JSON válido");
+  }
+
+  const list = (data as { spaces?: unknown } | null)?.spaces;
+  if (!Array.isArray(list)) throw new Error("El archivo no tiene la lista de espacios");
+
+  return list.map((item, index) => {
+    const { name, urls } = (item ?? {}) as { name?: unknown; urls?: unknown };
+    const valid =
+      typeof name === "string" &&
+      name.trim() !== "" &&
+      Array.isArray(urls) &&
+      urls.every((url) => typeof url === "string");
+    if (!valid) throw new Error(`El espacio número ${index + 1} no es válido`);
+
+    return {
+      name: (name as string).trim(),
+      urls: (urls as string[])
+        .map((url) => url.trim())
+        .filter(Boolean)
+        .map(normalizeUrl),
+    };
+  });
+}
+
+// Mezcla lo importado con lo existente: mismo nombre (sin mayúsculas) = se actualizan sus URLs
+export function mergeSpaces(
+  current: Space[],
+  incoming: { name: string; urls: string[] }[],
+): { spaces: Space[]; added: number; updated: number } {
+  const spaces = [...current];
+  let added = 0;
+  let updated = 0;
+
+  for (const item of incoming) {
+    const index = spaces.findIndex((s) => s.name.toLowerCase() === item.name.toLowerCase());
+    if (index >= 0) {
+      spaces[index] = { ...spaces[index], urls: item.urls };
+      updated++;
+    } else {
+      spaces.push({ id: crypto.randomUUID(), name: item.name, urls: item.urls });
+      added++;
+    }
+  }
+
+  return { spaces, added, updated };
 }

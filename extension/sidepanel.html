@@ -24,7 +24,14 @@
       </section>
 
       <section id="view-spaces" hidden>
+        <div class="row toolbar">
+          <button id="space-export" type="button">Exportar</button>
+          <button id="space-import" type="button">Importar</button>
+          <input id="import-file" type="file" accept=".json,application/json" hidden />
+        </div>
+
         <ul id="space-list"></ul>
+
         <form id="space-form">
           <h2 id="form-title">Nuevo espacio</h2>
           <input id="space-name" type="text" placeholder="Nombre (p. ej. Skiff)" required />
