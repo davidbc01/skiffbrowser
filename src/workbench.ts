@@ -1,4 +1,4 @@
-// The Skiff page in its own tab. It has two tabs: the JSON viewer and the API client.
+// The Skiff page in its own tab. It has three tabs: the JSON viewer, the API client and the inspector.
 
 import { initApi } from "./apiclient";
 import { applyTranslations, t, tn } from "./i18n";
@@ -15,6 +15,7 @@ import {
   type ParseResult,
   type Stats,
 } from "./json";
+import { initInspector } from "./inspector";
 import { createStatus, type Kind } from "./status";
 
 const $ = <T extends Element>(selector: string) => document.querySelector<T>(selector)!;
@@ -449,15 +450,17 @@ inputPane.addEventListener("drop", (event) => {
 
 /* ---------- Tabs ---------- */
 
-type Tab = "json" | "api";
+type Tab = "json" | "api" | "inspector";
 
 const tabButtons: Record<Tab, HTMLButtonElement> = {
   json: $<HTMLButtonElement>("#tab-json"),
   api: $<HTMLButtonElement>("#tab-api"),
+  inspector: $<HTMLButtonElement>("#tab-inspector"),
 };
 const panels: Record<Tab, HTMLElement> = {
   json: $<HTMLElement>("#panel-json"),
   api: $<HTMLElement>("#panel-api"),
+  inspector: $<HTMLElement>("#panel-inspector"),
 };
 
 const api = initApi({
@@ -469,21 +472,29 @@ const api = initApi({
   },
   onSuccess: sail,
 });
+const inspector = initInspector({ onSuccess: sail });
+
+const tabTitles: Record<Tab, () => string> = {
+  json: () => t("wbTitle"),
+  api: () => t("apiTitle"),
+  inspector: () => t("insTitle"),
+};
 
 function showTab(tab: Tab): void {
-  for (const name of ["json", "api"] as const) {
+  for (const name of ["json", "api", "inspector"] as const) {
     tabButtons[name].setAttribute("aria-pressed", String(name === tab));
     panels[name].hidden = name !== tab;
   }
-  const title = tab === "api" ? t("apiTitle") : t("wbTitle");
-  document.title = `Skiff - ${title}`;
-  history.replaceState(null, "", tab === "api" ? "#api" : "#json");
+  document.title = `Skiff - ${tabTitles[tab]()}`;
+  history.replaceState(null, "", `#${tab}`);
   if (tab === "api") api.focus();
+  else if (tab === "inspector") void inspector.check();
   else input.focus();
 }
 
 tabButtons.json.addEventListener("click", () => showTab("json"));
 tabButtons.api.addEventListener("click", () => showTab("api"));
+tabButtons.inspector.addEventListener("click", () => showTab("inspector"));
 
 /* ---------- Start ---------- */
 
@@ -501,5 +512,5 @@ async function startWithClipboard(): Promise<void> {
 setState("info", "");
 showView("empty");
 const startHash = location.hash;
-showTab(startHash === "#api" ? "api" : "json");
+showTab(startHash === "#api" ? "api" : startHash === "#inspector" ? "inspector" : "json");
 if (startHash === "#clipboard") void startWithClipboard();

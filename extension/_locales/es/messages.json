@@ -775,5 +775,66 @@
   },
   "apiCancelled": {
     "message": "Petición cancelada"
+  },
+  "cmdOpenInspector": {
+    "message": "Abrir inspector de peticiones"
+  },
+  "insTitle": {
+    "message": "Inspector de peticiones"
+  },
+  "insIntro": {
+    "message": "El ayudante es un programa pequeño escrito en Rust que se ejecuta en tu equipo. Permite a Skiff hacer cosas que una extensión no puede, como escuchar en un puerto local para inspeccionar peticiones."
+  },
+  "insChecking": {
+    "message": "Buscando el ayudante…"
+  },
+  "insBadgeChecking": {
+    "message": "Comprobando"
+  },
+  "insBadgeOk": {
+    "message": "Conectado"
+  },
+  "insBadgeOff": {
+    "message": "Sin conexión"
+  },
+  "insConnected": {
+    "message": "Ayudante conectado (versión $VERSION$).",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "insMissing": {
+    "message": "Skiff no encuentra el ayudante. Instálalo con los pasos de abajo."
+  },
+  "insForbidden": {
+    "message": "El ayudante está instalado para otra extensión. Vuelve a instalarlo con el comando de abajo, que lleva el ID de esta."
+  },
+  "insFailed": {
+    "message": "El ayudante no ha respondido bien: $MESSAGE$",
+    "placeholders": {
+      "message": {
+        "content": "$1"
+      }
+    }
+  },
+  "insInstallTitle": {
+    "message": "Instalar el ayudante"
+  },
+  "insStep1": {
+    "message": "Instala Rust desde rustup.rs si no lo tienes."
+  },
+  "insStep2": {
+    "message": "Abre una terminal en la carpeta del repositorio de Skiff y ejecuta este comando. Compila el ayudante y lo registra en el navegador:"
+  },
+  "insStep3": {
+    "message": "Vuelve aquí y pulsa «Comprobar de nuevo»."
+  },
+  "insCheck": {
+    "message": "Comprobar de nuevo"
+  },
+  "insCommandCopied": {
+    "message": "Comando copiado"
   }
 }

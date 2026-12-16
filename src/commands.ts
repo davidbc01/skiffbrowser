@@ -136,6 +136,12 @@ const baseCommands: Command[] = [
     icon: "server",
     run: () => openTab(chrome.runtime.getURL("workbench.html#api")),
   },
+  {
+    id: "open-inspector",
+    title: t("cmdOpenInspector"),
+    icon: "compass",
+    run: () => openTab(chrome.runtime.getURL("workbench.html#inspector")),
+  },
   tools.tabTitle,
   tools.tabsMarkdown,
   tools.closeDuplicates,
