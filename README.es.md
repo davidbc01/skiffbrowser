@@ -16,7 +16,13 @@ Hoy es una extensión para navegadores basados en Chromium (Chrome, Brave, Edge.
 - **Paleta de comandos** en el panel lateral, con atajo `Ctrl+Shift+K`.
 - **Espacios por proyecto**: guarda las URLs de un proyecto (localhost, repo, despliegue, documentación) y ábrelas todas de un clic, agrupadas en pestañas con el nombre del proyecto.
 - **Importar y exportar** tus espacios en un archivo JSON, para llevarlos a otro equipo o no perderlos al reinstalar.
-- **Comandos rápidos**: abrir `localhost:3000` y `localhost:5173`, copiar la URL actual, duplicar la pestaña.
+- **Herramientas rápidas** en la paleta:
+  - Copiar la pestaña actual como enlace Markdown o copiar su URL
+  - Guardar una captura de la pestaña visible
+  - Borrar las cookies, el almacenamiento y la caché del sitio actual, y recargar
+  - Cambiar el tamaño de la ventana (móvil, tablet, portátil) o maximizarla
+  - Formatear o minificar el JSON que tengas en el portapapeles
+  - Abrir `localhost:3000` y `localhost:5173`, duplicar la pestaña
 - **Interfaz en inglés y español**, elegida automáticamente según el idioma del navegador.
 
 ## Instalación
@@ -40,6 +46,20 @@ Después:
 - **Paleta:** escribe para filtrar, flechas para moverte, `Enter` para ejecutar y `Esc` para limpiar.
 - **Espacios:** en la pestaña "Espacios" crea uno con un nombre y una URL por línea. Si no pones protocolo, se usa `http` para localhost y `https` para el resto. Luego ábrelo desde ahí o desde la paleta con "Abrir espacio: ...".
 - **Importar y exportar:** los botones de arriba de la pestaña "Espacios" guardan y cargan un archivo `.json`. Al importar, si ya existe un espacio con el mismo nombre, se actualizan sus URLs en lugar de duplicarlo.
+- **Tamaños de ventana:** fijan el tamaño exterior de la ventana, así que el navegador impone un ancho mínimo y el panel lateral ocupa parte de la página. Para emular dispositivos de verdad, usa el modo dispositivo de DevTools.
+
+## Permisos
+
+Skiff no hace ninguna petición de red y todo se queda en tu navegador. Cada permiso tiene una única función:
+
+| Permiso | Para qué se usa |
+| --- | --- |
+| `sidePanel` | Mostrar la paleta en el panel lateral |
+| `tabs`, `tabGroups` | Leer el título y la URL de la pestaña actual, y agrupar las pestañas de un espacio |
+| `storage` | Guardar tus espacios en local |
+| `clipboardWrite`, `clipboardRead` | Copiar URLs y enlaces, y formatear el JSON de tu portapapeles |
+| `browsingData` | Borrar los datos del sitio actual, solo cuando ejecutas ese comando |
+| Acceso a todos los sitios (opcional) | Hacer capturas de pantalla. Solo se pide la primera vez que usas ese comando |
 
 ## Hoja de ruta
 
@@ -48,7 +68,7 @@ Después:
 - [x] Icono y presentación de la extensión
 - [x] Importar y exportar espacios
 - [x] Interfaz en inglés y español
-- [ ] Herramientas rápidas en la paleta (tamaños de ventana, borrar datos del sitio, copiar como enlace Markdown, capturas, formateador de JSON)
+- [x] Herramientas rápidas en la paleta
 - [ ] Rutinas y plantillas para emprendedores
 - [ ] Herramientas de desarrollo con página propia: cliente de API, visor de JSON
 - [ ] Programa auxiliar en Rust para un inspector de peticiones local

@@ -61,7 +61,16 @@
   "cmdOpenLocalhost5173": { "message": "Abrir localhost:5173 (Vite)" },
   "cmdOpenGithub": { "message": "Abrir GitHub" },
   "cmdCopyUrl": { "message": "Copiar URL de la pestaña actual" },
+  "cmdCopyMarkdownLink": { "message": "Copiar pestaña como enlace Markdown" },
   "cmdDuplicateTab": { "message": "Duplicar pestaña actual" },
+  "cmdClearSiteData": { "message": "Borrar datos del sitio y recargar" },
+  "cmdScreenshot": { "message": "Guardar captura de la pestaña visible" },
+  "cmdResizeMobile": { "message": "Cambiar tamaño de ventana: móvil (500 × 900)" },
+  "cmdResizeTablet": { "message": "Cambiar tamaño de ventana: tablet (820 × 1180)" },
+  "cmdResizeLaptop": { "message": "Cambiar tamaño de ventana: portátil (1280 × 800)" },
+  "cmdMaximizeWindow": { "message": "Maximizar ventana" },
+  "cmdFormatJson": { "message": "Formatear JSON del portapapeles" },
+  "cmdMinifyJson": { "message": "Minificar JSON del portapapeles" },
   "cmdOpenSpace": {
     "message": "Abrir espacio: $NAME$",
     "placeholders": { "name": { "content": "$1" } }
@@ -77,5 +86,8 @@
   "errInvalidSpace": {
     "message": "El espacio número $NUMBER$ no es válido",
     "placeholders": { "number": { "content": "$1" } }
-  }
+  },
+  "errCannotClearData": { "message": "No se pueden borrar los datos de esta página" },
+  "errPermissionDenied": { "message": "Permiso denegado" },
+  "errClipboardNotJson": { "message": "El portapapeles no contiene un JSON válido" }
 }
