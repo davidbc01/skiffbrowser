@@ -2,6 +2,15 @@
 
 All notable changes to Skiff Browser are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.10.0]
+
+### Added
+- UTM link builder in its own tab: source, medium and campaign (required), term and content (optional). It starts with the address of the current tab, shows the result while you type and remembers the last source, medium and campaign.
+- Quick notes for each space. The spaces list shows the first line, the palette can copy them, and they travel in the import and export file.
+
+### Changed
+- The tabs of the panel keep only their labels when the panel is very narrow, so none of them gets cut.
+
 ## [0.9.0]
 
 ### Added

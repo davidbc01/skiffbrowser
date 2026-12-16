@@ -21,6 +21,8 @@ import {
   type Space,
 } from "./spaces";
 import { templates } from "./templates";
+import { activeTab } from "./tools";
+import { buildUtmUrl, loadLastUtm, previewUtmUrl, saveLastUtm, type UtmFields } from "./utm";
 
 const $ = <T extends Element>(selector: string) => document.querySelector<T>(selector)!;
 
@@ -29,11 +31,13 @@ const tabs = {
   palette: $<HTMLButtonElement>("#tab-palette"),
   spaces: $<HTMLButtonElement>("#tab-spaces"),
   profiles: $<HTMLButtonElement>("#tab-profiles"),
+  utm: $<HTMLButtonElement>("#tab-utm"),
 };
 const views = {
   palette: $<HTMLElement>("#view-palette"),
   spaces: $<HTMLElement>("#view-spaces"),
   profiles: $<HTMLElement>("#view-profiles"),
+  utm: $<HTMLElement>("#view-utm"),
 };
 const hints = $<HTMLElement>("#hints");
 
@@ -47,6 +51,7 @@ const formTitle = $<HTMLHeadingElement>("#form-title");
 const templateSelect = $<HTMLSelectElement>("#space-template");
 const nameInput = $<HTMLInputElement>("#space-name");
 const urlsInput = $<HTMLTextAreaElement>("#space-urls");
+const notesInput = $<HTMLTextAreaElement>("#space-notes");
 const cancelButton = $<HTMLButtonElement>("#space-cancel");
 const exportButton = $<HTMLButtonElement>("#space-export");
 const importButton = $<HTMLButtonElement>("#space-import");
@@ -60,6 +65,18 @@ const customTitle = $<HTMLInputElement>("#custom-title");
 const customKind = $<HTMLSelectElement>("#custom-kind");
 const customValue = $<HTMLTextAreaElement>("#custom-value");
 const customCancel = $<HTMLButtonElement>("#custom-cancel");
+
+const utmForm = $<HTMLFormElement>("#utm-form");
+const utmInputs: Record<keyof UtmFields, HTMLInputElement> = {
+  url: $<HTMLInputElement>("#utm-url"),
+  source: $<HTMLInputElement>("#utm-source"),
+  medium: $<HTMLInputElement>("#utm-medium"),
+  campaign: $<HTMLInputElement>("#utm-campaign"),
+  term: $<HTMLInputElement>("#utm-term"),
+  content: $<HTMLInputElement>("#utm-content"),
+};
+const utmResult = $<HTMLTextAreaElement>("#utm-result");
+const utmReset = $<HTMLButtonElement>("#utm-reset");
 
 let commands: Command[] = [];
 let filtered: Command[] = [];
@@ -132,11 +149,13 @@ function showView(view: ViewName): void {
   hints.hidden = view !== "palette";
   setStatus("");
   if (view === "palette") input.focus();
+  if (view === "utm") void prefillUtmUrl();
 }
 
 tabs.palette.addEventListener("click", () => showView("palette"));
 tabs.spaces.addEventListener("click", () => showView("spaces"));
 tabs.profiles.addEventListener("click", () => showView("profiles"));
+tabs.utm.addEventListener("click", () => showView("utm"));
 
 /* ---------- Palette ---------- */
 
@@ -244,7 +263,7 @@ function iconWrap(name: IconName, size = 18, className = "icon"): HTMLSpanElemen
   return wrap;
 }
 
-function infoBlock(name: string, detail: string): HTMLDivElement {
+function infoBlock(name: string, detail: string, note = ""): HTMLDivElement {
   const info = document.createElement("div");
   info.className = "info";
   const nameEl = document.createElement("div");
@@ -254,6 +273,13 @@ function infoBlock(name: string, detail: string): HTMLDivElement {
   detailEl.className = "count";
   detailEl.textContent = detail;
   info.append(nameEl, detailEl);
+
+  if (note) {
+    const noteEl = document.createElement("div");
+    noteEl.className = "count note";
+    noteEl.textContent = note;
+    info.append(noteEl);
+  }
   return info;
 }
 
@@ -295,7 +321,11 @@ function renderSpaces(): void {
 
       li.append(
         iconWrap("anchor", 18, "icon space-icon"),
-        infoBlock(space.name, tn(space.urls.length, "countUrlsOne", "countUrlsMany")),
+        infoBlock(
+          space.name,
+          tn(space.urls.length, "countUrlsOne", "countUrlsMany"),
+          space.notes?.split(/\r?\n/)[0],
+        ),
         actions,
       );
       return li;
@@ -315,6 +345,7 @@ function startEditing(space: Space): void {
   formTitle.textContent = t("formEditSpace", space.name);
   nameInput.value = space.name;
   urlsInput.value = space.urls.join("\n");
+  notesInput.value = space.notes ?? "";
   templateSelect.disabled = true;
   nameInput.focus();
 }
@@ -342,10 +373,11 @@ form.addEventListener("submit", (event) => {
   const name = nameInput.value.trim();
   if (!name) return;
   const urls = parseUrls(urlsInput.value);
+  const notes = notesInput.value.trim() || undefined;
 
   const next = editingId
-    ? spaces.map((s) => (s.id === editingId ? { ...s, name, urls } : s))
-    : [...spaces, { id: crypto.randomUUID(), name, urls }];
+    ? spaces.map((s) => (s.id === editingId ? { ...s, name, urls, notes } : s))
+    : [...spaces, { id: crypto.randomUUID(), name, urls, notes }];
 
   void saveSpaces(next).then(() => {
     resetForm();
@@ -523,6 +555,70 @@ customForm.addEventListener("submit", (event) => {
 customCancel.addEventListener("click", resetCustomForm);
 updateValuePlaceholder();
 
+/* ---------- UTM links ---------- */
+
+const readUtm = (): UtmFields => ({
+  url: utmInputs.url.value,
+  source: utmInputs.source.value,
+  medium: utmInputs.medium.value,
+  campaign: utmInputs.campaign.value,
+  term: utmInputs.term.value,
+  content: utmInputs.content.value,
+});
+
+function updateUtmPreview(): void {
+  utmResult.value = previewUtmUrl(readUtm());
+}
+
+// Starts with the address of the tab you are on, if it is a website and the field is empty
+async function prefillUtmUrl(): Promise<void> {
+  if (utmInputs.url.value.trim()) return;
+  try {
+    const tab = await activeTab();
+    if (tab.url && /^https?:/.test(tab.url)) {
+      utmInputs.url.value = tab.url;
+      updateUtmPreview();
+    }
+  } catch {
+    // No active tab: the field stays empty
+  }
+}
+
+for (const field of Object.values(utmInputs)) field.addEventListener("input", updateUtmPreview);
+
+utmForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  void (async () => {
+    try {
+      const fields = readUtm();
+      const link = buildUtmUrl(fields);
+      await navigator.clipboard.writeText(link);
+      utmResult.value = link;
+      await saveLastUtm(fields);
+      setStatus(t("statusLinkCopied"), "ok");
+    } catch (error) {
+      setStatus(errorMessage(error), "error");
+    }
+  })();
+});
+
+// Clears the page address and the optional fields; source, medium and campaign are kept
+utmReset.addEventListener("click", () => {
+  utmInputs.url.value = "";
+  utmInputs.term.value = "";
+  utmInputs.content.value = "";
+  updateUtmPreview();
+  utmInputs.url.focus();
+});
+
+async function restoreLastUtm(): Promise<void> {
+  const last = await loadLastUtm();
+  // Only the values that usually repeat; the optional ones start empty on every new link
+  for (const key of ["source", "medium", "campaign"] as const) {
+    utmInputs[key].value = last[key];
+  }
+}
+
 /* ---------- Loading and syncing ---------- */
 
 async function refresh(): Promise<void> {
@@ -542,3 +638,4 @@ async function refresh(): Promise<void> {
 chrome.storage.onChanged.addListener(() => void refresh());
 
 void refresh();
+void restoreLastUtm();

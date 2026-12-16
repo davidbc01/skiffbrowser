@@ -173,12 +173,26 @@ export async function getCommands(): Promise<Command[]> {
     loadActiveProfiles(),
   ]);
 
-  const spaceCommands: Command[] = spaces.map((space) => ({
-    id: `space-${space.id}`,
-    title: t("cmdOpenSpace", space.name),
-    icon: "anchor",
-    run: () => openSpace(space),
-  }));
+  // Opening a space, and copying its notes when it has any
+  const spaceCommands: Command[] = spaces.flatMap((space) => {
+    const open: Command = {
+      id: `space-${space.id}`,
+      title: t("cmdOpenSpace", space.name),
+      icon: "anchor",
+      run: () => openSpace(space),
+    };
+    const notes = space.notes;
+    if (!notes) return [open];
+    return [
+      open,
+      {
+        id: `space-notes-${space.id}`,
+        title: t("cmdCopySpaceNotes", space.name),
+        icon: "copy",
+        run: () => copyText(notes),
+      },
+    ];
+  });
 
   const customCommands: Command[] = custom.map((item) => ({
     id: `custom-${item.id}`,

@@ -433,5 +433,58 @@
   },
   "errNoWebTabs": {
     "message": "No hay pestañas de webs en esta ventana"
+  },
+  "tabUtm": {
+    "message": "UTM"
+  },
+  "utmIntro": {
+    "message": "Crea un enlace con parámetros UTM para saber de dónde llegan tus visitas."
+  },
+  "utmUrl": {
+    "message": "Dirección de la página"
+  },
+  "utmSource": {
+    "message": "Fuente"
+  },
+  "utmMedium": {
+    "message": "Medio"
+  },
+  "utmCampaign": {
+    "message": "Campaña"
+  },
+  "utmTerm": {
+    "message": "Término (opcional)"
+  },
+  "utmContent": {
+    "message": "Contenido (opcional)"
+  },
+  "utmResult": {
+    "message": "Resultado"
+  },
+  "utmCopy": {
+    "message": "Copiar enlace"
+  },
+  "utmNew": {
+    "message": "Enlace nuevo"
+  },
+  "statusLinkCopied": {
+    "message": "Enlace copiado"
+  },
+  "errUtmNoUrl": {
+    "message": "Escribe la dirección de la página"
+  },
+  "errUtmMissing": {
+    "message": "La fuente, el medio y la campaña son obligatorios"
+  },
+  "spaceNotesPlaceholder": {
+    "message": "Notas (opcional)"
+  },
+  "cmdCopySpaceNotes": {
+    "message": "Copiar notas: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
   }
 }
