@@ -23,61 +23,128 @@
           <path d="M46 30v32H26z" fill="#fff" fill-opacity="0.85" />
         </svg>
         <span class="wordmark">Skiff</span>
-        <span class="wb-page" data-i18n="wbTitle">JSON viewer</span>
       </header>
       <div class="waterline" aria-hidden="true"></div>
 
-      <div class="wb-toolbar">
-        <button id="wb-paste" type="button" class="btn">
-          <span class="icon" data-icon="clipboard" data-size="16"></span>
-          <span data-i18n="wbPaste">Paste</span>
-        </button>
-        <button id="wb-open" type="button" class="btn">
-          <span class="icon" data-icon="upload" data-size="16"></span>
-          <span data-i18n="wbOpenFile">Open file</span>
-        </button>
-        <button id="wb-format" type="button" class="btn">
+      <div class="tabs wb-tabs" role="group">
+        <button id="tab-json" type="button" aria-pressed="true">
           <span class="icon" data-icon="braces" data-size="16"></span>
-          <span data-i18n="wbFormat">Format</span>
+          <span>JSON</span>
         </button>
-        <button id="wb-minify" type="button" class="btn">
-          <span class="icon" data-icon="compress" data-size="16"></span>
-          <span data-i18n="wbMinify">Minify</span>
+        <button id="tab-api" type="button" aria-pressed="false">
+          <span class="icon" data-icon="server" data-size="16"></span>
+          <span>API</span>
         </button>
-        <button id="wb-copy" type="button" class="btn">
-          <span class="icon" data-icon="copy" data-size="16"></span>
-          <span data-i18n="wbCopy">Copy</span>
-        </button>
-        <button id="wb-clear" type="button" class="btn ghost">
-          <span class="icon" data-icon="trash" data-size="16"></span>
-          <span data-i18n="wbClear">Clear</span>
-        </button>
-        <input id="wb-file" type="file" accept=".json,application/json" hidden />
       </div>
 
-      <main class="wb-main">
-        <section class="wb-pane" id="wb-input-pane">
-          <textarea id="wb-input" spellcheck="false" data-i18n-placeholder="wbInputPlaceholder"></textarea>
-        </section>
+      <section id="panel-json" class="wb-panel">
+        <div class="wb-toolbar">
+          <button id="wb-paste" type="button" class="btn">
+            <span class="icon" data-icon="clipboard" data-size="16"></span>
+            <span data-i18n="wbPaste">Paste</span>
+          </button>
+          <button id="wb-open" type="button" class="btn">
+            <span class="icon" data-icon="upload" data-size="16"></span>
+            <span data-i18n="wbOpenFile">Open file</span>
+          </button>
+          <button id="wb-format" type="button" class="btn">
+            <span class="icon" data-icon="braces" data-size="16"></span>
+            <span data-i18n="wbFormat">Format</span>
+          </button>
+          <button id="wb-minify" type="button" class="btn">
+            <span class="icon" data-icon="compress" data-size="16"></span>
+            <span data-i18n="wbMinify">Minify</span>
+          </button>
+          <button id="wb-copy" type="button" class="btn">
+            <span class="icon" data-icon="copy" data-size="16"></span>
+            <span data-i18n="wbCopy">Copy</span>
+          </button>
+          <button id="wb-clear" type="button" class="btn ghost">
+            <span class="icon" data-icon="trash" data-size="16"></span>
+            <span data-i18n="wbClear">Clear</span>
+          </button>
+          <input id="wb-file" type="file" accept=".json,application/json" hidden />
+        </div>
 
-        <section class="wb-pane wb-output">
-          <div class="wb-search">
-            <span class="icon" data-icon="search" data-size="16"></span>
-            <input id="wb-search" type="text" autocomplete="off" />
-            <button id="wb-expand" type="button" class="btn ghost" data-i18n="wbExpandAll">Expand all</button>
-            <button id="wb-collapse" type="button" class="btn ghost" data-i18n="wbCollapseAll">Collapse all</button>
-          </div>
-          <div class="wb-scroll">
-            <p id="wb-empty" class="wb-empty" data-i18n="wbEmpty">Paste some JSON to see it as a tree.</p>
-            <ul id="wb-tree" class="tree" role="tree" hidden></ul>
-            <ul id="wb-matches" class="matches" hidden></ul>
-          </div>
-        </section>
-      </main>
+        <main class="wb-main">
+          <section class="wb-pane" id="wb-input-pane">
+            <textarea id="wb-input" spellcheck="false" data-i18n-placeholder="wbInputPlaceholder"></textarea>
+          </section>
 
-      <p id="status" class="status" aria-live="polite" hidden></p>
-      <p id="wb-state" class="wb-state" aria-live="polite"></p>
+          <section class="wb-pane wb-output">
+            <div class="wb-search">
+              <span class="icon" data-icon="search" data-size="16"></span>
+              <input id="wb-search" type="text" autocomplete="off" />
+              <button id="wb-expand" type="button" class="btn ghost" data-i18n="wbExpandAll">Expand all</button>
+              <button id="wb-collapse" type="button" class="btn ghost" data-i18n="wbCollapseAll">Collapse all</button>
+            </div>
+            <div class="wb-scroll">
+              <p id="wb-empty" class="wb-empty" data-i18n="wbEmpty">Paste some JSON to see it as a tree.</p>
+              <ul id="wb-tree" class="tree" role="tree" hidden></ul>
+              <ul id="wb-matches" class="matches" hidden></ul>
+            </div>
+          </section>
+        </main>
+
+        <p id="status" class="status" aria-live="polite" hidden></p>
+        <p id="wb-state" class="wb-state" aria-live="polite"></p>
+      </section>
+
+      <section id="panel-api" class="wb-panel" hidden>
+        <div class="api-bar">
+          <select id="api-method"></select>
+          <input id="api-url" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="apiUrlPlaceholder" />
+          <button id="api-send" type="button" class="btn primary"></button>
+        </div>
+
+        <main class="wb-main">
+          <section class="wb-pane">
+            <div class="wb-scroll api-request">
+              <h2 class="api-title" data-i18n="apiHeaders">Headers</h2>
+              <div id="api-headers" class="api-headers"></div>
+              <button id="api-add-header" type="button" class="btn ghost">
+                <span class="icon" data-icon="plus" data-size="16"></span>
+                <span data-i18n="apiAddHeader">Add header</span>
+              </button>
+
+              <h2 class="api-title" data-i18n="apiBody">Body</h2>
+              <textarea id="api-body" spellcheck="false" data-i18n-placeholder="apiBodyPlaceholder"></textarea>
+              <p id="api-no-body" class="api-note" hidden></p>
+            </div>
+          </section>
+
+          <section class="wb-pane">
+            <div id="api-summary" class="api-summary" hidden>
+              <span id="api-badge" class="badge"></span>
+              <span id="api-meta" class="api-meta"></span>
+              <span class="grow"></span>
+              <button id="api-copy" type="button" class="btn ghost" data-i18n="wbCopy">Copy</button>
+              <button id="api-view" type="button" class="btn ghost" data-i18n="apiOpenInViewer">Open in JSON viewer</button>
+            </div>
+            <div class="wb-scroll">
+              <p id="api-empty" class="wb-empty" data-i18n="apiEmpty">Send a request to see the response here.</p>
+              <details id="api-resp-headers" class="api-resp-headers" hidden>
+                <summary></summary>
+                <ul id="api-header-list"></ul>
+              </details>
+              <p id="api-note" class="api-note" hidden></p>
+              <pre id="api-out" class="api-out" hidden></pre>
+            </div>
+          </section>
+        </main>
+
+        <p id="api-status" class="status" aria-live="polite" hidden></p>
+      </section>
     </div>
+
+    <datalist id="api-header-names">
+      <option value="Accept"></option>
+      <option value="Authorization"></option>
+      <option value="Cache-Control"></option>
+      <option value="Content-Type"></option>
+      <option value="X-API-Key"></option>
+    </datalist>
+
     <script type="module" src="workbench.js"></script>
   </body>
 </html>

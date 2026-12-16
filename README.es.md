@@ -42,6 +42,7 @@ Casi todo lo que hace, un navegador ya lo puede hacer en algún menú. Skiff lo 
 - **Tus propios comandos.** Añade los enlaces que abres a diario y los textos que pegas todo el rato.
 - **Constructor de enlaces UTM.** Añade `utm_source`, `utm_medium`, `utm_campaign` y, si quieres, `utm_term` y `utm_content` a cualquier enlace. Empieza con la dirección de tu pestaña actual, enseña el resultado mientras escribes y recuerda tu última fuente, medio y campaña.
 - **Visor de JSON.** Una página en su propia pestaña, que se abre desde la paleta. Pega, suelta o abre un archivo JSON y explóralo como un árbol que se pliega y se despliega, con un color distinto para cada tipo de valor. Busca claves y valores, copia la ruta (como `$.users[0].name`) o el valor de cualquier nodo, y formatea o minifica el texto. Si el JSON no es válido, te dice la línea y la columna. Los documentos grandes se dibujan poco a poco, así que la página va fluida.
+- **Cliente de APIs.** La segunda pestaña de la misma página, que se abre desde la paleta. Elige el método, escribe la dirección, añade cabeceras y un cuerpo, y pulsa Enviar (o `Ctrl+Enter`). Ves el estado, el tiempo, el tamaño, las cabeceras de la respuesta y el cuerpo, formateado si es JSON, y puedes pasar la respuesta al visor de JSON. Las peticiones salen sin cookies y no se guarda nada.
 - **Herramientas rápidas.**
   - Abrir localhost:3000 o localhost:5173, o GitHub.
   - Copiar la URL de la pestaña, su título, o la pestaña como enlace Markdown. Copiar todas las pestañas de la ventana como lista Markdown.
@@ -87,7 +88,7 @@ Si el atajo no hace nada, puede que otra extensión lo esté usando. Puedes camb
 
 ## Permisos y privacidad
 
-Skiff pide lo mínimo que necesita y cada permiso está ligado a una función. No hay servidor ni analíticas, y la extensión no hace peticiones de red por sí sola. Tus espacios y sus notas, tus stacks, tus comandos propios y tus últimos valores UTM se guardan en tu navegador. El JSON que abres en el visor nunca se guarda ni se envía a ningún sitio.
+Skiff pide lo mínimo que necesita y cada permiso está ligado a una función. No hay servidor ni analíticas, y la extensión no hace peticiones de red por sí sola. El cliente de APIs solo envía la petición que escribes, cuando pulsas Enviar, y sin cookies. Tus espacios y sus notas, tus stacks, tus comandos propios y tus últimos valores UTM se guardan en tu navegador. El JSON que abres en el visor y las peticiones y respuestas del cliente de APIs nunca se guardan ni se envían a ningún otro sitio.
 
 | Permiso | Para qué se necesita |
 | --- | --- |
@@ -97,7 +98,7 @@ Skiff pide lo mínimo que necesita y cada permiso está ligado a una función. N
 | `storage` | Guarda tus espacios, stacks, comandos propios y últimos valores UTM en tu navegador. |
 | `clipboardRead`, `clipboardWrite` | Copiar URLs, enlaces y valores generados, transformar el texto del portapapeles y arrancar el visor de JSON con el JSON que has copiado. |
 | `browsingData` | Borra las cookies y el almacenamiento del sitio actual. Solo se ejecuta cuando eliges ese comando. |
-| Opcional: todos los sitios | Solo se pide la primera vez que haces una captura, porque capturar una pestaña lo necesita. |
+| Opcional: otros sitios | Solo se pide cuando una función lo necesita: todos los sitios la primera vez que haces una captura, y un servidor cada vez, la primera vez que lo llamas desde el cliente de APIs. |
 
 Las comprobaciones en Security Headers, SSL Labs y los demás servicios abren su página en una pestaña nueva, con la dirección del sitio en el que estás. Solo se ejecutan cuando las eliges. La página que se abre pertenece a ese servicio, así que se aplica su propia política de privacidad.
 
@@ -109,6 +110,9 @@ Las comprobaciones en Security Headers, SSL Labs y los demás servicios abren su
 - Los comandos y comprobaciones de seguridad son para sitios y servidores que sean tuyos o que tengas permiso para probar.
 - El constructor de UTM sustituye cualquier parámetro `utm_*` que el enlace ya tuviera y convierte los espacios en guiones. Respeta las mayúsculas y las minúsculas, porque las herramientas de analítica las tratan como valores distintos.
 - El visor de JSON lee los números como lo hace el navegador, así que los enteros mayores que 2^53 pueden perder precisión en el árbol. El texto de la izquierda no se cambia nunca salvo que pulses Formatear o Minificar.
+- El cliente de APIs pide permiso para un servidor cada vez, y el permiso cubre todos los puertos de ese servidor (permitir `localhost` cubre `localhost:3000` y `localhost:5173`). Una petición sin respuesta tras 30 segundos se cancela.
+- El cliente de APIs no envía cookies, y el navegador decide él mismo algunas cabeceras (como `Cookie`, `Host` u `Origin`), así que no se pueden fijar. Las respuestas se leen como texto UTF-8, los archivos binarios no se muestran y solo se dibujan los primeros 500 000 caracteres de un cuerpo.
+- Llama solo a APIs que sean tuyas o que tengas permiso para usar.
 
 ## Desarrollo
 
@@ -120,7 +124,7 @@ npm run icons       # regenera los iconos PNG desde scripts/generate-icons.mjs
 
 El código es TypeScript empaquetado con esbuild. Los textos están en `extension/_locales/{en,es}/messages.json`, y los dos archivos deben tener las mismas claves. El CI ejecuta la comprobación de tipos y la compilación en cada push y pull request.
 
-Los stacks son datos simples en `src/catalog.ts`, las herramientas locales están en `src/devtools.ts` y el constructor de UTM en `src/utm.ts`. El visor de JSON es la página `extension/workbench.html`, con su código en `src/workbench.ts` y la lógica que no toca la página en `src/json.ts`. Añadir un enlace o un comando a un stack es cambiar una línea.
+Los stacks son datos simples en `src/catalog.ts`, las herramientas locales están en `src/devtools.ts` y el constructor de UTM en `src/utm.ts`. La página con el visor de JSON y el cliente de APIs es `extension/workbench.html`, con su código en `src/workbench.ts` (la página y el visor) y `src/apiclient.ts` (el cliente). La lógica que no toca la página está en `src/json.ts` y `src/api.ts`. Añadir un enlace o un comando a un stack es cambiar una línea.
 
 ## Hoja de ruta
 
@@ -133,7 +137,7 @@ Los stacks son datos simples en `src/catalog.ts`, las herramientas locales está
 - [x] Herramientas para desarrollo, DevOps y seguridad
 - [x] Constructor de enlaces UTM y notas rápidas por espacio
 - [x] Visor de JSON en su propia página
-- [ ] Cliente de APIs en la misma página
+- [x] Cliente de APIs en la misma página
 - [ ] Ayudante en Rust (native messaging) con un inspector local de peticiones
 - [ ] Versión parcheada de Chromium (opcional, al final del todo)
 

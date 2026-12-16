@@ -1,5 +1,6 @@
-// The Skiff page in its own tab. For now it holds the JSON viewer.
+// The Skiff page in its own tab. It has two tabs: the JSON viewer and the API client.
 
+import { initApi } from "./apiclient";
 import { applyTranslations, t, tn } from "./i18n";
 import { applyIcons, icon, type IconName } from "./icons";
 import {
@@ -14,6 +15,7 @@ import {
   type ParseResult,
   type Stats,
 } from "./json";
+import { createStatus, type Kind } from "./status";
 
 const $ = <T extends Element>(selector: string) => document.querySelector<T>(selector)!;
 
@@ -30,7 +32,6 @@ const fileInput = $<HTMLInputElement>("#wb-file");
 
 applyTranslations();
 applyIcons();
-document.title = `Skiff - ${t("wbTitle")}`;
 input.setAttribute("aria-label", t("wbInputLabel"));
 search.placeholder = t("wbSearchPlaceholder");
 search.setAttribute("aria-label", t("wbSearchPlaceholder"));
@@ -54,8 +55,6 @@ let root: TreeNode | null = null;
 
 /* ---------- Messages ---------- */
 
-type Kind = "info" | "ok" | "error";
-
 // The logo rocks once when something goes well
 function sail(): void {
   logo.classList.remove("sail");
@@ -65,23 +64,7 @@ function sail(): void {
 
 logo.addEventListener("animationend", () => logo.classList.remove("sail"));
 
-function setStatus(text: string, kind: Kind = "info"): void {
-  if (!text) {
-    status.hidden = true;
-    status.replaceChildren();
-    return;
-  }
-
-  const message = document.createElement("span");
-  message.textContent = text;
-  status.dataset.kind = kind;
-  status.replaceChildren(
-    ...(kind === "info" ? [] : [icon(kind === "ok" ? "check" : "alert", 16)]),
-    message,
-  );
-  status.hidden = false;
-  if (kind === "ok") sail();
-}
+const setStatus = createStatus(status, sail);
 
 // The line at the bottom: whether the JSON is valid, and its size
 function setState(kind: Kind, text: string, detail = ""): void {
@@ -464,6 +447,44 @@ inputPane.addEventListener("drop", (event) => {
   if (file) void readFile(file);
 });
 
+/* ---------- Tabs ---------- */
+
+type Tab = "json" | "api";
+
+const tabButtons: Record<Tab, HTMLButtonElement> = {
+  json: $<HTMLButtonElement>("#tab-json"),
+  api: $<HTMLButtonElement>("#tab-api"),
+};
+const panels: Record<Tab, HTMLElement> = {
+  json: $<HTMLElement>("#panel-json"),
+  api: $<HTMLElement>("#panel-api"),
+};
+
+const api = initApi({
+  // Shows the response in the JSON viewer
+  openInViewer: (text) => {
+    setText(text);
+    setStatus("");
+    showTab("json");
+  },
+  onSuccess: sail,
+});
+
+function showTab(tab: Tab): void {
+  for (const name of ["json", "api"] as const) {
+    tabButtons[name].setAttribute("aria-pressed", String(name === tab));
+    panels[name].hidden = name !== tab;
+  }
+  const title = tab === "api" ? t("apiTitle") : t("wbTitle");
+  document.title = `Skiff - ${title}`;
+  history.replaceState(null, "", tab === "api" ? "#api" : "#json");
+  if (tab === "api") api.focus();
+  else input.focus();
+}
+
+tabButtons.json.addEventListener("click", () => showTab("json"));
+tabButtons.api.addEventListener("click", () => showTab("api"));
+
 /* ---------- Start ---------- */
 
 // Opened from the palette: if the clipboard holds JSON, start with it.
@@ -479,5 +500,6 @@ async function startWithClipboard(): Promise<void> {
 
 setState("info", "");
 showView("empty");
-if (location.hash === "#clipboard") void startWithClipboard();
-input.focus();
+const startHash = location.hash;
+showTab(startHash === "#api" ? "api" : "json");
+if (startHash === "#clipboard") void startWithClipboard();

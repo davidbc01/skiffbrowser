@@ -42,6 +42,7 @@ Most of what it does, a browser can already do somewhere in its menus. Skiff put
 - **Your own commands.** Add the links you open every day and the texts you paste all the time.
 - **UTM link builder.** Add `utm_source`, `utm_medium`, `utm_campaign` and, if you want, `utm_term` and `utm_content` to any link. It starts with the address of your current tab, shows the result as you type and remembers your last source, medium and campaign.
 - **JSON viewer.** A page in its own tab, opened from the palette. Paste, drop or open a JSON file and explore it as a collapsible tree, with a different color for each type of value. Search keys and values, copy the path (like `$.users[0].name`) or the value of any node, and format or minify the text. If the JSON is invalid it tells you the line and the column. Big documents are drawn little by little, so the page stays fast.
+- **API client.** The second tab of the same page, opened from the palette. Pick a method, type the address, add headers and a body, and press Send (or `Ctrl+Enter`). You see the status, the time, the size, the response headers and the body, formatted if it is JSON, and you can send the response to the JSON viewer. Requests go out without cookies and nothing is saved.
 - **Quick tools.**
   - Open localhost:3000 or localhost:5173, or GitHub.
   - Copy the tab URL, the tab title, or the tab as a Markdown link. Copy all the tabs of the window as a Markdown list.
@@ -87,7 +88,7 @@ If the shortcut does nothing, another extension may be using it. You can change 
 
 ## Permissions and privacy
 
-Skiff asks for the minimum it needs, and each permission is tied to a feature. There is no server and no analytics, and the extension makes no network requests by itself. Your spaces and their notes, your stacks, your own commands and your last UTM values are stored in your browser. The JSON you open in the viewer is never saved or sent anywhere.
+Skiff asks for the minimum it needs, and each permission is tied to a feature. There is no server and no analytics, and the extension makes no network requests by itself. The API client sends only the request you write, when you press Send, and without cookies. Your spaces and their notes, your stacks, your own commands and your last UTM values are stored in your browser. The JSON you open in the viewer and the requests and responses of the API client are never saved or sent anywhere else.
 
 | Permission | Why it is needed |
 | --- | --- |
@@ -97,7 +98,7 @@ Skiff asks for the minimum it needs, and each permission is tied to a feature. T
 | `storage` | Saves your spaces, stacks, own commands and last UTM values in your browser. |
 | `clipboardRead`, `clipboardWrite` | Copy URLs, links and generated values, transform the text of the clipboard, and start the JSON viewer with the JSON you have copied. |
 | `browsingData` | Clears the cookies and storage of the current site. Only runs when you pick that command. |
-| Optional: all sites | Requested only the first time you take a screenshot, because capturing a tab needs it. |
+| Optional: other sites | Asked for only when a feature needs it: all sites the first time you take a screenshot, and one host at a time the first time you call it from the API client. |
 
 The checks on Security Headers, SSL Labs and the other services open their page in a new tab, with the address of the site you are on. They only run when you choose them. The page you open belongs to that service, so its own privacy policy applies.
 
@@ -109,6 +110,9 @@ The checks on Security Headers, SSL Labs and the other services open their page 
 - The security snippets and checks are for sites and servers that you own or that you have permission to test.
 - The UTM builder replaces any `utm_*` parameter the link already had and turns spaces into hyphens. It keeps upper and lower case, because analytics tools treat them as different values.
 - The JSON viewer reads numbers like the browser does, so integers bigger than 2^53 can lose precision in the tree. The text on the left is never changed unless you press Format or Minify.
+- The API client asks for permission for one host at a time, and the permission covers every port of that host (allowing `localhost` covers `localhost:3000` and `localhost:5173`). A request with no answer after 30 seconds is cancelled.
+- The API client sends no cookies, and the browser decides some headers itself (like `Cookie`, `Host` or `Origin`), so those cannot be set. Responses are read as UTF-8 text, binary files are not shown, and only the first 500,000 characters of a body are drawn.
+- Call only APIs that you own or that you have permission to use.
 
 ## Development
 
@@ -120,7 +124,7 @@ npm run icons       # regenerates the PNG icons from scripts/generate-icons.mjs
 
 The source is TypeScript bundled with esbuild. Texts live in `extension/_locales/{en,es}/messages.json`, and the two files must have the same keys. The CI workflow runs the typecheck and the build on every push and pull request.
 
-The stacks are plain data in `src/catalog.ts`, the local tools live in `src/devtools.ts` and the UTM builder in `src/utm.ts`. The JSON viewer is the page `extension/workbench.html`, with its code in `src/workbench.ts` and the logic that does not touch the page in `src/json.ts`. Adding a link or a snippet to a stack is a one-line change.
+The stacks are plain data in `src/catalog.ts`, the local tools live in `src/devtools.ts` and the UTM builder in `src/utm.ts`. The page with the JSON viewer and the API client is `extension/workbench.html`, with its code in `src/workbench.ts` (the page and the viewer) and `src/apiclient.ts` (the client). The logic that does not touch the page lives in `src/json.ts` and `src/api.ts`. Adding a link or a snippet to a stack is a one-line change.
 
 ## Roadmap
 
@@ -133,7 +137,7 @@ The stacks are plain data in `src/catalog.ts`, the local tools live in `src/devt
 - [x] Tools for developers, DevOps and security
 - [x] UTM link builder and quick notes for each space
 - [x] JSON viewer in its own page
-- [ ] API client in the same page
+- [x] API client in the same page
 - [ ] Helper written in Rust (native messaging) with a local request inspector
 - [ ] Patched Chromium build (optional, at the very end)
 
