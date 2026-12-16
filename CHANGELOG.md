@@ -2,6 +2,24 @@
 
 All notable changes to Skiff Browser are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.9.0]
+
+### Added
+- Developer tools that work on the clipboard: Base64 and URL encoding and decoding, JWT decoding (without checking the signature), UUID generation, and conversion between Unix timestamps and dates.
+- DevOps and security tools: random secret and strong password generation, SHA-256 hash of the clipboard, and checks of the current site on Security Headers, SSL Labs, Observatory, VirusTotal, PageSpeed, DNS Checker and the Wayback Machine.
+- Tab tools: copy the tab title, copy all tabs as a Markdown list, and close duplicate tabs.
+- Privacy notes, and notes about the JWT tool and responsible use of the security checks, in the README.
+
+## [0.8.0]
+
+### Added
+- Stacks: Front end, Back end, Astro, Laravel, Node and TypeScript, DevOps, Security and Git. Each one adds links and commands to the palette, and can be switched on or off.
+- Your own commands: links that open in a new tab and texts that are copied to the clipboard.
+- Space templates for Astro and Laravel development.
+
+### Changed
+- The palette shows only the commands of the active stacks, with a badge. Searching also looks through the stacks that are off.
+
 ## [0.7.0]
 
 ### Added

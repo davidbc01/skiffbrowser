@@ -34,6 +34,12 @@ const ICONS = {
   shield: `<path d="M12 3 5 6v5.5c0 4.2 2.8 7.4 7 9.5 4.2-2.1 7-5.3 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>`,
   code: `<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>`,
   plus: `<path d="M12 5v14M5 12h14"/>`,
+  hash: `<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>`,
+  key: `<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/>`,
+  clock: `<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>`,
+  lock: `<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>`,
+  unlock: `<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>`,
+  close: `<path d="m6 6 12 12M18 6 6 18"/>`,
   check: `<path d="m5 12.5 4.5 4.5L19 7"/>`,
   alert: `<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.5v.01"/>`,
 } as const;

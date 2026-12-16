@@ -1,4 +1,4 @@
-import { profiles } from "./catalog";
+import { profileSize, profiles } from "./catalog";
 import { getCommands, type Command } from "./commands";
 import { applyTranslations, t, tn } from "./i18n";
 import { applyIcons, icon, type IconName } from "./icons";
@@ -403,7 +403,6 @@ function renderProfiles(): void {
   profileList.replaceChildren(
     ...profiles.map((profile) => {
       const name = t(profile.nameKey);
-      const total = profile.links.length + profile.snippets.length;
 
       const box = document.createElement("input");
       box.type = "checkbox";
@@ -422,7 +421,7 @@ function renderProfiles(): void {
       label.className = "switch-row";
       label.append(
         iconWrap(profile.icon, 18, "icon space-icon"),
-        infoBlock(name, tn(total, "countCommandsOne", "countCommandsMany")),
+        infoBlock(name, tn(profileSize(profile), "countCommandsOne", "countCommandsMany")),
         box,
       );
 

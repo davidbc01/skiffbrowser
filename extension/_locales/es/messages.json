@@ -356,5 +356,82 @@
   },
   "tplLaravel": {
     "message": "Desarrollo con Laravel"
+  },
+  "toolBase64Encode": {
+    "message": "Codificar el portapapeles en Base64"
+  },
+  "toolBase64Decode": {
+    "message": "Decodificar Base64 del portapapeles"
+  },
+  "toolUrlEncode": {
+    "message": "Codificar el portapapeles como URL"
+  },
+  "toolUrlDecode": {
+    "message": "Decodificar URL del portapapeles"
+  },
+  "toolJwtDecode": {
+    "message": "Decodificar JWT del portapapeles"
+  },
+  "toolUuid": {
+    "message": "Copiar un UUID nuevo"
+  },
+  "toolSecretHex": {
+    "message": "Copiar un secreto aleatorio (64 caracteres hex)"
+  },
+  "toolPassword": {
+    "message": "Copiar una contraseña segura"
+  },
+  "toolSha256": {
+    "message": "Hash SHA-256 del portapapeles"
+  },
+  "toolTimestampConvert": {
+    "message": "Convertir timestamp o fecha del portapapeles"
+  },
+  "toolTimestampNow": {
+    "message": "Copiar el timestamp Unix actual"
+  },
+  "toolTabTitle": {
+    "message": "Copiar título de la pestaña"
+  },
+  "toolTabsMarkdown": {
+    "message": "Copiar todas las pestañas como lista Markdown"
+  },
+  "toolCloseDuplicates": {
+    "message": "Cerrar pestañas duplicadas"
+  },
+  "cmdCheckSite": {
+    "message": "Comprobar en $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "errClipboardEmpty": {
+    "message": "El portapapeles está vacío"
+  },
+  "errInvalidBase64": {
+    "message": "El portapapeles no contiene Base64 válido"
+  },
+  "errInvalidEncoding": {
+    "message": "El texto del portapapeles no se puede decodificar"
+  },
+  "errInvalidJwt": {
+    "message": "El portapapeles no contiene un JWT válido"
+  },
+  "errNotATimestamp": {
+    "message": "El portapapeles no contiene un timestamp ni una fecha"
+  },
+  "errNotWebPage": {
+    "message": "Esta pestaña no es una web, así que no se puede comprobar"
+  },
+  "errNoDuplicates": {
+    "message": "No hay pestañas duplicadas"
+  },
+  "errTabNoTitle": {
+    "message": "La pestaña no tiene título"
+  },
+  "errNoWebTabs": {
+    "message": "No hay pestañas de webs en esta ventana"
   }
 }

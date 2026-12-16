@@ -356,5 +356,82 @@
   },
   "tplLaravel": {
     "message": "Laravel development"
+  },
+  "toolBase64Encode": {
+    "message": "Encode clipboard as Base64"
+  },
+  "toolBase64Decode": {
+    "message": "Decode Base64 from clipboard"
+  },
+  "toolUrlEncode": {
+    "message": "URL-encode clipboard text"
+  },
+  "toolUrlDecode": {
+    "message": "URL-decode clipboard text"
+  },
+  "toolJwtDecode": {
+    "message": "Decode JWT in clipboard"
+  },
+  "toolUuid": {
+    "message": "Copy a new UUID"
+  },
+  "toolSecretHex": {
+    "message": "Copy a random secret (64 hex characters)"
+  },
+  "toolPassword": {
+    "message": "Copy a strong password"
+  },
+  "toolSha256": {
+    "message": "SHA-256 hash of clipboard"
+  },
+  "toolTimestampConvert": {
+    "message": "Convert timestamp or date in clipboard"
+  },
+  "toolTimestampNow": {
+    "message": "Copy current Unix timestamp"
+  },
+  "toolTabTitle": {
+    "message": "Copy tab title"
+  },
+  "toolTabsMarkdown": {
+    "message": "Copy all tabs as Markdown list"
+  },
+  "toolCloseDuplicates": {
+    "message": "Close duplicate tabs"
+  },
+  "cmdCheckSite": {
+    "message": "Check on $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "errClipboardEmpty": {
+    "message": "The clipboard is empty"
+  },
+  "errInvalidBase64": {
+    "message": "The clipboard is not valid Base64"
+  },
+  "errInvalidEncoding": {
+    "message": "The clipboard text can't be decoded"
+  },
+  "errInvalidJwt": {
+    "message": "The clipboard doesn't contain a valid JWT"
+  },
+  "errNotATimestamp": {
+    "message": "The clipboard doesn't contain a timestamp or a date"
+  },
+  "errNotWebPage": {
+    "message": "This tab is not a website, so it can't be checked"
+  },
+  "errNoDuplicates": {
+    "message": "There are no duplicate tabs"
+  },
+  "errTabNoTitle": {
+    "message": "The tab has no title"
+  },
+  "errNoWebTabs": {
+    "message": "There are no website tabs in this window"
   }
 }

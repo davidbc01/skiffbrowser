@@ -2,6 +2,7 @@
 // palette when the profile is active. Names are brand names and commands, so they are not translated;
 // only the profile name itself goes through nameKey.
 
+import { siteChecks, tools, type Tool } from "./devtools";
 import type { IconName } from "./icons";
 
 export type CatalogLink = {
@@ -16,7 +17,13 @@ export type Profile = {
   icon: IconName;
   links: CatalogLink[];
   snippets: string[];
+  // Small local tools that belong to the stack (clipboard, tabs, checks on the current site)
+  tools?: Tool[];
 };
+
+// How many commands a profile adds to the palette
+export const profileSize = (profile: Profile) =>
+  profile.links.length + profile.snippets.length + (profile.tools?.length ?? 0);
 
 // Profiles that are on when the user has not chosen any yet
 export const DEFAULT_ACTIVE_PROFILES = ["frontend", "backend", "git"];
@@ -43,6 +50,7 @@ export const profiles: Profile[] = [
       "npx tsc --noEmit",
       "npm outdated",
     ],
+    tools: [tools.urlEncode, tools.urlDecode],
   },
   {
     id: "backend",
@@ -62,6 +70,14 @@ export const profiles: Profile[] = [
       "EXPLAIN ANALYZE SELECT * FROM table_name WHERE id = 1;",
       "CREATE INDEX idx_name ON table_name (column_name);",
       "ALTER TABLE table_name ADD COLUMN column_name text;",
+    ],
+    tools: [
+      tools.jwtDecode,
+      tools.base64Encode,
+      tools.base64Decode,
+      tools.uuid,
+      tools.timestampConvert,
+      tools.timestampNow,
     ],
   },
   {
@@ -156,6 +172,7 @@ export const profiles: Profile[] = [
       "docker logs -f <container>",
       "docker system df",
     ],
+    tools: [tools.secretHex, tools.password],
   },
   {
     id: "security",
@@ -178,6 +195,7 @@ export const profiles: Profile[] = [
       "openssl s_client -connect <host>:443 -servername <host>",
       "nmap -sV -T4 <host>",
     ],
+    tools: [...siteChecks, tools.sha256],
   },
   {
     id: "git",

@@ -1,4 +1,5 @@
 import { profiles } from "./catalog";
+import { tools } from "./devtools";
 import { t } from "./i18n";
 import type { IconName } from "./icons";
 import { copyText, loadActiveProfiles, loadCustomCommands, openLink } from "./profiles";
@@ -122,6 +123,9 @@ const baseCommands: Command[] = [
     icon: "compress",
     run: minifyClipboardJson,
   },
+  tools.tabTitle,
+  tools.tabsMarkdown,
+  tools.closeDuplicates,
 ];
 
 // Commands of every built-in stack. Those of stacks that are switched off are marked as inactive
@@ -148,7 +152,16 @@ function profileCommands(activeIds: string[]): Command[] {
       inactive,
     }));
 
-    return [...links, ...snippets];
+    const profileTools: Command[] = (profile.tools ?? []).map((tool) => ({
+      id: `${profile.id}-tool-${tool.id}`,
+      title: tool.title,
+      icon: tool.icon,
+      run: tool.run,
+      badge,
+      inactive,
+    }));
+
+    return [...profileTools, ...links, ...snippets];
   });
 }
 
