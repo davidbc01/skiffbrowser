@@ -29,6 +29,11 @@ const policy = t.policy;
   }
 
   <section>
+    <h2>{policy.site.h}</h2>
+    {policy.site.p.map((text) => <p set:html={rich(text)} />)}
+  </section>
+
+  <section>
     <h2>{policy.permissions.h}</h2>
     <div class="table-wrap">
       <table>

@@ -12,7 +12,7 @@ export const en = {
       "Skiff is an open-source extension for Chrome, Brave and Edge. A command palette, a JSON viewer, an API client and a request inspector for people who build things.",
     privacyTitle: "Privacy policy · Skiff",
     privacyDescription:
-      "Skiff has no server and no analytics. This page explains what the extension keeps on your computer and why it asks for each permission.",
+      "The Skiff extension has no server and no analytics. This page explains what it keeps on your computer, why it asks for each permission, and what this website measures.",
   },
   nav: {
     skip: "Skip to the content",
@@ -158,7 +158,7 @@ export const en = {
   },
   privacy: {
     title: "What it does with your data",
-    text: "There is no server and no analytics, and the extension makes no network requests by itself. Your spaces, stacks and saved requests stay in your browser. The API client sends only the request you write, when you press Send, and without cookies.",
+    text: "The extension has no server and no analytics, and it makes no network requests by itself. Your spaces, stacks and saved requests stay in your browser. The API client sends only the request you write, when you press Send, and without cookies.",
     link: "Read the privacy policy",
   },
   roadmap: {
@@ -200,7 +200,8 @@ export const en = {
       {
         h: "The short version",
         p: [
-          "Skiff does not collect, send or sell your personal data. It has no server, no accounts, no ads and no analytics, and the extension makes no network requests by itself.",
+          "The Skiff extension does not collect, send or sell your personal data. It has no server, no accounts, no ads and no analytics, and it makes no network requests by itself.",
+          "This website, which is separate from the extension, counts visits with Vercel Web Analytics, without cookies. The last section before the permissions explains how.",
         ],
       },
       {
@@ -242,6 +243,14 @@ export const en = {
         ],
       },
     ],
+    site: {
+      h: "This website",
+      p: [
+        "This website counts visits with Vercel Web Analytics, to know which pages are read. It does not use cookies and it does not follow you across other sites. Visitors are told apart only by a hash made from the request, and that hash is discarded after 24 hours.",
+        "For each page view it can store the address of the page, the referrer, the country and region, the operating system, the browser and the type of device. Only aggregated figures are used. Nothing of this reaches the extension, and the extension sends nothing to the website.",
+        "The site is hosted on Vercel, which receives your request when you open a page. The fonts are served by this site itself, and the demo palette runs in your browser and sends nothing. The links to GitHub lead to a service with its own privacy policy.",
+      ],
+    },
     permissions: {
       h: "Why each permission is needed",
       head: ["Permission", "Why it is needed"],
