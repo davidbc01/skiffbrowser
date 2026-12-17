@@ -14,7 +14,7 @@ export const es: Dict = {
       "Skiff es una extensión de código abierto para Chrome, Brave y Edge. Una paleta de comandos, un visor de JSON, un cliente de APIs y un inspector de peticiones para quien construye cosas.",
     privacyTitle: "Política de privacidad · Skiff",
     privacyDescription:
-      "Skiff no tiene servidor ni analíticas. Esta página explica qué guarda la extensión en tu ordenador y para qué pide cada permiso.",
+      "La extensión Skiff no tiene servidor ni analíticas. Esta página explica qué guarda en tu ordenador, para qué pide cada permiso y qué mide esta web.",
   },
   nav: {
     skip: "Saltar al contenido",
@@ -160,7 +160,7 @@ export const es: Dict = {
   },
   privacy: {
     title: "Qué hace con tus datos",
-    text: "No hay servidor ni analíticas, y la extensión no hace peticiones de red por sí sola. Tus espacios, stacks y peticiones guardadas se quedan en tu navegador. El cliente de APIs envía solo la petición que escribes, cuando pulsas Enviar, y sin cookies.",
+    text: "La extensión no tiene servidor ni analíticas, y no hace peticiones de red por sí sola. Tus espacios, stacks y peticiones guardadas se quedan en tu navegador. El cliente de APIs envía solo la petición que escribes, cuando pulsas Enviar, y sin cookies.",
     link: "Leer la política de privacidad",
   },
   roadmap: {
@@ -202,7 +202,8 @@ export const es: Dict = {
       {
         h: "En pocas palabras",
         p: [
-          "Skiff no recoge, envía ni vende tus datos personales. No tiene servidor, ni cuentas, ni anuncios, ni analíticas, y la extensión no hace peticiones de red por sí sola.",
+          "La extensión Skiff no recoge, envía ni vende tus datos personales. No tiene servidor, ni cuentas, ni anuncios, ni analíticas, y no hace peticiones de red por sí sola.",
+          "Esta web, que es independiente de la extensión, cuenta las visitas con Vercel Web Analytics, sin cookies. La última sección antes de los permisos explica cómo.",
         ],
       },
       {
@@ -244,6 +245,14 @@ export const es: Dict = {
         ],
       },
     ],
+    site: {
+      h: "Esta web",
+      p: [
+        "Esta web cuenta las visitas con Vercel Web Analytics, para saber qué páginas se leen. No usa cookies y no te sigue por otros sitios. A los visitantes solo se les distingue con un hash creado a partir de la petición, y ese hash se descarta a las 24 horas.",
+        "Por cada visita a una página puede guardar la dirección de la página, de dónde vienes, el país y la región, el sistema operativo, el navegador y el tipo de dispositivo. Solo se usan cifras agregadas. Nada de esto llega a la extensión, y la extensión no envía nada a la web.",
+        "La web está alojada en Vercel, que recibe tu petición cuando abres una página. Las fuentes las sirve la propia web, y la paleta de demostración se ejecuta en tu navegador y no envía nada. Los enlaces a GitHub llevan a un servicio con su propia política de privacidad.",
+      ],
+    },
     permissions: {
       h: "Para qué sirve cada permiso",
       head: ["Permiso", "Para qué se necesita"],

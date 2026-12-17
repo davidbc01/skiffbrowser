@@ -3,6 +3,7 @@ import "@fontsource-variable/bricolage-grotesque/wdth.css";
 import "@fontsource-variable/instrument-sans/index.css";
 import "@fontsource-variable/jetbrains-mono/index.css";
 import "../styles/global.css";
+import Analytics from "@vercel/analytics/astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import type { Dict } from "../i18n/en";
@@ -19,6 +20,9 @@ interface Props {
 
 const { t, title, description, alternate, current } = Astro.props;
 const other = t.lang === "en" ? "es" : "en";
+// Absolute addresses, built from the "site" setting of astro.config.mjs
+const address = (path: string) => new URL(path, Astro.site).href;
+const english = t.lang === "en" ? current : alternate;
 ---
 
 <!doctype html>
@@ -33,10 +37,13 @@ const other = t.lang === "en" ? "es" : "en";
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={address(current)} />
     <meta property="og:locale" content={t.lang === "en" ? "en_US" : "es_ES"} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" hreflang={t.lang} href={current} />
-    <link rel="alternate" hreflang={other} href={alternate} />
+    <link rel="canonical" href={address(current)} />
+    <link rel="alternate" hreflang={t.lang} href={address(current)} />
+    <link rel="alternate" hreflang={other} href={address(alternate)} />
+    <link rel="alternate" hreflang="x-default" href={address(english)} />
   </head>
   <body>
     <a class="skip" href="#content">{t.nav.skip}</a>
@@ -45,5 +52,6 @@ const other = t.lang === "en" ? "es" : "en";
       <slot />
     </main>
     <Footer t={t} />
+    <Analytics />
   </body>
 </html>
