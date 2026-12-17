@@ -979,5 +979,31 @@
   },
   "insBodyCopied": {
     "message": "Cuerpo copiado"
+  },
+  "insBadgeOutdated": {
+    "message": "Desactualizado"
+  },
+  "insOutdated": {
+    "message": "El ayudante es la versión $VERSION$ y esta versión de Skiff necesita la $MINIMUM$ o una posterior. Ejecuta el comando de abajo para recompilarlo y pulsa Comprobar de nuevo.",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      },
+      "minimum": {
+        "content": "$2"
+      }
+    }
+  },
+  "insReplay": {
+    "message": "Repetir petición"
+  },
+  "insReplayed": {
+    "message": "Petición repetida. La nueva aparece arriba del todo de la lista."
+  },
+  "insReplayNo": {
+    "message": "Esta petición no se puede repetir: su cuerpo es binario o está cortado, o pide cambiar de protocolo."
+  },
+  "insReplayStopped": {
+    "message": "Inicia el proxy para repetir peticiones."
   }
 }

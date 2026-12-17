@@ -979,5 +979,31 @@
   },
   "insBodyCopied": {
     "message": "Body copied"
+  },
+  "insBadgeOutdated": {
+    "message": "Out of date"
+  },
+  "insOutdated": {
+    "message": "The helper is version $VERSION$ and this version of Skiff needs $MINIMUM$ or newer. Run the command below to rebuild it, then press Check again.",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      },
+      "minimum": {
+        "content": "$2"
+      }
+    }
+  },
+  "insReplay": {
+    "message": "Send again"
+  },
+  "insReplayed": {
+    "message": "Request sent again. The new one is at the top of the list."
+  },
+  "insReplayNo": {
+    "message": "This request cannot be sent again: its body is binary or was cut, or it asks to change protocol."
+  },
+  "insReplayStopped": {
+    "message": "Start the proxy to send requests again."
   }
 }

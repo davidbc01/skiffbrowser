@@ -734,3 +734,9 @@
     grid-template-rows: minmax(0, 1fr) minmax(0, 1.4fr);
   }
 }
+
+/* A button that cannot be used right now looks like it */
+.btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}

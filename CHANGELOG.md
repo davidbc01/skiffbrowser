@@ -2,6 +2,20 @@
 
 All notable changes to Skiff Browser are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.15.0]
+
+### Added
+- "Send again" button in the detail of a request of the inspector. The helper sends the request through the proxy, so it shows up in the list as a new request with its own answer. It is not available when the proxy is stopped, when the body is binary or was cut, or when the request asks to change protocol (WebSockets).
+- `replay` message in the helper (now version 0.3.0). It refuses requests that are not well formed and only reaches the server of the proxy.
+- The Inspector tab checks the version of the helper. If it is older than the one this version of Skiff needs, it says so, shows the command to rebuild it and does not let you start the proxy.
+
+### Changed
+- Buttons that cannot be used right now look dimmed.
+- After updating, run the helper install command again so the helper is rebuilt.
+
+### Fixed
+- The sources of the helper end with a final newline, so the format check of the `Helper` workflow passes on Linux.
+
 ## [0.14.0]
 
 ### Added
