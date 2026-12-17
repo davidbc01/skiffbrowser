@@ -80,9 +80,11 @@ Casi todo lo que hace, un navegador ya lo puede hacer en algún menú. Skiff lo 
 
 ## Instalación
 
-Skiff todavía no está en la Chrome Web Store, así que se carga desde el código.
+Skiff todavía no está en la Chrome Web Store, así que se instala a mano. Hay dos formas.
 
-Requisitos: Node.js 20 o superior y un navegador basado en Chromium (versión 114 o superior).
+**Opción 1: descargar la release (sin Node.js).** Descarga el archivo ZIP de la [última release](https://github.com/davidbc01/skiffbrowser/releases/latest) y descomprímelo. Necesitas un navegador basado en Chromium (versión 114 o superior).
+
+**Opción 2: compilarlo desde el código.** Necesitas Node.js 20 o superior y un navegador basado en Chromium (versión 114 o superior).
 
 ```bash
 git clone https://github.com/davidbc01/skiffbrowser.git
@@ -95,14 +97,14 @@ Después, en tu navegador:
 
 1. Abre `chrome://extensions` (o `brave://extensions`, `edge://extensions`).
 2. Activa el **Modo de desarrollador**.
-3. Pulsa **Cargar descomprimida** y elige la carpeta `dist`.
+3. Pulsa **Cargar descomprimida** y elige la carpeta descomprimida (opción 1) o la carpeta `dist` (opción 2).
 4. Pulsa el icono de Skiff, o usa `Ctrl+Shift+K`.
 
 Si el atajo no hace nada, puede que otra extensión lo esté usando. Puedes cambiarlo en `chrome://extensions/shortcuts`.
 
 ### El ayudante (opcional, Windows)
 
-Necesitas [Rust](https://rustup.rs). Abre la pestaña Inspector de Skiff (el comando "Abrir inspector de peticiones" de la paleta): te enseña el comando exacto para tu instalación. Compila el ayudante y lo registra en Brave, Chrome y Edge solo para tu extensión. Después de actualizar Skiff, ejecuta el comando otra vez para recompilar el ayudante: la pestaña Inspector te avisa cuando el ayudante es anterior al que Skiff necesita. Más detalles en [helper/README.md](helper/README.md).
+El ayudante se compila desde la carpeta `helper` del repositorio, así que si has instalado Skiff con el ZIP de la release, para él necesitas además una copia del repositorio (`git clone`) y ejecutar el comando desde su carpeta. Necesitas [Rust](https://rustup.rs). Abre la pestaña Inspector de Skiff (el comando "Abrir inspector de peticiones" de la paleta): te enseña el comando exacto para tu instalación. Compila el ayudante y lo registra en Brave, Chrome y Edge solo para tu extensión. Después de actualizar Skiff, ejecuta el comando otra vez para recompilar el ayudante: la pestaña Inspector te avisa cuando el ayudante es anterior al que Skiff necesita. Más detalles en [helper/README.md](helper/README.md).
 
 ## Permisos y privacidad
 
