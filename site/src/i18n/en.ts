@@ -30,7 +30,7 @@ export const en = {
     lead: "Skiff lives in your browser's side panel. Press `Ctrl+Shift+K`, type what you need and press `Enter`.",
     more: "It works in Chrome, Brave, Edge and any other Chromium browser. Open source.",
     primary: "View on GitHub",
-    secondary: "Install from source",
+    secondary: "How to install it",
     facts: ["MIT license", "Manifest V3", "Chromium 114 or newer"],
     store: "Not in the Chrome Web Store yet.",
   },
@@ -139,9 +139,12 @@ export const en = {
     alts: ["Skiff command palette", "Skiff stacks", "Skiff spaces"],
   },
   install: {
-    title: "Install it from source",
+    title: "How to install it",
     intro:
-      "Skiff is not in the Chrome Web Store yet, so you load it from source. You need Node.js 20 or newer and Chromium 114 or newer.",
+      "Skiff is not in the Chrome Web Store yet, so you install it by hand. Download the ZIP of the latest release and unzip it. You need a Chromium browser, version 114 or newer.",
+    download: "Download the ZIP",
+    sourceTitle: "Or build it from source",
+    sourceIntro: "You need Node.js 20 or newer.",
     codeLabel: "Commands to build Skiff",
     copy: "Copy",
     copied: "Copied",
@@ -149,13 +152,13 @@ export const en = {
     steps: [
       "Open `chrome://extensions` (or `brave://extensions`, `edge://extensions`).",
       "Turn on **Developer mode**.",
-      "Click **Load unpacked** and choose the `dist` folder.",
+      "Click **Load unpacked** and choose the unzipped folder, or the `dist` folder if you built it.",
       "Click the Skiff icon, or press `Ctrl+Shift+K`.",
     ],
     shortcut: "If the shortcut does nothing, another extension may be using it. Change it in `chrome://extensions/shortcuts`.",
     helperTitle: "The helper is optional",
     helperText:
-      "Only the request inspector needs it, and for now it is tested on Windows only. You need [Rust](https://rustup.rs), and the Inspector tab shows the exact install command. More in the [helper README](https://github.com/davidbc01/skiffbrowser/blob/master/helper/README.md).",
+      "Only the request inspector needs it, and for now it is tested on Windows only. It is built from the repository, so you also need to clone it and have [Rust](https://rustup.rs). The Inspector tab shows the exact install command. More in the [helper README](https://github.com/davidbc01/skiffbrowser/blob/master/helper/README.md).",
   },
   privacy: {
     title: "What it does with your data",

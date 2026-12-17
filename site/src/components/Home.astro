@@ -204,7 +204,15 @@ const mocks: Record<string, string> = {
   <div class="wrap grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
     <div>
       <h2 class={`${h2} text-white`}>{t.install.title}</h2>
-      <p class="mb-4.5">{t.install.intro}</p>
+      <p class="mb-5">{t.install.intro}</p>
+      <a
+        class="mb-9 inline-flex items-center rounded-xl border-2 border-white bg-white px-5 py-3 font-semibold text-[#07101d] no-underline hover:border-[#9cc0ff] hover:bg-[#9cc0ff] hover:text-[#07101d] motion-safe:transition motion-safe:duration-150"
+        href={`${repo}/releases/latest`}
+        target="_blank"
+        rel="noopener">{t.install.download}<span class="sr-only"> ({newTab})</span></a
+      >
+      <h3 class="mb-2 font-display text-[1.15rem] font-semibold text-white">{t.install.sourceTitle}</h3>
+      <p class="mb-4.5">{t.install.sourceIntro}</p>
       <div class="rounded-xl border border-[#27437a] bg-deep-2" data-code>
         <button
           class="mr-2.5 mt-2.5 ml-auto block cursor-pointer rounded-lg border border-[#3a5a96] bg-[#16346a] px-3 py-1 text-[0.82rem] font-semibold text-white hover:bg-[#1e4486]"

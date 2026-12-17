@@ -32,7 +32,7 @@ export const es: Dict = {
     lead: "Skiff vive en el panel lateral de tu navegador. Pulsa `Ctrl+Shift+K`, escribe lo que necesitas y pulsa `Enter`.",
     more: "Funciona en Chrome, Brave, Edge y cualquier otro navegador basado en Chromium. Código abierto.",
     primary: "Ver en GitHub",
-    secondary: "Instalar desde el código",
+    secondary: "Cómo instalarlo",
     facts: ["Licencia MIT", "Manifest V3", "Chromium 114 o superior"],
     store: "Todavía no está en la Chrome Web Store.",
   },
@@ -141,9 +141,12 @@ export const es: Dict = {
     alts: ["Paleta de comandos de Skiff", "Stacks de Skiff", "Espacios de Skiff"],
   },
   install: {
-    title: "Instálalo desde el código",
+    title: "Cómo instalarlo",
     intro:
-      "Skiff todavía no está en la Chrome Web Store, así que se carga desde el código. Necesitas Node.js 20 o superior y Chromium 114 o superior.",
+      "Skiff todavía no está en la Chrome Web Store, así que se instala a mano. Descarga el ZIP de la última release y descomprímelo. Necesitas un navegador basado en Chromium, versión 114 o superior.",
+    download: "Descargar el ZIP",
+    sourceTitle: "O compílalo desde el código",
+    sourceIntro: "Necesitas Node.js 20 o superior.",
     codeLabel: "Comandos para compilar Skiff",
     copy: "Copiar",
     copied: "Copiado",
@@ -151,13 +154,13 @@ export const es: Dict = {
     steps: [
       "Abre `chrome://extensions` (o `brave://extensions`, `edge://extensions`).",
       "Activa el **Modo desarrollador**.",
-      "Pulsa **Cargar descomprimida** y elige la carpeta `dist`.",
+      "Pulsa **Cargar descomprimida** y elige la carpeta descomprimida, o la carpeta `dist` si lo has compilado.",
       "Pulsa el icono de Skiff, o pulsa `Ctrl+Shift+K`.",
     ],
     shortcut: "Si el atajo no hace nada, puede que otra extensión lo use. Cámbialo en `chrome://extensions/shortcuts`.",
     helperTitle: "El programa auxiliar es opcional",
     helperText:
-      "Solo lo necesita el inspector de peticiones y, por ahora, solo está probado en Windows. Necesitas [Rust](https://rustup.rs), y la pestaña Inspector te enseña el comando exacto para instalarlo. Más en el [README del programa auxiliar](https://github.com/davidbc01/skiffbrowser/blob/master/helper/README.md).",
+      "Solo lo necesita el inspector de peticiones y, por ahora, solo está probado en Windows. Se compila desde el repositorio, así que necesitas clonarlo y tener [Rust](https://rustup.rs). La pestaña Inspector te enseña el comando exacto para instalarlo. Más en el [README del programa auxiliar](https://github.com/davidbc01/skiffbrowser/blob/master/helper/README.md).",
   },
   privacy: {
     title: "Qué hace con tus datos",

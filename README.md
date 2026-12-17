@@ -80,9 +80,11 @@ Most of what it does, a browser can already do somewhere in its menus. Skiff put
 
 ## Install
 
-Skiff is not in the Chrome Web Store yet, so you load it from source.
+Skiff is not in the Chrome Web Store yet, so you install it by hand. There are two ways.
 
-Requirements: Node.js 20 or newer and a Chromium-based browser (version 114 or newer).
+**Option 1: download the release (no Node.js needed).** Download the ZIP file from the [latest release](https://github.com/davidbc01/skiffbrowser/releases/latest) and unzip it. You need a Chromium-based browser (version 114 or newer).
+
+**Option 2: build it from source.** You need Node.js 20 or newer and a Chromium-based browser (version 114 or newer).
 
 ```bash
 git clone https://github.com/davidbc01/skiffbrowser.git
@@ -95,14 +97,14 @@ Then, in your browser:
 
 1. Open `chrome://extensions` (or `brave://extensions`, `edge://extensions`).
 2. Turn on **Developer mode**.
-3. Click **Load unpacked** and choose the `dist` folder.
+3. Click **Load unpacked** and choose the unzipped folder (option 1) or the `dist` folder (option 2).
 4. Click the Skiff icon, or press `Ctrl+Shift+K`.
 
 If the shortcut does nothing, another extension may be using it. You can change it in `chrome://extensions/shortcuts`.
 
 ### The helper (optional, Windows)
 
-You need [Rust](https://rustup.rs). Open the Inspector tab of Skiff (the "Open request inspector" command in the palette): it shows the exact command for your installation. It builds the helper and registers it in Brave, Chrome and Edge for your extension only. After updating Skiff, run the command again so the helper is rebuilt: the Inspector tab tells you when the helper is older than the one Skiff needs. More details in [helper/README.md](helper/README.md).
+The helper is built from the `helper` folder of the repository, so if you installed Skiff from the release ZIP you also need a copy of the repository (`git clone`) for it, and you run the command from its folder. You need [Rust](https://rustup.rs). Open the Inspector tab of Skiff (the "Open request inspector" command in the palette): it shows the exact command for your installation. It builds the helper and registers it in Brave, Chrome and Edge for your extension only. After updating Skiff, run the command again so the helper is rebuilt: the Inspector tab tells you when the helper is older than the one Skiff needs. More details in [helper/README.md](helper/README.md).
 
 ## Permissions and privacy
 

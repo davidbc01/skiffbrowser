@@ -12,6 +12,7 @@ All notable changes to Skiff Browser are listed here. The format follows [Keep a
 
 - The saved requests are listed by name.
 - The Inspector selects the new request after "Send again".
+
 ## [0.16.0]
 
 ### Added
