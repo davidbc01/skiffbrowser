@@ -1005,5 +1005,113 @@
   },
   "insReplayStopped": {
     "message": "Inicia el proxy para repetir peticiones."
+  },
+  "apiCopyCurl": {
+    "message": "Copiar cURL"
+  },
+  "apiCurlCopied": {
+    "message": "Comando cURL copiado"
+  },
+  "apiSavedTitle": {
+    "message": "Peticiones guardadas ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiSaveName": {
+    "message": "Nombre de esta petición"
+  },
+  "apiSave": {
+    "message": "Guardar"
+  },
+  "apiSavedOk": {
+    "message": "Guardada como «$NAME$»",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiSavedEmpty": {
+    "message": "Todavía no hay nada guardado. Escribe una petición, ponle un nombre y pulsa Guardar."
+  },
+  "apiSavedLoad": {
+    "message": "Cargar $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiSavedDelete": {
+    "message": "Borrar $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiSavedDeleted": {
+    "message": "Petición borrada"
+  },
+  "apiErrSaveName": {
+    "message": "Ponle un nombre a la petición para guardarla."
+  },
+  "apiErrSaveFull": {
+    "message": "Puedes guardar hasta $COUNT$ peticiones. Borra alguna antes.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiVarsTitle": {
+    "message": "Variables ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiVarsHelp": {
+    "message": "Escribe {{nombre}} en la dirección, en los valores de las cabeceras o en el cuerpo y se sustituye al enviar la petición o al copiarla como cURL. Se guardan en este navegador sin cifrar, así que no guardes aquí secretos de cuentas reales."
+  },
+  "apiAddVar": {
+    "message": "Añadir variable"
+  },
+  "apiVarName": {
+    "message": "nombre"
+  },
+  "apiVarValue": {
+    "message": "valor"
+  },
+  "apiRemoveVar": {
+    "message": "Quitar variable"
+  },
+  "apiErrVarName": {
+    "message": "El nombre de variable «$NAME$» no es válido. Usa letras, números, _, - o . y empieza por una letra o _.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiErrVarDuplicate": {
+    "message": "La variable «$NAME$» está definida dos veces.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiErrVarMissing": {
+    "message": "Sin definir: $NAMES$. Añádelas en Variables.",
+    "placeholders": {
+      "names": {
+        "content": "$1"
+      }
+    }
   }
 }

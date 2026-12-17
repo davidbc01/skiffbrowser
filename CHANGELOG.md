@@ -2,6 +2,16 @@
 
 All notable changes to Skiff Browser are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.16.0]
+
+### Added
+- "Copy cURL" button in the API client. It copies the request as a curl command (bash quotes), with the variables already filled in.
+- Saved requests in the API client. Give a request a name, press Save and load it later from the list. Saving with a name that already exists replaces that request, and up to 100 can be kept.
+- Variables in the API client. Write `{{name}}` in the address, in the values of the headers or in the body, and it is replaced with the value you set in Variables when you send the request or copy it as cURL. A variable with no value stops the request and says which one it is.
+
+### Changed
+- Saved requests and variables are kept in the browser storage, without encryption. The responses are still never saved.
+
 ## [0.15.0]
 
 ### Added

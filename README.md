@@ -42,7 +42,10 @@ Most of what it does, a browser can already do somewhere in its menus. Skiff put
 - **Your own commands.** Add the links you open every day and the texts you paste all the time.
 - **UTM link builder.** Add `utm_source`, `utm_medium`, `utm_campaign` and, if you want, `utm_term` and `utm_content` to any link. It starts with the address of your current tab, shows the result as you type and remembers your last source, medium and campaign.
 - **JSON viewer.** A page in its own tab, opened from the palette. Paste, drop or open a JSON file and explore it as a collapsible tree, with a different color for each type of value. Search keys and values, copy the path (like `$.users[0].name`) or the value of any node, and format or minify the text. If the JSON is invalid it tells you the line and the column. Big documents are drawn little by little, so the page stays fast.
-- **API client.** The second tab of the same page, opened from the palette. Pick a method, type the address, add headers and a body, and press Send (or `Ctrl+Enter`). You see the status, the time, the size, the response headers and the body, formatted if it is JSON, and you can send the response to the JSON viewer. Requests go out without cookies and nothing is saved.
+- **API client.** The second tab of the same page, opened from the palette. Pick a method, type the address, add headers and a body, and press Send (or `Ctrl+Enter`). You see the status, the time, the size, the response headers and the body, formatted if it is JSON, and you can send the response to the JSON viewer. Requests go out without cookies, and responses are never saved. You can also:
+  - Copy the request as a cURL command.
+  - Save a request with a name and load it later.
+  - Use variables like `{{baseUrl}}` or `{{token}}` in the address, in the values of the headers and in the body, so you can change server or token in one place.
 - **Request inspector (needs the helper).** The third tab of the same page. The helper is a small program written in Rust that runs on your computer and that Skiff talks to through native messaging. Start a reverse proxy in front of your local server (for example, port 8080 in front of `localhost:3000`), use your app through the proxy, and the tab lists every request: method, path, status, time, headers and bodies, with JSON indented. Filter the list, copy a request as cURL, send it again with one click, copy a response body or open it in the JSON viewer. The tab also tells you whether the helper is installed and up to date, and gives you the command to install it. Nothing else in Skiff needs the helper.
 - **Quick tools.**
   - Open localhost:3000 or localhost:5173, or GitHub.
@@ -93,14 +96,14 @@ You need [Rust](https://rustup.rs). Open the Inspector tab of Skiff (the "Open r
 
 ## Permissions and privacy
 
-Skiff asks for the minimum it needs, and each permission is tied to a feature. There is no server and no analytics, and the extension makes no network requests by itself. The API client sends only the request you write, when you press Send, and without cookies. Your spaces and their notes, your stacks, your own commands and your last UTM values are stored in your browser. The JSON you open in the viewer and the requests and responses of the API client and of the inspector are never saved or sent anywhere else: the inspector keeps them in the memory of its tab only. The helper runs on your computer, and only the Skiff extension with the id you installed it for can start it. Its proxy listens only on your own computer (127.0.0.1) and only forwards to addresses of your own computer.
+Skiff asks for the minimum it needs, and each permission is tied to a feature. There is no server and no analytics, and the extension makes no network requests by itself. The API client sends only the request you write, when you press Send, and without cookies. Your spaces and their notes, your stacks, your own commands, your last UTM values and the requests and variables you choose to save in the API client are stored in your browser, without encryption. The responses of the API client, the JSON you open in the viewer and the requests and responses of the inspector are never saved or sent anywhere else: the inspector keeps them in the memory of its tab only. The helper runs on your computer, and only the Skiff extension with the id you installed it for can start it. Its proxy listens only on your own computer (127.0.0.1) and only forwards to addresses of your own computer.
 
 | Permission | Why it is needed |
 | --- | --- |
 | `sidePanel` | Shows the palette in the browser side panel. |
 | `tabs` | Opens, duplicates, closes and reads the tabs used by commands, spaces and the UTM builder. |
 | `tabGroups` | Opens a space as a named tab group. |
-| `storage` | Saves your spaces, stacks, own commands and last UTM values in your browser. |
+| `storage` | Saves your spaces, stacks, own commands, saved requests, variables and last UTM values in your browser. |
 | `clipboardRead`, `clipboardWrite` | Copy URLs, links and generated values, transform the text of the clipboard, and start the JSON viewer with the JSON you have copied. |
 | `browsingData` | Clears the cookies and storage of the current site. Only runs when you pick that command. |
 | `nativeMessaging` | Talks to the Skiff helper, a program you install yourself. Nothing happens until you install it and start the proxy from the Inspector tab. |
@@ -118,10 +121,13 @@ The checks on Security Headers, SSL Labs and the other services open their page 
 - The JSON viewer reads numbers like the browser does, so integers bigger than 2^53 can lose precision in the tree. The text on the left is never changed unless you press Format or Minify.
 - The API client asks for permission for one host at a time, and the permission covers every port of that host (allowing `localhost` covers `localhost:3000` and `localhost:5173`). A request with no answer after 30 seconds is cancelled.
 - The API client sends no cookies, and the browser decides some headers itself (like `Cookie`, `Host` or `Origin`), so those cannot be set. Responses are read as UTF-8 text, binary files are not shown, and only the first 500,000 characters of a body are drawn.
+- Variables are written as `{{name}}`, with letters, numbers, `_`, `-` or `.`, starting with a letter or `_`. They are replaced in the address, in the values of the headers and in the body, when you send the request or copy it as cURL. A `{{name}}` with no value stops the request, so a typo never reaches the server. A saved request keeps the `{{name}}`, not its value. Saving with a name that already exists replaces that request, and you can keep up to 100.
+- Saved requests and variables are stored in your browser without encryption. Do not keep secrets of real accounts there: use test tokens.
+- Copy as cURL uses bash quotes: in PowerShell, write `curl.exe` and it works the same.
 - Call only APIs that you own or that you have permission to use.
 - The inspector reads plain http only (not https) and only servers on your own computer. Open `http://localhost:<proxy port>` in your browser instead of your server's address. The proxy asks your server for uncompressed answers and changes the `Host` header to the server's. The list keeps the last 500 requests and shows the first 100 KB of each body; binary and compressed bodies are not shown. WebSockets and hot reload (like Vite's) go through the proxy, but their messages are not logged. The proxy runs while the Inspector tab is open, and starting it clears the list.
 - "Send again" sends the request through the proxy, so the new one shows up in the list with its own answer. It needs the proxy to be running, and it is not available for requests with a binary or cut body, or for WebSockets. The server receives the request again, so think twice before repeating one that changes data.
-- Use the inspector only with servers that you own or that you have permission to test. Copy as cURL uses bash quotes: in PowerShell, write `curl.exe` and it works the same.
+- Use the inspector only with servers that you own or that you have permission to test.
 - The helper is only tested on Windows for now. The installer is a PowerShell script, and it registers the helper for the current user, so it does not need administrator rights.
 
 ## Development
@@ -134,7 +140,7 @@ npm run icons       # regenerates the PNG icons from scripts/generate-icons.mjs
 
 The source is TypeScript bundled with esbuild. Texts live in `extension/_locales/{en,es}/messages.json`, and the two files must have the same keys. The CI workflow runs the typecheck and the build on every push and pull request.
 
-The stacks are plain data in `src/catalog.ts`, the local tools live in `src/devtools.ts` and the UTM builder in `src/utm.ts`. The page with the JSON viewer, the API client and the inspector is `extension/workbench.html`, with its code in `src/workbench.ts` (the page and the viewer), `src/apiclient.ts` (the client) and `src/inspector.ts` (the inspector). The logic that does not touch the page lives in `src/json.ts`, `src/api.ts`, `src/helper.ts` (talking to the helper) and `src/inspect.ts` (the log of requests). Adding a link or a snippet to a stack is a one-line change.
+The stacks are plain data in `src/catalog.ts`, the local tools live in `src/devtools.ts` and the UTM builder in `src/utm.ts`. The page with the JSON viewer, the API client and the inspector is `extension/workbench.html`, with its code in `src/workbench.ts` (the page and the viewer), `src/apiclient.ts` (the client) and `src/inspector.ts` (the inspector). The logic that does not touch the page lives in `src/json.ts`, `src/api.ts`, `src/saved.ts` (saved requests, variables and cURL), `src/helper.ts` (talking to the helper) and `src/inspect.ts` (the log of requests). Adding a link or a snippet to a stack is a one-line change.
 
 The helper is a separate Rust project in `helper/`, with its own checks:
 
