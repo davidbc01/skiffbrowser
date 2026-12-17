@@ -1,0 +1,9 @@
+---
+import Base from "../../layouts/Base.astro";
+import Policy from "../../components/Policy.astro";
+import { es } from "../../i18n/es";
+---
+
+<Base t={es} title={es.meta.privacyTitle} description={es.meta.privacyDescription} current={es.paths.privacy} alternate={es.paths.otherPrivacy}>
+  <Policy t={es} />
+</Base>

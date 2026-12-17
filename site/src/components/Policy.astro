@@ -1,0 +1,58 @@
+---
+import { rich } from "../i18n";
+import type { Dict } from "../i18n/en";
+
+interface Props {
+  t: Dict;
+}
+
+const { t } = Astro.props;
+const policy = t.policy;
+---
+
+<article class="policy wrap">
+  <a class="back" href={t.paths.home}>{policy.back}</a>
+  <h1>{policy.title}</h1>
+  <p class="updated">{policy.updated}</p>
+
+  {
+    policy.sections.map((section) => (
+      <section>
+        <h2>{section.h}</h2>
+        {section.p.map((text) => <p set:html={rich(text)} />)}
+        {"list" in section && section.list && (
+          <ul>{section.list.map((item) => <li>{item}</li>)}</ul>
+        )}
+        {"p2" in section && section.p2 && section.p2.map((text) => <p set:html={rich(text)} />)}
+      </section>
+    ))
+  }
+
+  <section>
+    <h2>{policy.permissions.h}</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            {policy.permissions.head.map((cell) => <th scope="col">{cell}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            policy.permissions.rows.map(([name, why]) => (
+              <tr>
+                <th scope="row"><code>{name}</code></th>
+                <td>{why}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>{policy.last.h}</h2>
+    {policy.last.p.map((text) => <p set:html={rich(text)} />)}
+  </section>
+</article>
