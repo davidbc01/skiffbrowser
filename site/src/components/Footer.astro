@@ -8,17 +8,20 @@ interface Props {
 
 const { t } = Astro.props;
 const f = t.footer;
+const newTab = t.lang === "en" ? "opens in a new tab" : "se abre en una pestaña nueva";
+const repo = "https://github.com/davidbc01/skiffbrowser";
+const link = "text-ink";
 ---
 
-<footer class="site-footer">
-  <div class="wrap site-footer-inner">
-    <p class="footer-license">{f.license}</p>
-    <nav class="footer-links" aria-label="Skiff">
-      <a href="https://github.com/davidbc01/skiffbrowser">{f.links.github}</a>
-      <a href="https://github.com/davidbc01/skiffbrowser/issues">{f.links.issues}</a>
-      <a href="https://github.com/davidbc01/skiffbrowser/blob/master/CHANGELOG.md">{f.links.changelog}</a>
-      <a href={t.paths.privacy}>{f.links.privacy}</a>
+<footer class="border-t border-line">
+  <div class="wrap grid gap-3.5 pb-11 pt-9">
+    <p class="text-muted">{f.license}</p>
+    <nav class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Skiff">
+      <a class={link} href={repo} target="_blank" rel="noopener">{f.links.github}<span class="sr-only"> ({newTab})</span></a>
+      <a class={link} href={`${repo}/issues`} target="_blank" rel="noopener">{f.links.issues}<span class="sr-only"> ({newTab})</span></a>
+      <a class={link} href={`${repo}/blob/master/CHANGELOG.md`} target="_blank" rel="noopener">{f.links.changelog}<span class="sr-only"> ({newTab})</span></a>
+      <a class={link} href={t.paths.privacy}>{f.links.privacy}</a>
     </nav>
-    <p class="footer-credit" set:html={rich(f.credit)} />
+    <p class="text-[0.95rem]" set:html={rich(f.credit)} />
   </div>
 </footer>

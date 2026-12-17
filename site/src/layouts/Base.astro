@@ -16,9 +16,11 @@ interface Props {
   alternate: string;
   // This page, to mark the language of the links
   current: string;
+  // Only the English pages that are the entrance of the site ask for the language of the browser
+  detect?: boolean;
 }
 
-const { t, title, description, alternate, current } = Astro.props;
+const { t, title, description, alternate, current, detect = false } = Astro.props;
 const other = t.lang === "en" ? "es" : "en";
 // Absolute addresses, built from the "site" setting of astro.config.mjs
 const address = (path: string) => new URL(path, Astro.site).href;
@@ -32,8 +34,25 @@ const english = t.lang === "en" ? current : alternate;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#f5f8fd" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#eaf0f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1422" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      // The theme is set before the page is painted: the choice of the button, or else the system.
+      (function () {
+        var theme = null;
+        try {
+          var saved = localStorage.getItem("skiff-theme");
+          if (saved === "light" || saved === "dark") theme = saved;
+        } catch (error) {}
+        if (!theme) theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = theme;
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+          meta.removeAttribute("media");
+          meta.setAttribute("content", theme === "dark" ? "#0b1422" : "#eaf0f4");
+        });
+      })();
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -44,14 +63,133 @@ const english = t.lang === "en" ? current : alternate;
     <link rel="alternate" hreflang={t.lang} href={address(current)} />
     <link rel="alternate" hreflang={other} href={address(alternate)} />
     <link rel="alternate" hreflang="x-default" href={address(english)} />
+    {
+      detect && (
+        <script is:inline define:vars={{ alternate }}>
+          // First visit to the English entrance: go to Spanish if that is the first of the languages of the browser
+          // that the site speaks. A language chosen with the button wins, and the Spanish pages never redirect.
+          (function () {
+            try {
+              var saved = localStorage.getItem("skiff-lang");
+              var target = saved === "es" || saved === "en" ? saved : null;
+              if (!target) {
+                var wanted = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+                for (var i = 0; i < wanted.length && !target; i++) {
+                  var code = String(wanted[i] || "").toLowerCase();
+                  if (code.indexOf("es") === 0) target = "es";
+                  else if (code.indexOf("en") === 0) target = "en";
+                }
+              }
+              if (target === "es") location.replace(alternate + location.search + location.hash);
+            } catch (error) {}
+          })();
+        </script>
+      )
+    }
   </head>
   <body>
-    <a class="skip" href="#content">{t.nav.skip}</a>
+    <a
+      class="absolute -top-20 left-4 z-10 rounded-lg bg-ink px-4 py-2.5 text-bg no-underline focus:top-3 focus:text-bg"
+      href="#content">{t.nav.skip}</a
+    >
     <Header t={t} alternate={alternate} />
-    <main id="content">
+    <main id="content" tabindex="-1" class="outline-none">
       <slot />
     </main>
     <Footer t={t} />
     <Analytics />
+
+    <script>
+      // The theme button. Until it is pressed, the site follows the system.
+      const colors = { light: "#eaf0f4", dark: "#0b1422" };
+      const themeButton = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+
+      function paint(theme: "light" | "dark"): void {
+        document.documentElement.dataset.theme = theme;
+        document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+          meta.removeAttribute("media");
+          meta.setAttribute("content", colors[theme]);
+        });
+        themeButton?.setAttribute("aria-pressed", String(theme === "dark"));
+      }
+
+      function saved(): string | null {
+        try {
+          return localStorage.getItem("skiff-theme");
+        } catch {
+          return null;
+        }
+      }
+
+      if (themeButton) {
+        themeButton.hidden = false;
+        paint(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+        themeButton.addEventListener("click", () => {
+          const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          paint(next);
+          try {
+            localStorage.setItem("skiff-theme", next);
+          } catch {
+            // Without storage the button still works, it only forgets
+          }
+        });
+        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
+          if (!saved()) paint(event.matches ? "dark" : "light");
+        });
+      }
+
+      // The language button remembers the choice, so the entrance does not decide again
+      document.querySelectorAll<HTMLAnchorElement>("[data-lang-switch]").forEach((link) => {
+        link.addEventListener("click", () => {
+          try {
+            localStorage.setItem("skiff-lang", link.dataset.langSwitch ?? "");
+          } catch {
+            // Without storage the button still works, it only forgets
+          }
+        });
+      });
+
+      // Links to a part of this page scroll there without leaving "#install" in the address bar
+      function scrollTo(id: string, smooth: boolean): boolean {
+        const target = id ? document.getElementById(decodeURIComponent(id)) : null;
+        if (!target) return false;
+        const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        target.scrollIntoView({ behavior: smooth && !calm ? "smooth" : "auto", block: "start" });
+        if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+        return true;
+      }
+
+      function clean(): void {
+        history.replaceState(history.state, "", location.pathname + location.search);
+      }
+
+      document.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const link = (event.target as Element).closest<HTMLAnchorElement>("a[href]");
+        if (!link || link.target === "_blank") return;
+        const url = new URL(link.href, location.href);
+        if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) return;
+        if (scrollTo(url.hash.slice(1), true)) {
+          event.preventDefault();
+          clean();
+        }
+      });
+
+      // A link that arrives with "#install" scrolls there and then drops it from the address
+      if (location.hash) {
+        const id = location.hash.slice(1);
+        const arrive = () => {
+          if (scrollTo(id, false)) clean();
+        };
+        if (document.readyState === "complete") arrive();
+        else window.addEventListener("load", arrive);
+      }
+
+      // The same, when the hash of the address is changed by hand on the page that is already open
+      window.addEventListener("hashchange", () => {
+        if (location.hash && scrollTo(location.hash.slice(1), true)) clean();
+      });
+    </script>
   </body>
 </html>
