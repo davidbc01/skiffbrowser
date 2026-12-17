@@ -20,13 +20,18 @@ import { t } from "./i18n";
 import { icon, type IconName } from "./icons";
 import { formatSize } from "./json";
 import {
+  buildApiExport,
   cleanVariables,
   loadSaved,
   loadVariables,
   MAX_SAVED,
+  mergeRequests,
+  mergeVariables,
   newId,
+  parseApiExport,
   removeRequest,
   saveRequest,
+  sortByName,
   storeSaved,
   storeVariables,
   substitute,
@@ -285,7 +290,7 @@ export function initApi(options: Options): { focus: () => void } {
     savedTitle.textContent = t("apiSavedTitle", saved.length);
     savedEmpty.hidden = saved.length > 0;
     savedList.replaceChildren(
-      ...saved.map((request) => {
+      ...sortByName(saved).map((request) => {
         const li = document.createElement("li");
         const load = document.createElement("button");
         load.type = "button";
@@ -364,6 +369,69 @@ export function initApi(options: Options): { focus: () => void } {
       event.preventDefault();
       void saveCurrent();
     }
+  });
+
+  /* ---------- Export and import ---------- */
+
+  const importFile = $<HTMLInputElement>("#api-import-file");
+
+  function setVariableRows(rows: VariableRow[]): void {
+    varsBox.replaceChildren();
+    for (const row of rows) addVariableRow(row);
+    if (!varsBox.children.length) addVariableRow();
+    updateVarsTitle();
+  }
+
+  $<HTMLButtonElement>("#api-export").addEventListener("click", () => {
+    void (async () => {
+      await ready;
+      const variables = readVariableRows().filter((row) => row.name.trim());
+      if (saved.length === 0 && variables.length === 0) {
+        setStatus(t("apiExportEmpty"));
+        return;
+      }
+      const blob = new Blob([buildApiExport(saved, variables)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `skiff-api-${new Date().toISOString().slice(0, 10)}.json`;
+      link.click();
+      URL.revokeObjectURL(url);
+      setStatus(t("apiExported", saved.length, variables.length), "ok");
+    })();
+  });
+
+  $<HTMLButtonElement>("#api-import").addEventListener("click", () => importFile.click());
+
+  importFile.addEventListener("change", () => {
+    const file = importFile.files?.[0];
+    if (!file) return;
+
+    void (async () => {
+      try {
+        await ready;
+        const incoming = parseApiExport(await file.text());
+        if (!incoming) {
+          setStatus(t("apiErrImport"), "error");
+          return;
+        }
+        const merged = mergeRequests(saved, incoming.requests);
+        const rows = mergeVariables(readVariableRows(), incoming.variables);
+        saved = merged.list;
+        await Promise.all([storeSaved(saved), storeVariables(rows)]);
+        setVariableRows(rows);
+        renderSaved();
+        const text = t("apiImported", merged.added, merged.updated, incoming.variables.length);
+        setStatus(
+          merged.skipped > 0 ? `${text} ${t("apiImportSkipped", merged.skipped, MAX_SAVED)}` : text,
+          "ok",
+        );
+      } catch (error) {
+        setStatus(t("statusError", error instanceof Error ? error.message : String(error)), "error");
+      } finally {
+        importFile.value = "";
+      }
+    })();
   });
 
   // Saved requests and variables are read once, when the page opens

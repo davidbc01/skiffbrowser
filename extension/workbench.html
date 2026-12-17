@@ -113,6 +113,12 @@
                 </div>
                 <ul id="api-saved-list" class="api-saved-list"></ul>
                 <p id="api-saved-empty" class="api-note" data-i18n="apiSavedEmpty">Nothing saved yet.</p>
+                <div class="api-transfer">
+                  <button id="api-export" type="button" class="btn ghost" data-i18n="exportButton">Export</button>
+                  <button id="api-import" type="button" class="btn ghost" data-i18n="importButton">Import</button>
+                  <input id="api-import-file" type="file" accept=".json,application/json" hidden />
+                </div>
+                <p class="api-note" data-i18n="apiExportNote">The file includes the values of your variables.</p>
               </details>
 
               <details id="api-vars" class="api-fold">

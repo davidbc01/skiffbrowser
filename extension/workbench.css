@@ -845,3 +845,10 @@
   margin-top: 8px;
   margin-bottom: 8px;
 }
+
+.api-transfer {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  margin-bottom: 6px;
+}
