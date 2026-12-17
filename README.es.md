@@ -16,15 +16,24 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · Español
+  <a href="README.md">English</a> · Español · <a href="https://skiffbrowser.vercel.app/es/">Web</a>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/palette.png" width="250" alt="Paleta de comandos de Skiff" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/palette-dark-es.png" />
+    <img src="docs/screenshots/palette-light-es.png" width="250" alt="Paleta de comandos de Skiff" />
+  </picture>
   &nbsp;&nbsp;
-  <img src="docs/screenshots/stacks.png" width="250" alt="Stacks de Skiff" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/stacks-dark-es.png" />
+    <img src="docs/screenshots/stacks-light-es.png" width="250" alt="Stacks de Skiff" />
+  </picture>
   &nbsp;&nbsp;
-  <img src="docs/screenshots/spaces.png" width="250" alt="Espacios de Skiff" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/spaces-dark-es.png" />
+    <img src="docs/screenshots/spaces-light-es.png" width="250" alt="Espacios de Skiff" />
+  </picture>
 </p>
 
 ## ¿Qué es Skiff?

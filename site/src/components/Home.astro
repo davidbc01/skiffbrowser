@@ -174,14 +174,26 @@ const mocks: Record<string, string> = {
     >
       {
         shots.map((name, index) => (
-          <img
-            class="w-[min(250px,70vw)] shrink-0 snap-start rounded-[14px] border border-line bg-surface md:w-[250px] md:[&:nth-child(2)]:mt-10"
-            src={`/screenshots/${name}.png`}
-            alt={t.shots.alts[index]}
-            width="250"
-            loading="lazy"
-            decoding="async"
-          />
+          <div class="w-[min(250px,70vw)] shrink-0 snap-start md:w-[250px] md:[&:nth-child(2)]:mt-10">
+            <img
+              class="h-auto w-full rounded-[14px] border border-line bg-surface dark:hidden"
+              src={`/screenshots/${name}-light-${t.lang}.png`}
+              alt={t.shots.alts[index]}
+              width="417"
+              height="917"
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              class="hidden h-auto w-full rounded-[14px] border border-line bg-surface dark:block"
+              src={`/screenshots/${name}-dark-${t.lang}.png`}
+              alt={t.shots.alts[index]}
+              width="417"
+              height="917"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         ))
       }
     </div>
