@@ -1005,5 +1005,113 @@
   },
   "insReplayStopped": {
     "message": "Start the proxy to send requests again."
+  },
+  "apiCopyCurl": {
+    "message": "Copy cURL"
+  },
+  "apiCurlCopied": {
+    "message": "cURL command copied"
+  },
+  "apiSavedTitle": {
+    "message": "Saved requests ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiSaveName": {
+    "message": "Name for this request"
+  },
+  "apiSave": {
+    "message": "Save"
+  },
+  "apiSavedOk": {
+    "message": "Saved as \"$NAME$\"",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiSavedEmpty": {
+    "message": "Nothing saved yet. Write a request, give it a name and press Save."
+  },
+  "apiSavedLoad": {
+    "message": "Load $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiSavedDelete": {
+    "message": "Delete $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiSavedDeleted": {
+    "message": "Request deleted"
+  },
+  "apiErrSaveName": {
+    "message": "Give the request a name to save it."
+  },
+  "apiErrSaveFull": {
+    "message": "You can keep up to $COUNT$ requests. Delete one first.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiVarsTitle": {
+    "message": "Variables ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiVarsHelp": {
+    "message": "Write {{name}} in the address, in the values of the headers or in the body and it is replaced when you send the request or copy it as cURL. They are kept in this browser without encryption, so do not store secrets of real accounts here."
+  },
+  "apiAddVar": {
+    "message": "Add variable"
+  },
+  "apiVarName": {
+    "message": "name"
+  },
+  "apiVarValue": {
+    "message": "value"
+  },
+  "apiRemoveVar": {
+    "message": "Remove variable"
+  },
+  "apiErrVarName": {
+    "message": "The variable name \"$NAME$\" is not valid. Use letters, numbers, _, - or . and start with a letter or _.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiErrVarDuplicate": {
+    "message": "The variable \"$NAME$\" is defined twice.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "apiErrVarMissing": {
+    "message": "Not defined: $NAMES$. Add them in Variables.",
+    "placeholders": {
+      "names": {
+        "content": "$1"
+      }
+    }
   }
 }

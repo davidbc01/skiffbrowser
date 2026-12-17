@@ -98,12 +98,33 @@
         <div class="api-bar">
           <select id="api-method"></select>
           <input id="api-url" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="apiUrlPlaceholder" />
+          <button id="api-curl" type="button" class="btn ghost" data-i18n="apiCopyCurl">Copy cURL</button>
           <button id="api-send" type="button" class="btn primary"></button>
         </div>
 
         <main class="wb-main">
           <section class="wb-pane">
             <div class="wb-scroll api-request">
+              <details id="api-saved" class="api-fold">
+                <summary></summary>
+                <div class="api-save-row">
+                  <input id="api-save-name" type="text" autocomplete="off" data-i18n-placeholder="apiSaveName" />
+                  <button id="api-save" type="button" class="btn ghost" data-i18n="apiSave">Save</button>
+                </div>
+                <ul id="api-saved-list" class="api-saved-list"></ul>
+                <p id="api-saved-empty" class="api-note" data-i18n="apiSavedEmpty">Nothing saved yet.</p>
+              </details>
+
+              <details id="api-vars" class="api-fold">
+                <summary></summary>
+                <p class="api-note" data-i18n="apiVarsHelp">Use {{name}} in the address, the headers and the body.</p>
+                <div id="api-vars-box" class="api-headers"></div>
+                <button id="api-add-var" type="button" class="btn ghost">
+                  <span class="icon" data-icon="plus" data-size="16"></span>
+                  <span data-i18n="apiAddVar">Add variable</span>
+                </button>
+              </details>
+
               <h2 class="api-title" data-i18n="apiHeaders">Headers</h2>
               <div id="api-headers" class="api-headers"></div>
               <button id="api-add-header" type="button" class="btn ghost">

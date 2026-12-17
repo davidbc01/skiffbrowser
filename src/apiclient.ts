@@ -1,4 +1,5 @@
-// The API client: one request at a time, with its response. Nothing is saved.
+// The API client: one request at a time, with its response. The responses are never saved.
+// What the user chooses to keep (saved requests and variables) lives in saved.ts.
 
 import {
   cleanHeaders,
@@ -18,6 +19,21 @@ import {
 import { t } from "./i18n";
 import { icon, type IconName } from "./icons";
 import { formatSize } from "./json";
+import {
+  cleanVariables,
+  loadSaved,
+  loadVariables,
+  MAX_SAVED,
+  newId,
+  removeRequest,
+  saveRequest,
+  storeSaved,
+  storeVariables,
+  substitute,
+  toCurl,
+  type SavedRequest,
+  type VariableRow,
+} from "./saved";
 import { createStatus } from "./status";
 
 // A request that gets no answer after this many seconds is cancelled
@@ -81,13 +97,15 @@ export function initApi(options: Options): { focus: () => void } {
     return input;
   }
 
-  function addHeaderRow(): HTMLInputElement {
+  function addHeaderRow(initial?: HeaderRow): HTMLInputElement {
     const row = document.createElement("div");
     row.className = "api-header-row";
 
     const name = headerInput("h-name", t("apiHeaderName"));
     name.setAttribute("list", "api-header-names");
     const value = headerInput("h-value", t("apiHeaderValue"));
+    name.value = initial?.name ?? "";
+    value.value = initial?.value ?? "";
     const remove = iconButton("close", t("apiRemoveHeader"), () => {
       row.remove();
       if (!headersBox.children.length) addHeaderRow();
@@ -104,6 +122,12 @@ export function initApi(options: Options): { focus: () => void } {
       name: row.querySelector<HTMLInputElement>(".h-name")!.value,
       value: row.querySelector<HTMLInputElement>(".h-value")!.value,
     }));
+  }
+
+  function setHeaderRows(rows: HeaderRow[]): void {
+    headersBox.replaceChildren();
+    for (const row of rows) addHeaderRow(row);
+    if (!headersBox.children.length) addHeaderRow();
   }
 
   $<HTMLButtonElement>("#api-add-header").addEventListener("click", () => addHeaderRow().focus());
@@ -197,6 +221,237 @@ export function initApi(options: Options): { focus: () => void } {
 
   viewButton.addEventListener("click", () => options.openInViewer(shownText));
 
+  /* ---------- Variables ---------- */
+
+  const varsBox = $<HTMLDivElement>("#api-vars-box");
+  const varsTitle = $<HTMLElement>("#api-vars summary");
+
+  function readVariableRows(): VariableRow[] {
+    return [...varsBox.querySelectorAll<HTMLElement>(".api-var-row")].map((row) => ({
+      name: row.querySelector<HTMLInputElement>(".v-name")!.value,
+      value: row.querySelector<HTMLInputElement>(".v-value")!.value,
+    }));
+  }
+
+  function updateVarsTitle(): void {
+    const count = readVariableRows().filter((row) => row.name.trim()).length;
+    varsTitle.textContent = t("apiVarsTitle", count);
+  }
+
+  let storeTimer = 0;
+  // Keeps the variables a moment after the last key, so typing does not write on every letter
+  function keepVariables(): void {
+    updateVarsTitle();
+    window.clearTimeout(storeTimer);
+    storeTimer = window.setTimeout(() => void storeVariables(readVariableRows()), 300);
+  }
+
+  function addVariableRow(initial?: VariableRow): HTMLInputElement {
+    const row = document.createElement("div");
+    row.className = "api-var-row";
+
+    const name = headerInput("v-name", t("apiVarName"));
+    const value = headerInput("v-value", t("apiVarValue"));
+    name.value = initial?.name ?? "";
+    value.value = initial?.value ?? "";
+    name.addEventListener("input", keepVariables);
+    value.addEventListener("input", keepVariables);
+    const remove = iconButton("close", t("apiRemoveVar"), () => {
+      row.remove();
+      if (!varsBox.children.length) addVariableRow();
+      keepVariables();
+    });
+    remove.classList.add("danger");
+
+    row.append(name, value, remove);
+    varsBox.append(row);
+    return name;
+  }
+
+  $<HTMLButtonElement>("#api-add-var").addEventListener("click", () => addVariableRow().focus());
+
+  /* ---------- Saved requests ---------- */
+
+  const saveName = $<HTMLInputElement>("#api-save-name");
+  const savedList = $<HTMLUListElement>("#api-saved-list");
+  const savedEmpty = $<HTMLParagraphElement>("#api-saved-empty");
+  const savedTitle = $<HTMLElement>("#api-saved summary");
+  saveName.setAttribute("aria-label", t("apiSaveName"));
+  saveName.maxLength = 80;
+
+  let saved: SavedRequest[] = [];
+
+  function renderSaved(): void {
+    savedTitle.textContent = t("apiSavedTitle", saved.length);
+    savedEmpty.hidden = saved.length > 0;
+    savedList.replaceChildren(
+      ...saved.map((request) => {
+        const li = document.createElement("li");
+        const load = document.createElement("button");
+        load.type = "button";
+        load.className = "api-saved-load";
+        load.title = t("apiSavedLoad", request.name);
+        const method = document.createElement("span");
+        method.className = "api-saved-method";
+        method.textContent = request.method;
+        const name = document.createElement("span");
+        name.className = "api-saved-name";
+        name.textContent = request.name;
+        load.append(method, name);
+        load.addEventListener("click", () => loadRequest(request));
+
+        const remove = iconButton("trash", t("apiSavedDelete", request.name), () => {
+          void (async () => {
+            saved = removeRequest(saved, request.id);
+            await storeSaved(saved);
+            renderSaved();
+            setStatus(t("apiSavedDeleted"), "ok");
+          })();
+        });
+        remove.classList.add("danger");
+        li.append(load, remove);
+        return li;
+      }),
+    );
+  }
+
+  function loadRequest(request: SavedRequest): void {
+    methodSelect.value = (METHODS as readonly string[]).includes(request.method) ? request.method : "GET";
+    urlInput.value = request.url;
+    setHeaderRows(request.headers);
+    bodyArea.value = request.body;
+    saveName.value = request.name;
+    updateBodyBox();
+    setStatus("");
+    urlInput.focus();
+  }
+
+  async function saveCurrent(): Promise<void> {
+    await ready;
+    const name = saveName.value.trim();
+    if (!name) {
+      setStatus(t("apiErrSaveName"), "error");
+      saveName.focus();
+      return;
+    }
+    const request: SavedRequest = {
+      id: newId(),
+      name,
+      method: methodSelect.value,
+      url: urlInput.value.trim(),
+      headers: readHeaderRows().filter((row) => row.name.trim() || row.value.trim()),
+      body: bodyArea.value,
+    };
+    const next = saveRequest(saved, request);
+    if (!next) {
+      setStatus(t("apiErrSaveFull", MAX_SAVED), "error");
+      return;
+    }
+    saved = next;
+    try {
+      await storeSaved(saved);
+    } catch (error) {
+      setStatus(t("statusError", error instanceof Error ? error.message : String(error)), "error");
+      return;
+    }
+    renderSaved();
+    setStatus(t("apiSavedOk", name), "ok");
+  }
+
+  $<HTMLButtonElement>("#api-save").addEventListener("click", () => void saveCurrent());
+  saveName.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      void saveCurrent();
+    }
+  });
+
+  // Saved requests and variables are read once, when the page opens
+  const ready = Promise.all([loadSaved(), loadVariables()])
+    .then(([requests, rows]) => {
+      saved = requests;
+      for (const row of rows) addVariableRow(row);
+      if (!varsBox.children.length) addVariableRow();
+    })
+    .catch(() => {
+      if (!varsBox.children.length) addVariableRow();
+    })
+    .finally(() => {
+      renderSaved();
+      updateVarsTitle();
+    });
+
+  /* ---------- Preparing the request ---------- */
+
+  type Prepared = { method: string; url: URL; headers: [string, string][]; body?: string };
+
+  // Checks what the user wrote and fills in the variables. Shows the problem and returns null if there is one.
+  function prepare(): Prepared | null {
+    setStatus("");
+    if (!urlInput.value.trim()) {
+      setStatus(t("apiErrNoUrl"), "error");
+      urlInput.focus();
+      return null;
+    }
+
+    const variables = cleanVariables(readVariableRows());
+    if (variables.problem) {
+      const { kind, name } = variables.problem;
+      setStatus(kind === "name" ? t("apiErrVarName", name) : t("apiErrVarDuplicate", name), "error");
+      return null;
+    }
+
+    const missing: string[] = [];
+    const fill = (text: string): string => {
+      const result = substitute(text, variables.values);
+      for (const name of result.missing) if (!missing.includes(name)) missing.push(name);
+      return result.text;
+    };
+    const address = fill(urlInput.value);
+    const rows = readHeaderRows().map((row) => ({ name: row.name, value: fill(row.value) }));
+    const text = fill(bodyArea.value);
+    if (missing.length) {
+      setStatus(t("apiErrVarMissing", missing.map((name) => `{{${name}}}`).join(", ")), "error");
+      return null;
+    }
+
+    const url = parseUrl(address);
+    if (!url) {
+      setStatus(t("apiErrInvalidUrl"), "error");
+      urlInput.focus();
+      return null;
+    }
+
+    const cleaned = cleanHeaders(rows);
+    if (cleaned.invalid !== undefined) {
+      setStatus(t("apiErrHeader", cleaned.invalid), "error");
+      return null;
+    }
+
+    const method = methodSelect.value;
+    return {
+      method,
+      url,
+      headers: withDefaultContentType(cleaned.headers, method, text),
+      body: hasBody(method) && text.trim() ? text : undefined,
+    };
+  }
+
+  /* ---------- Copy as cURL ---------- */
+
+  $<HTMLButtonElement>("#api-curl").addEventListener("click", () => {
+    void (async () => {
+      const request = prepare();
+      if (!request) return;
+      try {
+        await navigator.clipboard.writeText(toCurl({ ...request, url: request.url.href }));
+        setStatus(t("apiCurlCopied"), "ok");
+      } catch (error) {
+        setStatus(t("statusError", error instanceof Error ? error.message : String(error)), "error");
+      }
+    })();
+  });
+
   /* ---------- Sending ---------- */
 
   let controller: AbortController | null = null;
@@ -214,25 +469,10 @@ export function initApi(options: Options): { focus: () => void } {
       return;
     }
 
-    setStatus("");
-    if (!urlInput.value.trim()) {
-      setStatus(t("apiErrNoUrl"), "error");
-      urlInput.focus();
-      return;
-    }
-    const url = parseUrl(urlInput.value);
-    if (!url) {
-      setStatus(t("apiErrInvalidUrl"), "error");
-      urlInput.focus();
-      return;
-    }
-
-    const method = methodSelect.value;
-    const cleaned = cleanHeaders(readHeaderRows());
-    if (cleaned.invalid !== undefined) {
-      setStatus(t("apiErrHeader", cleaned.invalid), "error");
-      return;
-    }
+    await ready;
+    const request = prepare();
+    if (!request) return;
+    const { method, url } = request;
 
     // The first call to a host asks the user. Once allowed, the browser does not ask again.
     try {
@@ -257,11 +497,10 @@ export function initApi(options: Options): { focus: () => void } {
 
     const started = performance.now();
     try {
-      const body = hasBody(method) && bodyArea.value.trim() ? bodyArea.value : undefined;
       const response = await fetch(url, {
         method,
-        headers: withDefaultContentType(cleaned.headers, method, bodyArea.value),
-        body,
+        headers: request.headers,
+        body: request.body,
         signal: abort.signal,
         // No cookies: this is a plain API call, not a visit to the site
         credentials: "omit",
