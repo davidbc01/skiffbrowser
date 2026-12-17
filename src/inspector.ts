@@ -1,7 +1,15 @@
 // The Inspector tab: the state of the helper and the proxy that logs the requests of a local server.
 
 import { formatDuration, statusKind } from "./api";
-import { type Connection, connectHelper, HelperFailure, installCommand, pingHelper } from "./helper";
+import {
+  type Connection,
+  connectHelper,
+  HelperFailure,
+  installCommand,
+  isOlderVersion,
+  MIN_HELPER_VERSION,
+  pingHelper,
+} from "./helper";
 import { t, tn } from "./i18n";
 import {
   applyEvent,
@@ -12,8 +20,10 @@ import {
   matchesFilter,
   parseEvent,
   parseListenPort,
+  replayBlock,
   showBody,
   toCurl,
+  toReplayMessage,
 } from "./inspect";
 import { formatSize } from "./json";
 import { createStatus } from "./status";
@@ -82,7 +92,7 @@ export function initInspector(options: {
 
   /* ---------- The helper ---------- */
 
-  const COLORS = { checking: "redirect", ok: "ok", off: "client" } as const;
+  const COLORS = { checking: "redirect", ok: "ok", off: "client", outdated: "client" } as const;
 
   function show(kind: keyof typeof COLORS, label: string, message: string, withHelp: boolean): void {
     badge.dataset.kind = COLORS[kind];
@@ -103,7 +113,11 @@ export function initInspector(options: {
 
     try {
       const { version } = await pingHelper();
-      show("ok", t("insBadgeOk"), t("insConnected", version), false);
+      if (isOlderVersion(version, MIN_HELPER_VERSION)) {
+        show("outdated", t("insBadgeOutdated"), t("insOutdated", version, MIN_HELPER_VERSION), true);
+      } else {
+        show("ok", t("insBadgeOk"), t("insConnected", version), false);
+      }
     } catch (error) {
       const failure = error instanceof HelperFailure ? error : null;
       const off = t("insBadgeOff");
@@ -174,6 +188,12 @@ export function initInspector(options: {
       setStatus("");
       renderControls();
       renderList();
+      renderDetail();
+      return;
+    }
+
+    if (message.type === "replayed") {
+      setStatus(t("insReplayed"), "ok");
       return;
     }
 
@@ -194,6 +214,7 @@ export function initInspector(options: {
       running = false;
       renderControls();
       renderList();
+      renderDetail();
       setStatus(t("insStoppedMsg"), "ok");
       return;
     }
@@ -213,6 +234,7 @@ export function initInspector(options: {
     finishStarting();
     renderControls();
     renderList();
+    renderDetail();
     if (wasStarting) setStatus(t("insProxyError", failure?.message ?? ""), "error");
     else if (wasRunning) setStatus(t("insClosed"), "error");
     show("off", t("insBadgeOff"), t("insClosed"), false);
@@ -377,6 +399,12 @@ export function initInspector(options: {
       actionButton(t("insCopyCurl"), () => void copy(toCurl(entry, shownTarget), t("insCurlCopied"))),
     );
 
+    // Sending again goes through the proxy, so it needs the proxy and a request that can be written back
+    const replay = actionButton(t("insReplay"), () => connection?.send(toReplayMessage(entry)));
+    const why = !running ? t("insReplayStopped") : replayBlock(entry) ? t("insReplayNo") : "";
+    replay.disabled = why !== "";
+    actions.append(replay);
+
     const request = element("section", "ins-section");
     request.append(
       element("h3", "api-title", t("insRequestTitle")),
@@ -417,7 +445,7 @@ export function initInspector(options: {
     }
 
     const scroll = detail.scrollTop;
-    detail.replaceChildren(title, actions, request, response);
+    detail.replaceChildren(title, actions, ...(why ? [element("p", "api-note", why)] : []), request, response);
     detail.scrollTop = scroll;
   }
 

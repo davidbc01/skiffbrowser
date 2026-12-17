@@ -15,9 +15,10 @@ the helper (and its proxy) ends.
 
 | Message | Answer |
 | --- | --- |
-| `{"type":"ping"}` | `{"type":"pong","version":"0.2.0"}` |
+| `{"type":"ping"}` | `{"type":"pong","version":"0.3.0"}` |
 | `{"type":"start","listen":8080,"target":"localhost:3000"}` | `{"type":"started","listen":8080,"target":"localhost:3000"}` |
 | `{"type":"stop"}` | `{"type":"stopped"}` |
+| `{"type":"replay","method":"GET","path":"/a?b=1","headers":[["Accept","text/html"]],"body":""}` | `{"type":"replayed"}` |
 | anything else | `{"type":"error","message":"..."}` |
 
 ## The proxy
@@ -44,6 +45,16 @@ What it does and does not do:
 - WebSockets and other upgrades (like Vite's hot reload) go through as a tunnel. The handshake is logged,
   and what travels afterwards is not.
 - Request bodies up to 8 MiB are accepted.
+
+## Sending a request again
+
+`replay` sends a request of the log again. The helper writes it to its own proxy, as a browser would, so
+the new request goes through the same path and shows up in the log with its own answer. `headers` and `body`
+are optional. The helper answers `replayed` as soon as the request is on its way and does not wait for the
+answer of the server. It answers an error if the proxy is not running, and it refuses a request that is not
+well formed (a method with anything but letters, a path that does not start with `/`, a header with a line
+break) or that asks for an upgrade. The headers that belong to the connection (`Host`, `Content-Length`,
+`Connection`, `Accept-Encoding`...) are not copied, because the proxy writes its own.
 
 ## Install (Windows)
 

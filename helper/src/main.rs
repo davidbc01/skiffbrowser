@@ -5,11 +5,13 @@
 //! Anything meant for a human goes to stderr, because stdout belongs to the protocol.
 //!
 //! The extension can ask for a reverse proxy for a local server (`start`), and while it runs the
-//! helper sends an event for every request and response that goes through it.
+//! helper sends an event for every request and response that goes through it. A request of the log
+//! can be sent again (`replay`).
 
 mod proxy;
+mod replay;
 
-use proxy::{parse_target, Emit, Proxy};
+use proxy::{parse_target, Emit, Headers, Proxy};
 use serde::{Deserialize, Serialize};
 use std::io::{self, Read, Write};
 use std::sync::{Arc, Mutex};
@@ -21,8 +23,19 @@ const MAX_MESSAGE: usize = 1024 * 1024;
 #[serde(tag = "type", rename_all = "snake_case")]
 enum Request {
     Ping,
-    Start { listen: u16, target: String },
+    Start {
+        listen: u16,
+        target: String,
+    },
     Stop,
+    Replay {
+        method: String,
+        path: String,
+        #[serde(default)]
+        headers: Headers,
+        #[serde(default)]
+        body: String,
+    },
 }
 
 #[derive(Debug, Serialize, PartialEq)]
@@ -31,6 +44,7 @@ enum Response {
     Pong { version: &'static str },
     Started { listen: u16, target: String },
     Stopped,
+    Replayed,
     Error { message: String },
 }
 
@@ -83,6 +97,18 @@ fn handle(body: &[u8], state: &mut State, emit: &Emit) -> Response {
             state.proxy = None;
             Response::Stopped
         }
+        Ok(Request::Replay {
+            method,
+            path,
+            headers,
+            body,
+        }) => match &state.proxy {
+            None => error("the proxy is not running"),
+            Some(proxy) => match replay::send(proxy.port(), &method, &path, &headers, &body) {
+                Ok(()) => Response::Replayed,
+                Err(message) => error(message),
+            },
+        },
         Err(failure) => error(format!("unknown or invalid message: {failure}")),
     }
 }
@@ -284,5 +310,100 @@ mod tests {
             Response::Error { message } => assert!(message.contains("already in use"), "{message}"),
             other => panic!("expected an error, got {other:?}"),
         }
+    }
+
+    #[test]
+    fn replay_needs_the_proxy_and_a_valid_request() {
+        let mut state = State::default();
+        let emit = quiet();
+        let mut ask = |text: &str| handle(text.as_bytes(), &mut state, &emit);
+
+        let request =
+            r#"{"type":"replay","method":"GET","path":"/a","headers":[["X-A","1"]],"body":""}"#;
+        assert!(
+            matches!(ask(request), Response::Error { message } if message.contains("not running"))
+        );
+
+        ask(r#"{"type":"start","listen":0,"target":"localhost:3000"}"#);
+        assert_eq!(ask(request), Response::Replayed);
+        assert!(matches!(
+            ask(r#"{"type":"replay","method":"GET","path":"no-slash"}"#),
+            Response::Error { .. }
+        ));
+        // Headers and body are optional
+        assert_eq!(
+            ask(r#"{"type":"replay","method":"GET","path":"/"}"#),
+            Response::Replayed
+        );
+        assert!(matches!(
+            ask(r#"{"type":"replay","method":"GET"}"#),
+            Response::Error { message } if message.contains("invalid")
+        ));
+    }
+
+    #[test]
+    fn a_replayed_request_reaches_the_server_and_is_logged_again() {
+        use std::net::TcpListener;
+        use std::sync::mpsc;
+
+        let server = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = server.local_addr().unwrap().port();
+        let (sender, receiver) = mpsc::channel();
+        std::thread::spawn(move || {
+            for stream in server.incoming().take(1) {
+                let mut stream = stream.unwrap();
+                let mut got = Vec::new();
+                let mut chunk = [0u8; 4096];
+                while !got.windows(4).any(|w| w == b"\r\n\r\n") {
+                    let n = stream.read(&mut chunk).unwrap();
+                    got.extend_from_slice(&chunk[..n]);
+                }
+                sender
+                    .send(String::from_utf8_lossy(&got).into_owned())
+                    .unwrap();
+                stream
+                    .write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok")
+                    .unwrap();
+            }
+        });
+
+        let events = Arc::new(Mutex::new(Vec::new()));
+        let sink = events.clone();
+        let emit: Emit = Arc::new(move |event| sink.lock().unwrap().push(event));
+        let mut state = State::default();
+        let start = format!(r#"{{"type":"start","listen":0,"target":"localhost:{port}"}}"#);
+        assert!(matches!(
+            handle(start.as_bytes(), &mut state, &emit),
+            Response::Started { .. }
+        ));
+
+        let request =
+            r#"{"type":"replay","method":"GET","path":"/again?x=1","headers":[["X-Mine","yes"]]}"#;
+        assert_eq!(
+            handle(request.as_bytes(), &mut state, &emit),
+            Response::Replayed
+        );
+
+        let received = receiver
+            .recv_timeout(std::time::Duration::from_secs(5))
+            .unwrap();
+        assert!(
+            received.starts_with("GET /again?x=1 HTTP/1.1\r\n"),
+            "{received}"
+        );
+        assert!(received.contains("X-Mine: yes\r\n"));
+
+        for _ in 0..300 {
+            if events.lock().unwrap().len() >= 2 {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(10));
+        }
+        let log = events.lock().unwrap();
+        assert!(matches!(&log[0], proxy::Event::Request { path, .. } if path == "/again?x=1"));
+        assert!(matches!(
+            &log[1],
+            proxy::Event::Response { status: 200, .. }
+        ));
     }
 }

@@ -248,3 +248,32 @@ export function toCurl(entry: Entry, target: string): string {
   if (entry.requestBody && !entry.requestBinary) parts.push("--data-raw", quote(entry.requestBody));
   return parts.join(" ");
 }
+
+/* ---------- Send again ---------- */
+
+export type ReplayBlock = "binary" | "truncated" | "upgrade";
+
+// Why a request of the log cannot be sent again. Null if it can.
+export function replayBlock(entry: Entry): ReplayBlock | null {
+  if (headerValue(entry.requestHeaders, "upgrade")) return "upgrade";
+  if (entry.requestBinary) return "binary";
+  if (entry.requestTruncated) return "truncated";
+  return null;
+}
+
+// The message that asks the helper to send the request again through the proxy
+export function toReplayMessage(entry: Entry): {
+  type: "replay";
+  method: string;
+  path: string;
+  headers: Headers;
+  body: string;
+} {
+  return {
+    type: "replay",
+    method: entry.method,
+    path: entry.path,
+    headers: entry.requestHeaders,
+    body: entry.requestBody,
+  };
+}

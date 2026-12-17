@@ -3,6 +3,24 @@
 // The name the helper is registered with. It must be the same as in helper/install.ps1.
 export const HOST_NAME = "com.skiffbrowser.helper";
 
+// The oldest helper that works with this version of Skiff (the request inspector needs `replay`)
+export const MIN_HELPER_VERSION = "0.3.0";
+
+// Tells if `version` comes before `minimum`, comparing the numbers one by one ("0.10.0" is after "0.9.0").
+// A version that is not made of numbers is not considered older, so the helper is never blocked by mistake.
+export function isOlderVersion(version: string, minimum: string): boolean {
+  const read = (text: string): number[] => text.split(".").map((part) => Number.parseInt(part, 10));
+  const have = read(version);
+  const need = read(minimum);
+  if (have.length < 2 || have.some(Number.isNaN)) return false;
+  for (let index = 0; index < Math.max(have.length, need.length); index++) {
+    const a = have[index] ?? 0;
+    const b = need[index] ?? 0;
+    if (a !== b) return a < b;
+  }
+  return false;
+}
+
 // If the helper has not answered after this many milliseconds, it is treated as not working
 const TIMEOUT_MS = 5000;
 
