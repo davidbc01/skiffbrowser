@@ -1,0 +1,29 @@
+---
+import Logo from "./Logo.astro";
+import type { Dict } from "../i18n/en";
+
+interface Props {
+  t: Dict;
+  alternate: string;
+}
+
+const { t, alternate } = Astro.props;
+const home = t.paths.home;
+const other = t.lang === "en" ? "es" : "en";
+---
+
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a class="brand" href={home} aria-label="Skiff">
+      <Logo size={30} />
+      <span class="wordmark">Skiff</span>
+    </a>
+    <nav class="site-nav" aria-label={t.nav.label}>
+      <a href={`${home}#features`}>{t.nav.features}</a>
+      <a href={`${home}#install`}>{t.nav.install}</a>
+      <a href={t.paths.privacy}>{t.nav.privacy}</a>
+      <a href="https://github.com/davidbc01/skiffbrowser">{t.nav.github}</a>
+      <a class="lang-switch" href={alternate} lang={other} hreflang={other} title={t.nav.otherLangName}>{t.nav.otherLang}</a>
+    </nav>
+  </div>
+</header>

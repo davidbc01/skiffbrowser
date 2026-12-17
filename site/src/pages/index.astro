@@ -1,0 +1,9 @@
+---
+import Base from "../layouts/Base.astro";
+import Home from "../components/Home.astro";
+import { en } from "../i18n/en";
+---
+
+<Base t={en} title={en.meta.homeTitle} description={en.meta.homeDescription} current={en.paths.home} alternate={en.paths.otherHome}>
+  <Home t={en} />
+</Base>

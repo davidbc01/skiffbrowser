@@ -1,0 +1,158 @@
+---
+import Logo from "./Logo.astro";
+import type { Dict } from "../i18n/en";
+
+interface Props {
+  t: Dict;
+}
+
+const { t } = Astro.props;
+const p = t.palette;
+const data = JSON.stringify(p.commands);
+const messages = JSON.stringify({ copied: p.copied, demo: p.demo, empty: p.empty });
+---
+
+<div class="palette" data-palette data-commands={data} data-messages={messages}>
+  <div class="palette-bar">
+    <Logo size={20} />
+    <span class="palette-name">{p.label}</span>
+    <kbd>Ctrl+Shift+K</kbd>
+  </div>
+  <div class="palette-search">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+      <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+      <path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <input
+      id="palette-input"
+      type="text"
+      role="combobox"
+      aria-expanded="true"
+      aria-controls="palette-list"
+      aria-autocomplete="list"
+      aria-label={p.inputLabel}
+      placeholder={p.placeholder}
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+    />
+  </div>
+  <ul id="palette-list" class="palette-list" role="listbox" aria-label={p.listLabel}></ul>
+  <p class="palette-empty" data-empty hidden>{p.empty}</p>
+  <div class="palette-result" data-result aria-live="polite"></div>
+  <p class="palette-note">{p.note}</p>
+</div>
+
+<script>
+  type Command = { id: string; kind: string; label: string; group: string };
+
+  const root = document.querySelector<HTMLElement>("[data-palette]");
+
+  if (root) {
+    const commands: Command[] = JSON.parse(root.dataset.commands ?? "[]");
+    const messages: { copied: string; demo: string; empty: string } = JSON.parse(root.dataset.messages ?? "{}");
+    const input = root.querySelector<HTMLInputElement>("#palette-input")!;
+    const list = root.querySelector<HTMLUListElement>("#palette-list")!;
+    const empty = root.querySelector<HTMLElement>("[data-empty]")!;
+    const result = root.querySelector<HTMLElement>("[data-result]")!;
+
+    // Search without caring about accents or capital letters, like the extension does
+    const clean = (text: string): string =>
+      text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
+    let shown: Command[] = commands;
+    let active = 0;
+
+    function render(): void {
+      const words = clean(input.value).split(/\s+/).filter(Boolean);
+      shown = commands.filter((command) => {
+        const text = clean(`${command.label} ${command.group}`);
+        return words.every((word) => text.includes(word));
+      });
+      active = Math.min(active, Math.max(shown.length - 1, 0));
+
+      list.replaceChildren(
+        ...shown.map((command, index) => {
+          const item = document.createElement("li");
+          item.id = `palette-option-${command.id}`;
+          item.setAttribute("role", "option");
+          item.setAttribute("aria-selected", String(index === active));
+          const label = document.createElement("span");
+          label.className = "palette-label";
+          label.textContent = command.label;
+          const group = document.createElement("span");
+          group.className = "palette-group";
+          group.textContent = command.group;
+          item.append(label, group);
+          item.addEventListener("click", () => run(command));
+          item.addEventListener("mousemove", () => {
+            if (active !== index) setActive(index, false);
+          });
+          return item;
+        }),
+      );
+      empty.hidden = shown.length > 0;
+      list.hidden = shown.length === 0;
+      const current = shown[active];
+      if (current) input.setAttribute("aria-activedescendant", `palette-option-${current.id}`);
+      else input.removeAttribute("aria-activedescendant");
+    }
+
+    function setActive(index: number, scroll: boolean): void {
+      active = index;
+      [...list.children].forEach((item, i) => item.setAttribute("aria-selected", String(i === index)));
+      const current = shown[index];
+      if (current) input.setAttribute("aria-activedescendant", `palette-option-${current.id}`);
+      if (scroll) list.children[index]?.scrollIntoView({ block: "nearest" });
+    }
+
+    // Three commands really work here, with the same tools the extension uses
+    function value(kind: string): string | null {
+      if (kind === "uuid") return crypto.randomUUID();
+      if (kind === "timestamp") return String(Math.floor(Date.now() / 1000));
+      if (kind === "secret") {
+        const bytes = crypto.getRandomValues(new Uint8Array(32));
+        return [...bytes].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+      }
+      return null;
+    }
+
+    function run(command: Command): void {
+      const generated = value(command.kind);
+      result.replaceChildren();
+      if (generated === null) {
+        result.textContent = messages.demo;
+        return;
+      }
+      const text = document.createElement("span");
+      text.textContent = `${messages.copied} `;
+      const code = document.createElement("code");
+      code.textContent = generated;
+      result.append(text, code);
+    }
+
+    input.addEventListener("input", () => {
+      active = 0;
+      render();
+    });
+
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown" && shown.length) {
+        event.preventDefault();
+        setActive((active + 1) % shown.length, true);
+      } else if (event.key === "ArrowUp" && shown.length) {
+        event.preventDefault();
+        setActive((active - 1 + shown.length) % shown.length, true);
+      } else if (event.key === "Enter" && shown[active]) {
+        event.preventDefault();
+        run(shown[active]);
+      } else if (event.key === "Escape") {
+        input.value = "";
+        active = 0;
+        render();
+      }
+    });
+
+    render();
+  }
+</script>
