@@ -103,25 +103,128 @@ export const removeRequest = (list: SavedRequest[], id: string): SavedRequest[] 
 
 const isText = (value: unknown): value is string => typeof value === "string";
 
+// A request as it is written in the storage or in an export file. Anything that does not look right gives null.
+function readRequest(item: unknown): Omit<SavedRequest, "id"> | null {
+  if (!item || typeof item !== "object") return null;
+  const row = item as Record<string, unknown>;
+  if (!isText(row.name) || !row.name.trim()) return null;
+  if (!isText(row.method) || !isText(row.url) || !isText(row.body)) return null;
+  if (!Array.isArray(row.headers)) return null;
+  const headers: HeaderRow[] = [];
+  for (const header of row.headers) {
+    const h = header as Record<string, unknown> | null;
+    if (h && isText(h.name) && isText(h.value)) headers.push({ name: h.name, value: h.value });
+  }
+  return { name: row.name, method: row.method, url: row.url, headers, body: row.body };
+}
+
 // What comes out of the storage is not trusted: anything that does not look right is dropped
 export function parseSaved(data: unknown): SavedRequest[] {
   if (!Array.isArray(data)) return [];
   const result: SavedRequest[] = [];
   for (const item of data) {
-    if (!item || typeof item !== "object") continue;
-    const row = item as Record<string, unknown>;
-    if (!isText(row.id) || !isText(row.name) || !row.name.trim()) continue;
-    if (!isText(row.method) || !isText(row.url) || !isText(row.body)) continue;
-    if (!Array.isArray(row.headers)) continue;
-    const headers: HeaderRow[] = [];
-    for (const header of row.headers) {
-      const h = header as Record<string, unknown> | null;
-      if (h && isText(h.name) && isText(h.value)) headers.push({ name: h.name, value: h.value });
-    }
-    result.push({ id: row.id, name: row.name, method: row.method, url: row.url, headers, body: row.body });
+    const request = readRequest(item);
+    const id = (item as Record<string, unknown> | null)?.id;
+    if (!request || !isText(id)) continue;
+    result.push({ id, ...request });
     if (result.length >= MAX_SAVED) break;
   }
   return result;
+}
+
+// The list as it is shown: by name, ignoring case and accents, with numbers in their natural order
+export const sortByName = (list: SavedRequest[]): SavedRequest[] =>
+  [...list].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base", numeric: true }));
+
+/* ---------- Export and import ---------- */
+
+// The file holds the saved requests and the variables WITH their values, so it can hold tokens
+export function buildApiExport(requests: SavedRequest[], variables: VariableRow[]): string {
+  return JSON.stringify(
+    {
+      app: "skiff",
+      kind: "api",
+      version: 1,
+      requests: sortByName(requests).map(({ name, method, url, headers, body }) => ({
+        name,
+        method,
+        url,
+        headers,
+        body,
+      })),
+      variables: variables
+        .filter((row) => row.name.trim())
+        .map((row) => ({ name: row.name.trim(), value: row.value })),
+    },
+    null,
+    2,
+  );
+}
+
+// Reads an export file. Returns null if it is not one. Requests and variables that are not valid are left out.
+export function parseApiExport(
+  text: string,
+): { requests: Omit<SavedRequest, "id">[]; variables: VariableRow[] } | null {
+  let data: unknown;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  if (!data || typeof data !== "object") return null;
+  const file = data as Record<string, unknown>;
+  if (file.app !== "skiff" || file.kind !== "api") return null;
+  if (!Array.isArray(file.requests) && !Array.isArray(file.variables)) return null;
+
+  const requests: Omit<SavedRequest, "id">[] = [];
+  for (const item of Array.isArray(file.requests) ? file.requests : []) {
+    const request = readRequest(item);
+    if (request) requests.push(request);
+  }
+
+  const variables = new Map<string, string>();
+  for (const item of Array.isArray(file.variables) ? file.variables : []) {
+    const row = item as Record<string, unknown> | null;
+    if (!row || !isText(row.name) || !isText(row.value)) continue;
+    const name = row.name.trim();
+    if (VARIABLE_NAME.test(name)) variables.set(name, row.value);
+  }
+  return { requests, variables: [...variables].map(([name, value]) => ({ name, value })) };
+}
+
+// Adds the requests of a file to the list. The same name replaces the request, and what does not fit is counted.
+export function mergeRequests(
+  list: SavedRequest[],
+  incoming: Omit<SavedRequest, "id">[],
+): { list: SavedRequest[]; added: number; updated: number; skipped: number } {
+  let next = list;
+  let added = 0;
+  let updated = 0;
+  let skipped = 0;
+  for (const item of incoming) {
+    const exists = next.some((other) => other.name.toLowerCase() === item.name.toLowerCase());
+    const result = saveRequest(next, { ...item, id: newId() });
+    if (!result) skipped++;
+    else {
+      next = result;
+      if (exists) updated++;
+      else added++;
+    }
+  }
+  return { list: next, added, updated, skipped };
+}
+
+// Adds the variables of a file to the ones on the page. The same name takes the value of the file.
+export function mergeVariables(current: VariableRow[], incoming: VariableRow[]): VariableRow[] {
+  const rows = current
+    .filter((row) => row.name.trim())
+    .map((row) => ({ name: row.name.trim(), value: row.value }));
+  for (const item of incoming) {
+    const index = rows.findIndex((row) => row.name === item.name);
+    if (index >= 0) rows[index] = item;
+    else rows.push(item);
+  }
+  return rows;
 }
 
 export const newId = (): string =>

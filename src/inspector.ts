@@ -17,9 +17,12 @@ import {
   type Entry,
   type Headers,
   isPending,
+  isReplayOf,
   matchesFilter,
   parseEvent,
   parseListenPort,
+  type PendingReplay,
+  REPLAY_WAIT_MS,
   replayBlock,
   showBody,
   toCurl,
@@ -147,6 +150,8 @@ export function initInspector(options: {
 
   const entries: Entry[] = [];
   let selected: number | null = null;
+  // Set when the user sends a request again, so the new one is selected when it arrives
+  let pendingReplay: PendingReplay | null = null;
   let connection: Connection | null = null;
   let running = false;
   let starting = false;
@@ -199,6 +204,7 @@ export function initInspector(options: {
 
     if (message.type === "error") {
       const reason = String(message.message ?? "");
+      pendingReplay = null;
       if (starting) {
         const port = listenInput.value.trim();
         failStart(/already in use/.test(reason) ? t("insErrPortInUse", port) : t("insProxyError", reason));
@@ -221,6 +227,10 @@ export function initInspector(options: {
 
     const event = parseEvent(raw);
     if (event) {
+      if (isReplayOf(pendingReplay, event, Date.now())) {
+        selected = event.id;
+        pendingReplay = null;
+      }
       applyEvent(entries, event);
       scheduleRender();
     }
@@ -251,6 +261,7 @@ export function initInspector(options: {
     setStatus("");
     entries.length = 0;
     selected = null;
+    pendingReplay = null;
     starting = true;
     renderControls();
     renderList();
@@ -400,7 +411,10 @@ export function initInspector(options: {
     );
 
     // Sending again goes through the proxy, so it needs the proxy and a request that can be written back
-    const replay = actionButton(t("insReplay"), () => connection?.send(toReplayMessage(entry)));
+    const replay = actionButton(t("insReplay"), () => {
+      pendingReplay = { method: entry.method, path: entry.path, until: Date.now() + REPLAY_WAIT_MS };
+      connection?.send(toReplayMessage(entry));
+    });
     const why = !running ? t("insReplayStopped") : replayBlock(entry) ? t("insReplayNo") : "";
     replay.disabled = why !== "";
     actions.append(replay);

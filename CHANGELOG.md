@@ -2,6 +2,16 @@
 
 All notable changes to Skiff Browser are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.17.0]
+
+### Added
+
+- Export and import of the saved requests and variables of the API client, as a separate JSON file (`skiff-api-<date>.json`). The file includes the values of the variables, so it should not be shared if they hold tokens.
+
+### Changed
+
+- The saved requests are listed by name.
+- The Inspector selects the new request after "Send again".
 ## [0.16.0]
 
 ### Added

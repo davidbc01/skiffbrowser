@@ -1113,5 +1113,50 @@
         "content": "$1"
       }
     }
+  },
+  "apiExportNote": {
+    "message": "The export file includes the values of your variables, so do not share it if they hold tokens."
+  },
+  "apiExportEmpty": {
+    "message": "There is nothing to export"
+  },
+  "apiExported": {
+    "message": "Exported $COUNT$ requests and $VARIABLES$ variables",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "variables": {
+        "content": "$2"
+      }
+    }
+  },
+  "apiImported": {
+    "message": "Imported: $ADDED$ new requests, $UPDATED$ updated, $VARIABLES$ variables",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "updated": {
+        "content": "$2"
+      },
+      "variables": {
+        "content": "$3"
+      }
+    }
+  },
+  "apiImportSkipped": {
+    "message": "$SKIPPED$ requests were left out because the limit is $MAX$.",
+    "placeholders": {
+      "skipped": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "apiErrImport": {
+    "message": "That file is not an export of the Skiff API client."
   }
 }

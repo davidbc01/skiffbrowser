@@ -277,3 +277,19 @@ export function toReplayMessage(entry: Entry): {
     body: entry.requestBody,
   };
 }
+
+// The request that was just sent again: the first new request that looks like it is the one to select
+export type PendingReplay = { method: string; path: string; until: number };
+
+// How long, in milliseconds, the new request is waited for
+export const REPLAY_WAIT_MS = 15_000;
+
+export function isReplayOf(pending: PendingReplay | null, event: LogEvent, now: number): boolean {
+  return (
+    pending !== null &&
+    event.type === "request" &&
+    now <= pending.until &&
+    event.method === pending.method &&
+    event.path === pending.path
+  );
+}
