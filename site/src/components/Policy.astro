@@ -8,46 +8,50 @@ interface Props {
 
 const { t } = Astro.props;
 const policy = t.policy;
+
+const h2 = "mb-3 mt-0 font-display text-[1.45rem] font-[650] leading-tight tracking-[-0.01em] sm:text-[1.55rem]";
+const paragraph = "mb-3.5 max-w-[68ch]";
+const section = "mt-10 sm:mt-11";
 ---
 
-<article class="policy wrap">
-  <a class="back" href={t.paths.home}>{policy.back}</a>
-  <h1>{policy.title}</h1>
-  <p class="updated">{policy.updated}</p>
+<article class="wrap max-w-180 pb-20 pt-6 sm:pb-24 sm:pt-8">
+  <a class="mb-7 inline-block font-medium" href={t.paths.home}>{policy.back}</a>
+  <h1 class="font-display text-[clamp(2.3rem,1.4rem+3vw,3.4rem)] font-[650] leading-[1.02] tracking-[-0.02em] [font-stretch:84%]">{policy.title}</h1>
+  <p class="mt-3.5 text-muted">{policy.updated}</p>
 
   {
-    policy.sections.map((section) => (
-      <section>
-        <h2>{section.h}</h2>
-        {section.p.map((text) => <p set:html={rich(text)} />)}
-        {"list" in section && section.list && (
-          <ul>{section.list.map((item) => <li>{item}</li>)}</ul>
+    policy.sections.map((block) => (
+      <section class={section}>
+        <h2 class={h2}>{block.h}</h2>
+        {block.p.map((text) => <p class={paragraph} set:html={rich(text)} />)}
+        {"list" in block && block.list && (
+          <ul class="m-0 mb-3.5 grid max-w-[68ch] list-disc gap-1.5 pl-5">{block.list.map((item) => <li>{item}</li>)}</ul>
         )}
-        {"p2" in section && section.p2 && section.p2.map((text) => <p set:html={rich(text)} />)}
+        {"p2" in block && block.p2 && block.p2.map((text) => <p class={paragraph} set:html={rich(text)} />)}
       </section>
     ))
   }
 
-  <section>
-    <h2>{policy.site.h}</h2>
-    {policy.site.p.map((text) => <p set:html={rich(text)} />)}
+  <section class={section}>
+    <h2 class={h2}>{policy.site.h}</h2>
+    {policy.site.p.map((text) => <p class={paragraph} set:html={rich(text)} />)}
   </section>
 
-  <section>
-    <h2>{policy.permissions.h}</h2>
-    <div class="table-wrap">
-      <table>
+  <section class={section}>
+    <h2 class={h2}>{policy.permissions.h}</h2>
+    <div class="overflow-x-auto rounded-xl border border-line bg-surface">
+      <table class="w-full min-w-0 border-collapse text-[0.95rem] sm:min-w-[32rem]">
         <thead>
           <tr>
-            {policy.permissions.head.map((cell) => <th scope="col">{cell}</th>)}
+            {policy.permissions.head.map((cell) => <th class="border-b border-line bg-raised px-3 py-2.5 text-left align-top font-display font-semibold sm:px-4 sm:py-3" scope="col">{cell}</th>)}
           </tr>
         </thead>
         <tbody>
           {
             policy.permissions.rows.map(([name, why]) => (
-              <tr>
-                <th scope="row"><code>{name}</code></th>
-                <td>{why}</td>
+              <tr class="border-b border-line last:border-b-0">
+                <th class="w-[36%] px-3 py-2.5 text-left align-top font-normal sm:px-4 sm:py-3" scope="row"><code>{name}</code></th>
+                <td class="px-3 py-2.5 align-top sm:px-4 sm:py-3">{why}</td>
               </tr>
             ))
           }
@@ -56,8 +60,8 @@ const policy = t.policy;
     </div>
   </section>
 
-  <section>
-    <h2>{policy.last.h}</h2>
-    {policy.last.p.map((text) => <p set:html={rich(text)} />)}
+  <section class={section}>
+    <h2 class={h2}>{policy.last.h}</h2>
+    {policy.last.p.map((text) => <p class={paragraph} set:html={rich(text)} />)}
   </section>
 </article>

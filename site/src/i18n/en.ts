@@ -9,7 +9,7 @@ export const en = {
   meta: {
     homeTitle: "Skiff: a command palette and toolbox for developers",
     homeDescription:
-      "Skiff is an open-source extension for Chrome, Brave and Edge. A command palette, a JSON viewer, an API client and a request inspector for people who build things.",
+      "Skiff is an open-source command palette and toolbox for Chrome, Brave and Edge, with a JSON viewer, an API client and a request inspector.",
     privacyTitle: "Privacy policy · Skiff",
     privacyDescription:
       "The Skiff extension has no server and no analytics. This page explains what it keeps on your computer, why it asks for each permission, and what this website measures.",
@@ -23,15 +23,16 @@ export const en = {
     github: "GitHub",
     otherLang: "Español",
     otherLangName: "Leer en español",
+    theme: "Dark theme",
   },
   hero: {
     title: "A command palette for people who build things.",
     lead: "Skiff lives in your browser's side panel. Press `Ctrl+Shift+K`, type what you need and press `Enter`.",
-    more: "It works in Chrome, Brave, Edge and any other Chromium browser, and it is open source.",
+    more: "It works in Chrome, Brave, Edge and any other Chromium browser. Open source.",
     primary: "View on GitHub",
     secondary: "Install from source",
     facts: ["MIT license", "Manifest V3", "Chromium 114 or newer"],
-    store: "Skiff is not in the Chrome Web Store yet.",
+    store: "Not in the Chrome Web Store yet.",
   },
   palette: {
     label: "Skiff demo",
@@ -39,9 +40,9 @@ export const en = {
     inputLabel: "Search the commands of the demo",
     listLabel: "Commands",
     empty: "No command matches that.",
-    note: "A demo. Three commands really run here; the rest need the extension.",
+    note: "Demo: three commands run for real, the rest need the extension.",
     copied: "In Skiff this is copied to your clipboard. Here is one:",
-    demo: "This one needs the extension, because it works on your tabs or your clipboard.",
+    demo: "This one needs the extension: it works on your tabs or clipboard.",
     commands: [
       { id: "uuid", kind: "uuid", label: "Copy a new UUID", group: "Developer tools" },
       { id: "timestamp", kind: "timestamp", label: "Copy the current timestamp", group: "Developer tools" },
@@ -63,42 +64,42 @@ export const en = {
     ],
   },
   workbench: {
-    title: "A workbench for the things you look at all day",
+    title: "A workbench for what you look at all day",
     intro:
-      "The palette opens a page of its own with three tabs. You do not need to leave the browser to read some JSON, call an API or see what your dev server receives.",
+      "The palette opens a page with three tabs, so you can read JSON, call an API or watch your dev server without leaving the browser.",
     tabsLabel: "The three tools of the workbench",
     tabs: [
       {
         id: "json",
         name: "JSON viewer",
         title: "Read any JSON as a tree",
-        text: "Paste, drop or open a file and explore it as a collapsible tree, with a color for each type of value.",
+        text: "Paste, drop or open a file and explore it as a collapsible tree.",
         points: [
           "Search keys and values.",
           "Copy the path of any node, like `$.users[0].name`, or its value.",
-          "Format or minify the text. If the JSON is not valid, it tells you the line and the column.",
+          "Format or minify. Invalid JSON shows the line and the column.",
         ],
       },
       {
         id: "api",
         name: "API client",
         title: "Call an API without leaving the browser",
-        text: "Pick a method, add headers and a body, and press Send (or `Ctrl+Enter`). You see the status, the time, the size, the headers and the formatted body.",
+        text: "Pick a method, add headers and a body, and press Send (`Ctrl+Enter`). You get the status, time, size, headers and formatted body.",
         points: [
-          "Save requests with a name and use variables like `{{baseUrl}}` or `{{token}}`.",
-          "Copy a request as cURL, and export or import your saved requests.",
-          "Requests go out without cookies, and responses are never saved.",
+          "Save requests and use variables like `{{baseUrl}}` or `{{token}}`.",
+          "Copy as cURL, and export or import your saved requests.",
+          "No cookies, and responses are never saved.",
         ],
       },
       {
         id: "inspector",
         name: "Request inspector",
         title: "See what your dev server receives",
-        text: "Start a reverse proxy in front of your local server, use your app through it, and every request shows up in a list with its method, path, status, time, headers and bodies.",
+        text: "Start a reverse proxy in front of your local server. Every request shows up in a list with its method, path, status, time, headers and bodies.",
         points: [
-          "Filter the list, copy a request as cURL or send it again with one click.",
-          "It needs a small helper written in Rust that you install yourself. Nothing else in Skiff needs it.",
-          "Only plain http, and only servers on your own computer.",
+          "Filter the list, copy a request as cURL or send it again.",
+          "Needs a small helper written in Rust that you install yourself.",
+          "Plain http and servers on your own computer only.",
         ],
       },
     ],
@@ -108,11 +109,11 @@ export const en = {
     items: [
       {
         name: "Spaces",
-        text: "A saved set of URLs that opens as one named tab group. Start from a template, like a daily check-in, a launch day or an Astro or Laravel setup, and keep quick notes in each space.",
+        text: "A saved set of URLs that opens as one named tab group, with templates and quick notes.",
       },
       {
         name: "Stacks",
-        text: "Switch on Front end, Back end, Astro, Laravel, Node and TypeScript, DevOps, Security or Git. Each one adds its documentation links, its common commands and its tools to the palette.",
+        text: "Switch on Front end, Back end, Astro, Laravel, Node and TypeScript, DevOps, Security or Git to add their docs, commands and tools to the palette.",
       },
       {
         name: "Your own commands",
@@ -120,27 +121,27 @@ export const en = {
       },
       {
         name: "UTM link builder",
-        text: "It starts with the address of your current tab, shows the result as you type and remembers your last source, medium and campaign.",
+        text: "Starts from your current tab and remembers your last source, medium and campaign.",
       },
       {
         name: "Quick tools",
-        text: "Copy the tab as a Markdown link, duplicate it or close the duplicates, clear the site data and reload, save a screenshot, or resize the window to mobile, tablet or laptop.",
+        text: "Copy the tab as a Markdown link, close duplicates, clear site data, take a screenshot or resize the window.",
       },
       {
         name: "Developer, DevOps and security tools",
-        text: "Base64 and URL encoding, JWT decoding, UUIDs, timestamps, random secrets and SHA-256. They work on your clipboard and run on your machine.",
+        text: "Base64, URL encoding, JWT, UUIDs, timestamps, secrets and SHA-256. They run on your machine.",
       },
     ],
   },
   shots: {
     title: "In the side panel",
-    text: "The palette, the stacks and the spaces. It follows the theme of your system and speaks English or Spanish, depending on your browser.",
+    text: "The palette, the stacks and the spaces. It follows the theme of your system and speaks English or Spanish.",
     alts: ["Skiff command palette", "Skiff stacks", "Skiff spaces"],
   },
   install: {
     title: "Install it from source",
     intro:
-      "Skiff is not in the Chrome Web Store yet, so you load it from source. You need Node.js 20 or newer and a Chromium browser, version 114 or newer.",
+      "Skiff is not in the Chrome Web Store yet, so you load it from source. You need Node.js 20 or newer and Chromium 114 or newer.",
     codeLabel: "Commands to build Skiff",
     copy: "Copy",
     copied: "Copied",
@@ -151,32 +152,27 @@ export const en = {
       "Click **Load unpacked** and choose the `dist` folder.",
       "Click the Skiff icon, or press `Ctrl+Shift+K`.",
     ],
-    shortcut: "If the shortcut does nothing, another extension may be using it. You can change it in `chrome://extensions/shortcuts`.",
+    shortcut: "If the shortcut does nothing, another extension may be using it. Change it in `chrome://extensions/shortcuts`.",
     helperTitle: "The helper is optional",
     helperText:
-      "Only the request inspector needs it, and for now it is tested on Windows only. You need [Rust](https://rustup.rs). Open the Inspector tab and it shows the exact command to install the helper. More details in the [helper README](https://github.com/davidbc01/skiffbrowser/blob/master/helper/README.md).",
+      "Only the request inspector needs it, and for now it is tested on Windows only. You need [Rust](https://rustup.rs), and the Inspector tab shows the exact install command. More in the [helper README](https://github.com/davidbc01/skiffbrowser/blob/master/helper/README.md).",
   },
   privacy: {
     title: "What it does with your data",
-    text: "The extension has no server and no analytics, and it makes no network requests by itself. Your spaces, stacks and saved requests stay in your browser. The API client sends only the request you write, when you press Send, and without cookies.",
+    text: "The extension has no server and no analytics, and it makes no network requests by itself. Your spaces, stacks and saved requests stay in your browser. The API client sends only the request you write, when you press Send.",
     link: "Read the privacy policy",
   },
   roadmap: {
     title: "Where it is going",
-    intro: "Skiff grows step by step. Each step is a version you can read in the changelog.",
+    intro: "Skiff grows step by step. Each step is a version in the changelog.",
     done: [
-      "Side panel and command palette",
-      "Spaces, with import and export",
-      "Icon, brand palette and light and dark themes",
-      "English and Spanish",
-      "Quick tools and space templates",
-      "Stack profiles and your own commands",
+      "Side panel, command palette and spaces with import and export",
+      "Stacks, your own commands and quick tools",
       "Tools for developers, DevOps and security",
       "UTM link builder and quick notes for each space",
-      "JSON viewer in its own page",
-      "API client in the same page",
-      "Helper written in Rust, connected through native messaging",
-      "Request inspector: a reverse proxy for your dev server",
+      "JSON viewer and API client in their own page",
+      "Rust helper and request inspector",
+      "English, Spanish, and light and dark themes",
     ],
     next: "A patched Chromium build, optional and at the very end",
     doneLabel: "Done",
@@ -248,7 +244,7 @@ export const en = {
       p: [
         "This website counts visits with Vercel Web Analytics, to know which pages are read. It does not use cookies and it does not follow you across other sites. Visitors are told apart only by a hash made from the request, and that hash is discarded after 24 hours.",
         "For each page view it can store the address of the page, the referrer, the country and region, the operating system, the browser and the type of device. Only aggregated figures are used. Nothing of this reaches the extension, and the extension sends nothing to the website.",
-        "The site is hosted on Vercel, which receives your request when you open a page. The fonts are served by this site itself, and the demo palette runs in your browser and sends nothing. The links to GitHub lead to a service with its own privacy policy.",
+        "The site is hosted on Vercel, which receives your request when you open a page. The fonts are served by this site itself, and the demo palette runs in your browser and sends nothing. If you choose a language or a theme with the buttons, the site remembers it in your browser, and that choice is never sent anywhere. The links to GitHub lead to a service with its own privacy policy.",
       ],
     },
     permissions: {

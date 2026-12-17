@@ -11,7 +11,7 @@ export const es: Dict = {
   meta: {
     homeTitle: "Skiff: paleta de comandos y herramientas para desarrolladores",
     homeDescription:
-      "Skiff es una extensión de código abierto para Chrome, Brave y Edge. Una paleta de comandos, un visor de JSON, un cliente de APIs y un inspector de peticiones para quien construye cosas.",
+      "Skiff es una paleta de comandos y un conjunto de herramientas de código abierto para Chrome, Brave y Edge, con visor de JSON, cliente de APIs e inspector de peticiones.",
     privacyTitle: "Política de privacidad · Skiff",
     privacyDescription:
       "La extensión Skiff no tiene servidor ni analíticas. Esta página explica qué guarda en tu ordenador, para qué pide cada permiso y qué mide esta web.",
@@ -25,15 +25,16 @@ export const es: Dict = {
     github: "GitHub",
     otherLang: "English",
     otherLangName: "Read in English",
+    theme: "Tema oscuro",
   },
   hero: {
     title: "Una paleta de comandos para quien construye cosas.",
     lead: "Skiff vive en el panel lateral de tu navegador. Pulsa `Ctrl+Shift+K`, escribe lo que necesitas y pulsa `Enter`.",
-    more: "Funciona en Chrome, Brave, Edge y cualquier otro navegador basado en Chromium, y es de código abierto.",
+    more: "Funciona en Chrome, Brave, Edge y cualquier otro navegador basado en Chromium. Código abierto.",
     primary: "Ver en GitHub",
     secondary: "Instalar desde el código",
     facts: ["Licencia MIT", "Manifest V3", "Chromium 114 o superior"],
-    store: "Skiff todavía no está en la Chrome Web Store.",
+    store: "Todavía no está en la Chrome Web Store.",
   },
   palette: {
     label: "Demo de Skiff",
@@ -41,9 +42,9 @@ export const es: Dict = {
     inputLabel: "Buscar entre los comandos de la demo",
     listLabel: "Comandos",
     empty: "Ningún comando coincide.",
-    note: "Es una demo. Tres comandos funcionan de verdad aquí; el resto necesitan la extensión.",
+    note: "Demo: tres comandos funcionan de verdad, el resto necesitan la extensión.",
     copied: "En Skiff esto se copia al portapapeles. Aquí tienes uno:",
-    demo: "Este necesita la extensión, porque trabaja con tus pestañas o con tu portapapeles.",
+    demo: "Este necesita la extensión: trabaja con tus pestañas o con el portapapeles.",
     commands: [
       { id: "uuid", kind: "uuid", label: "Copiar un UUID nuevo", group: "Herramientas de desarrollo" },
       { id: "timestamp", kind: "timestamp", label: "Copiar la marca de tiempo actual", group: "Herramientas de desarrollo" },
@@ -67,18 +68,18 @@ export const es: Dict = {
   workbench: {
     title: "Una mesa de trabajo para lo que miras todo el día",
     intro:
-      "La paleta abre una página propia con tres pestañas. No hace falta salir del navegador para leer un JSON, llamar a una API o ver qué recibe tu servidor de desarrollo.",
+      "La paleta abre una página con tres pestañas, para leer un JSON, llamar a una API o ver qué recibe tu servidor sin salir del navegador.",
     tabsLabel: "Las tres herramientas de la mesa de trabajo",
     tabs: [
       {
         id: "json",
         name: "Visor de JSON",
         title: "Lee cualquier JSON como un árbol",
-        text: "Pega, arrastra o abre un archivo y explóralo como un árbol plegable, con un color para cada tipo de valor.",
+        text: "Pega, arrastra o abre un archivo y explóralo como un árbol plegable.",
         points: [
           "Busca en las claves y en los valores.",
           "Copia la ruta de cualquier nodo, como `$.users[0].name`, o su valor.",
-          "Da formato al texto o minifícalo. Si el JSON no es válido, te dice la línea y la columna.",
+          "Da formato o minifica. Si el JSON no es válido, te dice la línea y la columna.",
         ],
       },
       {
@@ -87,20 +88,20 @@ export const es: Dict = {
         title: "Llama a una API sin salir del navegador",
         text: "Elige un método, añade cabeceras y un cuerpo, y pulsa Enviar (o `Ctrl+Enter`). Ves el estado, el tiempo, el tamaño, las cabeceras y el cuerpo con formato.",
         points: [
-          "Guarda peticiones con un nombre y usa variables como `{{baseUrl}}` o `{{token}}`.",
-          "Copia una petición como cURL, y exporta o importa tus peticiones guardadas.",
-          "Las peticiones salen sin cookies y las respuestas no se guardan nunca.",
+          "Guarda peticiones y usa variables como `{{baseUrl}}` o `{{token}}`.",
+          "Copia como cURL, y exporta o importa tus peticiones guardadas.",
+          "Sin cookies, y las respuestas no se guardan nunca.",
         ],
       },
       {
         id: "inspector",
         name: "Inspector de peticiones",
         title: "Mira qué recibe tu servidor de desarrollo",
-        text: "Arranca un proxy inverso delante de tu servidor local, usa tu aplicación a través de él y cada petición aparece en una lista con su método, ruta, estado, tiempo, cabeceras y cuerpos.",
+        text: "Arranca un proxy inverso delante de tu servidor local. Cada petición aparece en una lista con su método, ruta, estado, tiempo, cabeceras y cuerpos.",
         points: [
-          "Filtra la lista, copia una petición como cURL o envíala otra vez con un clic.",
-          "Necesita un programa auxiliar pequeño, escrito en Rust, que instalas tú. Nada más en Skiff lo necesita.",
-          "Solo http sin cifrar, y solo servidores de tu propio ordenador.",
+          "Filtra la lista, copia una petición como cURL o envíala otra vez.",
+          "Necesita un programa auxiliar pequeño, escrito en Rust, que instalas tú.",
+          "Solo http sin cifrar y servidores de tu propio ordenador.",
         ],
       },
     ],
@@ -110,11 +111,11 @@ export const es: Dict = {
     items: [
       {
         name: "Espacios",
-        text: "Un conjunto guardado de URL que se abre como un grupo de pestañas con nombre. Empieza desde una plantilla, como una revisión diaria, un día de lanzamiento o un entorno de Astro o Laravel, y guarda notas rápidas en cada espacio.",
+        text: "Un conjunto guardado de URL que se abre como un grupo de pestañas con nombre, con plantillas y notas rápidas.",
       },
       {
         name: "Stacks",
-        text: "Activa Front end, Back end, Astro, Laravel, Node y TypeScript, DevOps, Seguridad o Git. Cada uno añade a la paleta sus enlaces de documentación, sus comandos habituales y sus herramientas.",
+        text: "Activa Front end, Back end, Astro, Laravel, Node y TypeScript, DevOps, Seguridad o Git y añade a la paleta su documentación, comandos y herramientas.",
       },
       {
         name: "Tus propios comandos",
@@ -122,27 +123,27 @@ export const es: Dict = {
       },
       {
         name: "Creador de enlaces UTM",
-        text: "Parte de la dirección de tu pestaña actual, enseña el resultado mientras escribes y recuerda tu última fuente, medio y campaña.",
+        text: "Parte de tu pestaña actual y recuerda tu última fuente, medio y campaña.",
       },
       {
         name: "Herramientas rápidas",
-        text: "Copia la pestaña como enlace Markdown, duplícala o cierra las duplicadas, borra los datos del sitio y recarga, guarda una captura o cambia la ventana a tamaño móvil, tableta o portátil.",
+        text: "Copia la pestaña como enlace Markdown, cierra las duplicadas, borra los datos del sitio, haz una captura o cambia el tamaño de la ventana.",
       },
       {
         name: "Herramientas de desarrollo, DevOps y seguridad",
-        text: "Codificación Base64 y de URL, decodificación de JWT, UUID, marcas de tiempo, secretos aleatorios y SHA-256. Trabajan sobre tu portapapeles y se ejecutan en tu máquina.",
+        text: "Base64, codificación de URL, JWT, UUID, marcas de tiempo, secretos y SHA-256. Se ejecutan en tu máquina.",
       },
     ],
   },
   shots: {
     title: "En el panel lateral",
-    text: "La paleta, los stacks y los espacios. Sigue el tema de tu sistema y habla inglés o español, según el idioma de tu navegador.",
+    text: "La paleta, los stacks y los espacios. Sigue el tema de tu sistema y habla inglés o español.",
     alts: ["Paleta de comandos de Skiff", "Stacks de Skiff", "Espacios de Skiff"],
   },
   install: {
     title: "Instálalo desde el código",
     intro:
-      "Skiff todavía no está en la Chrome Web Store, así que se carga desde el código. Necesitas Node.js 20 o superior y un navegador basado en Chromium, versión 114 o superior.",
+      "Skiff todavía no está en la Chrome Web Store, así que se carga desde el código. Necesitas Node.js 20 o superior y Chromium 114 o superior.",
     codeLabel: "Comandos para compilar Skiff",
     copy: "Copiar",
     copied: "Copiado",
@@ -153,32 +154,27 @@ export const es: Dict = {
       "Pulsa **Cargar descomprimida** y elige la carpeta `dist`.",
       "Pulsa el icono de Skiff, o pulsa `Ctrl+Shift+K`.",
     ],
-    shortcut: "Si el atajo no hace nada, puede que otra extensión lo esté usando. Puedes cambiarlo en `chrome://extensions/shortcuts`.",
+    shortcut: "Si el atajo no hace nada, puede que otra extensión lo use. Cámbialo en `chrome://extensions/shortcuts`.",
     helperTitle: "El programa auxiliar es opcional",
     helperText:
-      "Solo lo necesita el inspector de peticiones y, por ahora, solo está probado en Windows. Necesitas [Rust](https://rustup.rs). Abre la pestaña Inspector y te enseña el comando exacto para instalarlo. Más detalles en el [README del programa auxiliar](https://github.com/davidbc01/skiffbrowser/blob/master/helper/README.md).",
+      "Solo lo necesita el inspector de peticiones y, por ahora, solo está probado en Windows. Necesitas [Rust](https://rustup.rs), y la pestaña Inspector te enseña el comando exacto para instalarlo. Más en el [README del programa auxiliar](https://github.com/davidbc01/skiffbrowser/blob/master/helper/README.md).",
   },
   privacy: {
     title: "Qué hace con tus datos",
-    text: "La extensión no tiene servidor ni analíticas, y no hace peticiones de red por sí sola. Tus espacios, stacks y peticiones guardadas se quedan en tu navegador. El cliente de APIs envía solo la petición que escribes, cuando pulsas Enviar, y sin cookies.",
+    text: "La extensión no tiene servidor ni analíticas, y no hace peticiones de red por sí sola. Tus espacios, stacks y peticiones guardadas se quedan en tu navegador. El cliente de APIs envía solo la petición que escribes, cuando pulsas Enviar.",
     link: "Leer la política de privacidad",
   },
   roadmap: {
     title: "Hacia dónde va",
-    intro: "Skiff crece paso a paso. Cada paso es una versión que puedes leer en el registro de cambios.",
+    intro: "Skiff crece paso a paso. Cada paso es una versión del registro de cambios.",
     done: [
-      "Panel lateral y paleta de comandos",
-      "Espacios, con importación y exportación",
-      "Icono, paleta de marca y temas claro y oscuro",
-      "Inglés y español",
-      "Herramientas rápidas y plantillas de espacios",
-      "Perfiles de stacks y tus propios comandos",
+      "Panel lateral, paleta de comandos y espacios con importación y exportación",
+      "Stacks, tus propios comandos y herramientas rápidas",
       "Herramientas para desarrollo, DevOps y seguridad",
       "Creador de enlaces UTM y notas rápidas en cada espacio",
-      "Visor de JSON en una página propia",
-      "Cliente de APIs en la misma página",
-      "Programa auxiliar en Rust, conectado con mensajería nativa",
-      "Inspector de peticiones: un proxy inverso para tu servidor de desarrollo",
+      "Visor de JSON y cliente de APIs en una página propia",
+      "Programa auxiliar en Rust e inspector de peticiones",
+      "Inglés, español y temas claro y oscuro",
     ],
     next: "Una versión parcheada de Chromium, opcional y al final del todo",
     doneLabel: "Hecho",
@@ -250,7 +246,7 @@ export const es: Dict = {
       p: [
         "Esta web cuenta las visitas con Vercel Web Analytics, para saber qué páginas se leen. No usa cookies y no te sigue por otros sitios. A los visitantes solo se les distingue con un hash creado a partir de la petición, y ese hash se descarta a las 24 horas.",
         "Por cada visita a una página puede guardar la dirección de la página, de dónde vienes, el país y la región, el sistema operativo, el navegador y el tipo de dispositivo. Solo se usan cifras agregadas. Nada de esto llega a la extensión, y la extensión no envía nada a la web.",
-        "La web está alojada en Vercel, que recibe tu petición cuando abres una página. Las fuentes las sirve la propia web, y la paleta de demostración se ejecuta en tu navegador y no envía nada. Los enlaces a GitHub llevan a un servicio con su propia política de privacidad.",
+        "La web está alojada en Vercel, que recibe tu petición cuando abres una página. Las fuentes las sirve la propia web, y la paleta de demostración se ejecuta en tu navegador y no envía nada. Si eliges un idioma o un tema con los botones, la web lo recuerda en tu navegador, y esa elección no se envía a ningún sitio. Los enlaces a GitHub llevan a un servicio con su propia política de privacidad.",
       ],
     },
     permissions: {
